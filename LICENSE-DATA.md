@@ -14,10 +14,11 @@ changes were made.
 
 ## What this does not cover
 
-- **Code** (`delta_test/harness/`, `_measure/`, `delta_test/mk_*.py`) is under the
+- **Code** (`delta_test/harness/`, `delta_test/mk_*.py`, `paper/`) is under the
   MIT licence in `LICENSE`.
 - **Third-party papers** are not redistributed. Everything under `_corpus/`
-  (`prior-winners/`, `threat-modelling-refs/`, the supplied `references_given.rtf`)
+  (`_corpus/threat-modelling-refs/`, the supplied `references_given.rtf`; the playbook's 13-paper
+  corpus lives outside the repository in `~/Desktop/prior-winners/`)
   is gitignored; the works are listed with identifiers in
   `docs/LITERATURE_REVIEW.md`. Each remains under its own
   publisher's terms.

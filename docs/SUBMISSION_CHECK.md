@@ -1,7 +1,12 @@
 # Submission audit against `Guidelines.md`
 
-Checked 2026-12-06 against the sprint brief. Every row is a requirement from
-`docs/Guidelines.md`; the evidence column is what you run to check it yourself.
+Checked 2026-12-06 against the sprint brief. Every row is a requirement from the brief;
+the evidence column is what you run to check it yourself.
+
+The brief itself (`Guidelines.md`) and the official template's companion assets moved out of
+this repository on 2026-12-06 to `~/Desktop/prior-winners/sprint-kit/` — they belong to the
+next sprint, not to this submission. The template the paper was built in stays in `template/`,
+because `paper/build_docx.py` needs it to reproduce `PAPER.docx`.
 
 | # | Requirement (quoted or paraphrased) | Status | Evidence |
 |---|---|---|---|

@@ -63,10 +63,10 @@ The full reasoning is in [`delta_test/PROVENANCE.md`](delta_test/PROVENANCE.md).
 | `delta_test/` | **the study:** corpora, arms, harness, results, figures |
 | `delta_test/PROVENANCE.md` | what the git record does and does not establish |
 | `delta_test/results/FINAL.md` | every table, CI and deviation, consolidated |
-| `_measure/` | the scripts that audit that playbook against its own corpus |
 | `docs/` | depth: literature review, gap derivation, identification log, reference plan, sprint guidelines, project history |
 | `template/` | the supplied submission template |
-| `_corpus/` | **gitignored** third-party papers and regenerable text caches |
+| `_corpus/` | **gitignored** input: the 15 threat-modelling papers and the supplied `references_given.rtf` |
+| *(outside the repo)* | the 13-paper playbook corpus and its measurement pipeline live in `~/Desktop/prior-winners/` |
 
 ## Limitations
 

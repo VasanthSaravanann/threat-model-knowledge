@@ -25,7 +25,7 @@ metadata:
     time-to-evidence page positions, exhibit density, win-track assignment,
     reconstructed table payload, exact permutation tests of tier separation,
     the 100-point gate applied to its own corpus
-  companion: DOSSIER_TEMPLATE.md (fill-in project dossier)
+  companion: DOSSIER_TEMPLATE.md (fill-in project dossier; lives in the sprint kit, not this repo)
   version: "4.2.0"
 ---
 
@@ -33,7 +33,7 @@ metadata:
 
 **Status:** derived from a full teardown of 13 winning Apart Research hackathon / sprint submissions.
 
-**Corpus:** `/Users/sham/Desktop/apart_research/_corpus/prior-winners/*.pdf` — 130 pages, 40,406 words, 13 papers, 5 genres, 2024–2026 events.
+**Corpus:** `~/Desktop/prior-winners/*.pdf` — 130 pages, 40,406 words, 13 papers, 5 genres, 2024–2026 events. It lives outside this repository, with the measurement pipeline that reads it (§31).
 **Purpose:** a build-and-write playbook for the *next* project. Every rule below is traceable to something observed in the corpus, and every number is measured, not guessed. Where I am inferring rather than observing, the text says **inference**.
 
 ### Project state
@@ -63,7 +63,8 @@ Load this when the task is:
 
 ### 0.2 The 10-minute path
 
-Companion file: **`DOSSIER_TEMPLATE.md`** — the fill-in version of steps 0–4 below. Commit it to the repo before the first model call; it doubles as your pre-registration.
+Companion file: **`DOSSIER_TEMPLATE.md`** — the fill-in version of steps 0–4 below. It lives with the
+sprint kit at `~/Desktop/prior-winners/sprint-kit/`, not in this repository (it belongs to the next project, not to this one). Commit it to the repo before the first model call; it doubles as your pre-registration.
 
 If you only have ten minutes before starting, do these seven things in order:
 
@@ -2576,7 +2577,7 @@ Three claims in the file were corrected by this table: §12.3 item 7 (sentence l
 
 ### S-005 · 2026-12-01 · Canonical path established — [FIX]
 - Did: Moved the stale registry copy aside and symlinked the skill registry to the project-root file.
-- Result: `~/.agents/skills/apart-sprint-winning/SKILL.md` → `/Users/sham/Desktop/apart_research/SKILL.md`; identical md5 through the link. The dossier had the same drift and was symlinked too.
+- Result: `~/.agents/skills/apart-sprint-winning/SKILL.md` → `/Users/sham/Desktop/apart_research/SKILL.md` (both paths since renamed: the project is now `~/Desktop/threat-model-knowledge`); identical md5 through the link. The dossier had the same drift and was symlinked too.
 - Evidence: `ls -la ~/.agents/skills/apart-sprint-winning/`; stale copies kept as `*.stale-*`.
 - Effect: One brain, one path. AGENTS.md's non-negotiable satisfied.
 - Next: none.
@@ -2891,17 +2892,11 @@ Sprint papers are judged by researchers who will check one thing: whether the nu
 | Path | Role |
 |---|---|
 | `SKILL.md` | **Canonical.** The skill and the project brain. One copy. |
-| `_measure/extract.py` | **Step 1.** Rebuilds `_corpus/text/` and the per-paper counts from the 13 PDFs |
-| `_measure/measure.py` | **Step 2.** Re-measures tables, figures, raster/vector, voice |
-| `_measure/score.py` | **Step 3.** Applies the §7.1 gate to the corpus; exact permutation tests |
-| `_measure/detect.py` | **Step 4.** Applies §7.2's hard fails and §30.1's artifact rubric as string detectors |
-| `_measure/*.json` | Raw output of steps 2–4 |
 | `_corpus/text/*.txt`, `_meta.json`, `_metrics.json` | Extracted text and per-paper counts (gitignored) |
 | `_corpus/prior-winners/*.pdf` | The corpus, 13 files (gitignored for licensing) |
-| `DOSSIER_TEMPLATE.md` | Fill-in pre-registration for the next project |
-| `_corpus/` | **gitignored input, not part of the repo.** `prior-winners/` (13 PDFs), `threat-modelling-refs/` (15 PDFs), `references_given.rtf`, and the regenerable `text/` and `img/` caches |
+| `_corpus/` | **gitignored input, not part of the repo.** `threat-modelling-refs/` (15 PDFs) and the supplied `references_given.rtf` — this study's literature, not the playbook's corpus |
+| **outside the repo** | The sprint kit: `~/Desktop/prior-winners/` holds the 13-paper corpus, `text/`, `img/`, `sprint-kit/_measure/` (the four-stage pipeline and its JSON), `sprint-kit/DOSSIER_TEMPLATE.md` and `sprint-kit/Guidelines.md`. Nothing load-bearing for *this* project lives there; the split is stated in §34.2's logic — playbook assets out, submission assets in |
 | `docs/` | Depth and the audit trail: `SUBMISSION_CHECK.md` (the brief, row by row), `REFERENCE_VERIFICATION.md` (every citation and model checked against a public page), `LITERATURE_REVIEW.md`, `RESEARCH_GAP.md`, `VERIFICATION_LOG.md`, `REFERENCES_PLAN.md`, `Guidelines.md`, `process/PROJECT_HISTORY.md` |
-| `docs/Guidelines.md` | The supplied sprint guidelines and official 3×5 rubric |
 | `PAPER.md`, `PAPER.docx`, `PAPER.pdf` | The executed project of §28 (not part of the skill). `PAPER.docx` is the submission in the official template; `PAPER.pdf` is rendered from the same source |
 | `paper/build_docx.py`, `paper/build_pdf.py`, `paper/figures.py` | The build: `PAPER.md` → template docx → PDF; figure crops for page budget |
 | `delta_test/figures/make_figures.py` | Regenerates Figures 1–3; parses its numbers from `results/FINAL.md` |
@@ -2918,13 +2913,13 @@ Sprint papers are judged by researchers who will check one thing: whether the nu
 **Verify the skill's numbers**, in order:
 
 ```bash
-/tmp/docxenv/bin/python _measure/extract.py   # step 1: _corpus/text/ from the PDFs
-/tmp/docxenv/bin/python _measure/measure.py   # step 2: tables, figures, voice, raster/vector
-/tmp/docxenv/bin/python _measure/score.py     # step 3: §29.2 and §29.3 in full
-/tmp/docxenv/bin/python _measure/detect.py    # step 4: §7.2 and §30.1 as detectors
+cd ~/Desktop/prior-winners && python3 sprint-kit/_measure/extract.py   # step 1: text/ from the 13 PDFs
+python3 sprint-kit/_measure/measure.py   # step 2: tables, figures, voice, raster/vector
+python3 sprint-kit/_measure/score.py     # step 3: §29.2 and §29.3 in full
+python3 sprint-kit/_measure/detect.py    # step 4: §7.2 and §30.1 as detectors
 ```
 
-All four run offline and rebuild every number in §29, §30.1 and §7.2. **They need the 13 PDFs in `_corpus/prior-winners/`**, which are gitignored for licensing — a clean clone has to supply them before step 1 will run. That dependency is stated rather than glossed, because "reproduces from a clean clone" is the exact claim §7.2 fail 8 tests and this repository would fail it.
+All four run offline and rebuild every number in §29, §30.1 and §7.2. They live with the sprint kit because they audit *this playbook*, not the study: the prerequisite is the 13 PDFs, which sit beside them in `~/Desktop/prior-winners/` and cannot be redistributed. That dependency is stated rather than glossed, because "reproduces from a clean clone" is the exact claim §7.2 fail 8 tests and this repository would fail it.
 
 ---
 
@@ -2969,7 +2964,7 @@ Everything that could be closed from the material in this repository is closed. 
 | 2 | Apply §7.2's hard fails to the 13 as binaries | Every automatable check classified, with its over-firing named | **done** — §7.2; 4 of 8 automatable, only fail 6 is string-exact |
 | 3 | Q8: hand-code all eight hard fails for the 13 | A pass/fail matrix a second reader could reproduce | open — needs reading, ~3 hours |
 | 4 | Q4's second coder | A κ, or an explicit statement that no second coder was available | open — needs a human |
-| 5 | Q1's losing set | 10–15 additional PDFs in `prior_winners_losers/` and a re-run of `_measure/` | open — needs organiser cooperation |
+| 5 | Q1's losing set | 10–15 additional PDFs in `prior-winners/losers/` and a re-run of the kit's pipeline | open — needs organiser cooperation |
 
 Actions 1 and 2 are complete: they tested the two parts of §7 that survived §29.2, and both came back qualified rather than clean. Actions 3–5 need a human or an external party and cannot be closed from this repository.
 
@@ -3093,6 +3088,6 @@ BEFORE YOU SUBMIT
 
 *Compiled from 13 winning Apart Research submissions. Rerun §12.1 on any new corpus before trusting these numbers.*
 
-*§27 is a fourth-pass log from a second corpus (15 threat-modelling papers, 2022–2026) that tested the procedure out of sample; it amends §4.1 (G6), §2.16 (survey attribution) and the pre-commit checklist (closest-rival sweep). §28 is the first log written from executing a project end to end — 2,832 runs, 13 recorded failures, six rules added. §29 is the fifth pass, which audited this file against its own corpus and deleted a claim that did not survive: the 70-point threshold is withdrawn, the 100-point score is now a checklist, and the sentence-length claim is corrected. Companion files: `docs/LITERATURE_REVIEW.md`, `docs/REFERENCES_PLAN.md`, `docs/VERIFICATION_LOG.md`, `delta_test/`, `_measure/`.*
+*§27 is a fourth-pass log from a second corpus (15 threat-modelling papers, 2022–2026) that tested the procedure out of sample; it amends §4.1 (G6), §2.16 (survey attribution) and the pre-commit checklist (closest-rival sweep). §28 is the first log written from executing a project end to end — 2,832 runs, 13 recorded failures, six rules added. §29 is the fifth pass, which audited this file against its own corpus and deleted a claim that did not survive: the 70-point threshold is withdrawn, the 100-point score is now a checklist, and the sentence-length claim is corrected. Companion files: `docs/LITERATURE_REVIEW.md`, `docs/REFERENCES_PLAN.md`, `docs/VERIFICATION_LOG.md`, `delta_test/`; the playbook's own measurement pipeline is outside the repository in `~/Desktop/prior-winners/sprint-kit/_measure/`.*
 
-*Canonical location: `/Users/sham/Desktop/apart_research/SKILL.md`. The skill registry entry at `~/.agents/skills/apart-sprint-winning/SKILL.md` is a symlink to this file; if it is ever a copy, it is stale.*
+*Canonical location: `~/Desktop/threat-model-knowledge/SKILL.md`. The skill registry entry at `~/.agents/skills/apart-sprint-winning/SKILL.md` is a symlink to this file; if it is ever a copy, it is stale.*

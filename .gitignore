@@ -1,9 +1,7 @@
-# Third-party papers: not redistributed (licensing). They stay in _corpus/ and are
-# listed with identifiers in docs/LITERATURE_REVIEW.md.
+# Third-party papers: not redistributed (licensing). This study's literature stays in
+# _corpus/ and is listed with identifiers in docs/LITERATURE_REVIEW.md; the playbook's
+# 13-paper corpus lives outside the repo in ~/Desktop/prior-winners/.
 _corpus/
-
-# regenerable measurement cache (rebuilt by _measure/extract.py from _corpus/)
-_measure/*.json.tmp
 
 # OS / editor noise
 .DS_Store

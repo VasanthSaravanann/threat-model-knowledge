@@ -26,18 +26,22 @@ python3 delta_test/harness/leakage.py      # rebuilds results/LEAKAGE.md (arm te
 python3 delta_test/figures/make_figures.py # regenerates Figures 1-3 from FINAL.md
 ```
 
-## Check the playbook's own numbers
+## Check the playbook's own numbers (outside this repo)
+
+The playbook's corpus and measurement pipeline live in `~/Desktop/prior-winners/`, not here:
 
 ```bash
-/tmp/docxenv/bin/python _measure/extract.py   # needs _corpus/prior-winners/*.pdf (gitignored)
-/tmp/docxenv/bin/python _measure/measure.py
-/tmp/docxenv/bin/python _measure/score.py
-/tmp/docxenv/bin/python _measure/detect.py
+cd ~/Desktop/prior-winners
+python3 sprint-kit/_measure/extract.py   # the 13 PDFs sit beside it
+python3 sprint-kit/_measure/measure.py
+python3 sprint-kit/_measure/score.py
+python3 sprint-kit/_measure/detect.py
 ```
 
 ## Conventions
 
-- `_corpus/` is gitignored input. Nothing load-bearing may live only there.
+- `_corpus/` is gitignored input (this study's literature). Nothing load-bearing may live only there.
+- Everything needed to rebuild the submission is in the repo; the sprint kit is deliberately outside it.
 - Never write a claim into `PAPER.md`, `README.md` or `SKILL.md` that `verify.py`,
   `consolidate.py` or `_measure/*.json` cannot reproduce.
 - Figures are generated into `delta_test/figures/`; `paper/figures.py` crops copies into
