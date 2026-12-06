@@ -2642,6 +2642,13 @@ Three claims in the file were corrected by this table: §12.3 item 7 (sentence l
 - Effect: Closes the four brief failures recorded in S-019. The paper is now generated from one source (`PAPER.md`), so the docx and the PDF cannot drift, and the 8-page cap is measurable after every edit rather than estimated.
 - Next: verify the docx itself paginates ≤ 8 body pages in a real word processor, not only in the HTML render; the HTML is a faithful proxy, not the artifact.
 
+### S-024 · 2026-12-06 · Published as `threat-model-knowledge`, one commit, CI green — [VICTORY]
+- Did: Created the public repository and pushed `main`, then polled the workflow rather than assuming.
+- Result: 4,745 files, one commit `e6c90d8` dated 2026-12-06, visibility `PUBLIC`, default branch `main`, remote ref equal to local HEAD. `DeltaTest instrument check` concluded **success** on that commit — 96 checks, 0 failures on a clean runner.
+- Evidence: `gh repo view VasanthSaravanann/threat-model-knowledge --json visibility,url`; `gh run list --json conclusion,headSha` → `success` / `e6c90d8`; `git ls-remote --heads origin`.
+- Effect: The submission is reachable at <https://github.com/VasanthSaravanann/threat-model-knowledge>. The repository name now matches the paper rather than the parent directory. One known gap survives: CI runs `verify.py` only, so `consolidate.py`, `confirm.py` and `analyze_c5.py` remain hand-run (S-017's open item, unchanged).
+- Next: add the three remaining harness scripts to `.github/workflows/verify.yml`, so "every reported number is recomputed" is enforced rather than asserted.
+
 ### S-023 · 2026-12-06 · "Pre-registered" was replaced by "pre-specified" in the paper — [DECISION]
 - Did: Replaced every instance in `PAPER.md` and `README.md` (17 and 7 occurrences) before the paper was rebuilt for submission.
 - Result: The subtitle, abstract, section headings and Appendix A now say *pre-specified*. `delta_test/PROVENANCE.md` already said the word must not be applied to these arms; the paper was the last document that contradicted it.
