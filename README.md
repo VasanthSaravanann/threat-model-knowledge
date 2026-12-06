@@ -7,9 +7,6 @@ what actually gets built has not been measured causally — a 2026 review of 109
 causal evidence that the practice improves the security of a software application. This repository runs that
 comparison across six corpora, with a test harness that makes "the code is more secure" countable.
 
-**Vasanth Saravanan** · Independent Researcher, Melbourne, Australia
-Report: [`PAPER.pdf`](PAPER.pdf) (8-page body) · [`PAPER.docx`](PAPER.docx) (official template) · source [`PAPER.md`](PAPER.md)
-
 ---
 
 ## The answer, in sixty seconds
