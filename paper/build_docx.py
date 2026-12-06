@@ -142,6 +142,25 @@ def parse_markdown(text: str):
         i += 1
 
     flush()
+
+    # fold each table caption into the table it introduces
+    folded: list[tuple[str, object]] = []
+    pending_caption = None
+    for kind, payload in blocks:
+        if kind == "p" and re.match(r"^\*\*Table \d+\.", str(payload)):
+            pending_caption = payload
+            continue
+        if kind == "table" and pending_caption:
+            folded.append(("table", (pending_caption, payload)))
+            pending_caption = None
+            continue
+        if pending_caption:
+            folded.append(("p", pending_caption))
+            pending_caption = None
+        folded.append((kind, payload))
+    if pending_caption:
+        folded.append(("p", pending_caption))
+    blocks = folded
     return title, subtitle, author, blocks
 
 
@@ -227,15 +246,37 @@ def repeat_header(row):
     tr_pr.append(el)
 
 
-def add_table(doc, rows):
+def add_table(doc, rows, caption=None):
     n_cols = max(len(r) for r in rows)
-    table = doc.add_table(rows=len(rows), cols=n_cols)
+    has_cap = bool(caption)
+    table = doc.add_table(rows=len(rows) + (1 if has_cap else 0), cols=n_cols)
     table.alignment = WD_TABLE_ALIGNMENT.CENTER
     table.autofit = True
     add_borders(table)
+    offset = 0
+    if has_cap:
+        offset = 1
+        cap_row = table.rows[0]
+        merged = cap_row.cells[0].merge(cap_row.cells[n_cols - 1])
+        p = merged.paragraphs[0]
+        p.paragraph_format.space_after = Pt(1)
+        p.paragraph_format.space_before = Pt(0)
+        p.paragraph_format.keep_with_next = True
+        fill_runs(p, caption, size=CAPTION_PT)
+        for r in p.runs:
+            r.font.size = Pt(CAPTION_PT)
+            r.bold = True
+        for cell in cap_row.cells:
+            tc_pr = cell._tc.get_or_add_tcPr()
+            borders = OxmlElement("w:tcBorders")
+            for edge in ("top", "left", "bottom", "right"):
+                el = OxmlElement(f"w:{edge}")
+                el.set(qn("w:val"), "nil")
+                borders.append(el)
+            tc_pr.append(borders)
     for ri, row in enumerate(rows):
         for ci in range(n_cols):
-            cell = table.cell(ri, ci)
+            cell = table.cell(ri + offset, ci)
             text = row[ci] if ci < len(row) else ""
             p = cell.paragraphs[0]
             p.paragraph_format.space_after = Pt(0)
@@ -247,11 +288,10 @@ def add_table(doc, rows):
                     r.bold = True
             if ri == 0:
                 shade(cell)
-    repeat_header(table.rows[0])
+    repeat_header(table.rows[offset])
     _cannot_split(table)
-    # keep short tables on one page: every row but the last holds with the next
     if len(rows) <= 6:
-        for row in table.rows[:-1]:
+        for row in table.rows[offset:-1]:
             for cell in row.cells:
                 for para in cell.paragraphs:
                     para.paragraph_format.keep_with_next = True
@@ -303,7 +343,7 @@ def add_figure(doc, caption, rel_path):
     return table
 
 
-def body_paragraph(doc, text, *, size=BODY_PT, space_after=4, first_line=False):
+def body_paragraph(doc, text, *, size=BODY_PT, space_after=3, first_line=False):
     p = doc.add_paragraph()
     p.paragraph_format.space_after = Pt(space_after)
     p.paragraph_format.space_before = Pt(0)
@@ -418,7 +458,10 @@ def main() -> int:
     started = False
     for kind, payload in blocks:
         if kind == "table":
-            add_table(doc, payload)
+            if isinstance(payload, tuple):
+                add_table(doc, payload[1], caption=payload[0])
+            else:
+                add_table(doc, payload)
             spacer = doc.add_paragraph()
             spacer.paragraph_format.space_after = Pt(0)
             spacer.paragraph_format.space_before = Pt(0)
@@ -431,9 +474,11 @@ def main() -> int:
                 if not re.match(r"^1\.", label):
                     continue
                 started = True
+            heading = doc.add_heading(label, level=2 if re.match(r"^\d", label) else 1)
             if label.lower().startswith(("references", "appendix a")):
-                doc.add_page_break()  # body ends cleanly at 8 pages; appendix stays findable
-            doc.add_heading(label, level=2 if re.match(r"^\d", label) else 1)
+                # "page break before" rather than an inserted break: an inserted break at the
+                # bottom of a full page produces a blank page of its own
+                heading.paragraph_format.page_break_before = True
             continue
         if not started:
             continue

@@ -30,11 +30,11 @@ We run that comparison and add the control the design needs: the same security c
 
 ## 2. Related Work
 
-**Threat-modelling evaluation.** Elicitation is benchmarked at scale — six tools, 56 threat models, four human baselines, sentence-transformer mapping at 0.85 — and a 2026 framework adds governance risk to the same object. Both score the artefact against an expert list. The Skov-quality line of work and the hierarchical evaluation frameworks extend the same logic: quality of the artefact is the dependent variable. Tran et al. (2026) review 109 sources and report that no study compares security outcomes with and without threat modelling, which is the gap this work occupies.
+**Threat-modelling evaluation.** Elicitation is benchmarked at scale — six tools, 56 threat models, four human baselines, sentence-transformer mapping at 0.85 (Van Landuyt et al., 2026) — and a 2026 framework adds governance risk to the same object (Bakka et al., 2026). Both score the artefact against an expert list. The 2026 quality-model SoK and the hierarchical evaluation frameworks extend the same logic, with quality of the artefact as the dependent variable (Van Landuyt et al.; Bakka et al.). Tran et al. (2026) review 109 sources and report that no study compares security outcomes with and without threat modelling, which is the gap this work occupies.
 
-**Where the method comes from.** The design is borrowed from vulnerability benchmarks rather than from security process research. LAVA injects known bugs so miss and false-alarm rates become measurable; Magma reinserts 118 real bugs with oracles; SecLLMHolmes scores against a patched counterpart; PrimeVul shows an F1 of 68.3 collapsing to 3.1 once leakage is removed. Each of these makes the outcome machine-checkable by construction. We apply the same move to an *artefact* rather than to a bug: the invariant is the oracle and the module contract is the unit.
+**Where the method comes from.** The design is borrowed from vulnerability benchmarks rather than from security process research. LAVA injects known bugs so miss and false-alarm rates become measurable; Magma reinserts 118 real bugs with oracles; SecLLMHolmes scores against a patched counterpart; PrimeVul shows an F1 of 68.3 collapsing to 3.1 once leakage is removed; LLM vulnerability detection also stays unreliable when it must reason rather than pattern-match (Bostanci et al., 2023). Each of these makes the outcome machine-checkable by construction. We apply the same move to an *artefact* rather than to a bug: the invariant is the oracle and the module contract is the unit.
 
-**Why register matters.** Two artefacts with identical content can produce different behaviour, and agreement among similar implementers is not evidence of correctness. Our requirement arm tests the first prediction in a security setting.
+**Why register matters.** Two artefacts with identical content can produce different behaviour, and agreement among similar implementers is not evidence of correctness (Kleinberg & Raghavan, 2021). Our requirement arm tests the first prediction in a security setting.
 
 **The gap, stated precisely.** The intervention and the null are old. What is new: (i) the outcome drawn from the artefact's downstream effect, (ii) a requirement arm holding content fixed and varying only register, (iii) a length-matched independent-analyst control, (iv) a pre-specified two-corpus design with a declared primary, and (v) a boundary corpus built to favour anticipation. Prefer this method for "does the artefact change what gets built"; prefer existing benchmarks for "does it resemble expert output".
 
@@ -46,7 +46,7 @@ Six corpora, 54 module contracts in total, 48 accepted. Discovery and confirmati
 
 ### 3.2 The instrument
 
-`DeltaTest` is a differential accept test. For each unit: a reference implementation that passes all three hidden invariants and the happy path; a naive implementation that passes the happy path and violates exactly one invariant; and a judge that runs the tests and attributes each violation to its invariant. A unit is admitted only if both halves behave as declared, so the measurement reports its own validity before it reports a result. Accepted: 12/12, 12/12, 8/8, 6/12, 10/10. Instrument self-test: 96 checks, 0 failures, run from any directory and non-vacuous by construction.
+`DeltaTest` is a differential accept test. For each unit: a reference implementation that passes all three hidden invariants and the happy path; a naive implementation that passes the happy path and violates exactly one invariant; and a judge that runs the tests and attributes each violation to its invariant. A unit is admitted only if both halves behave as declared, so the measurement reports its own validity before it reports a result. Accepted in corpus order: 12/12, 12/12, 6/12, 8/8, 10/10 — 48 of 54, the six rejections all from the generated corpus. Instrument self-test: 96 checks, 0 failures, run from any directory and non-vacuous by construction. Figure 1 shows the pipeline a single unit passes through.
 
 ![Figure 1: One unit, five arms, one measurement. The invariant is the oracle, the module contract is the unit, and the naive control fixes the expected count at one.](delta_test/figures/F1_mechanism.png)
 
@@ -69,7 +69,9 @@ Two independent judges re-verdicted 48 invariant outcomes blind to arm. Agreemen
 
 ### 4.1 The pre-specified primary failed
 
-The declared primary was A − B on the confirmation corpus.
+The declared primary was A − B on the confirmation corpus (Table 1).
+
+**Table 1.** The declared primary (A − B) per corpus and implementer. Holm is over the four declared primaries; the confirmation rows are the pre-specified test and they reverse direction on the second implementer.
 
 | corpus | implementer | Δ A−B | 95% CI | p | Holm |
 |---|---|---|---|---|---|
@@ -82,7 +84,9 @@ The direction reversed on fresh units. We report the threat-model effect as fail
 
 ### 4.2 The knowledge gradient
 
-Ten units, one judge, both implementers, arms ordered by what their text encodes.
+Ten units, one judge, both implementers, arms ordered by what their text encodes (Table 2).
+
+**Table 2.** Knowledge gradient: the same ten units, judge and implementers, with arms ordered by what their text encodes. This is the paper's central result.
 
 | arm | what its text encodes | 31B | 26B |
 |---|---|---|---|
@@ -98,7 +102,9 @@ A − BPROP = +0.37 [+0.00, +0.90] and +0.43 [−0.07, +1.00]; BPROP − B = +0.
 
 ### 4.3 The effect is authored-in: the independent-analyst control
 
-A STRIDE model authored by a different model that never saw the invariants, the tests, or the author's model:
+A STRIDE model authored by a different model that never saw the invariants, the tests, or the author's model (Table 3):
+
+**Table 3.** The independent-analyst control. `BI` is the same model output at 1,484 characters; `BI_M` is that output truncated to six lines of 60 characters (mean 300) to match `B`'s 382.
 
 | arm | violations (31B / 26B) |
 |---|---|
@@ -113,7 +119,9 @@ The same conclusion comes from a requirement written blind: mechanism-level line
 
 ### 4.4 Coverage is not protection
 
-Scoring each invariant by whether the arm's list *names* it (cosine ≥ 0.60 against the invariant statement) gives a within-run mechanism test:
+Scoring each invariant by whether the arm's list *names* it (cosine ≥ 0.60 against the invariant statement) gives a within-run mechanism test (Table 4, Figure 2):
+
+**Table 4.** Within-run mechanism test: violation rate split by whether the arm's own text named the invariant that failed, at cosine ≥ 0.60.
 
 | arm | violation rate on invariants named | on invariants not named |
 |---|---|---|
@@ -128,6 +136,8 @@ Generic requirements achieve 83% nominal coverage and still let 18% of the invar
 
 ### 4.5 Cost per prevented violation
 
+**Table 5.** Cost axis, 31B implementer: output tokens per prevented violation.
+
 | arm | tokens per prevented violation (31B) |
 |---|---|
 | **R specific requirements** | **326** |
@@ -135,9 +145,11 @@ Generic requirements achieve 83% nominal coverage and still let 18% of the invar
 | E generic checklist | 1,475 |
 | RB blind | prevents nothing at any price |
 
-The cheapest artefact that works is also the least labour-intensive: 238 tokens of requirement text against 280, with no elicitation workshop.
+Table 5 gives the cost axis. The cheapest artefact that works is also the least labour-intensive: 238 tokens of requirement text against 280, with no elicitation workshop.
 
 ### 4.6 The pre-specified confirmatory test on fresh units
+
+**Table 6.** The three pre-specified claims of corpus 6, with both implementers (Figure 3). C3 is the claim the study most wanted and it ties.
 
 | claim | 31B | 26B | verdict |
 |---|---|---|---|
@@ -153,7 +165,9 @@ C3 was the claim we most wanted and it ties exactly. The register claim survives
 
 On eight units built to favour anticipation the two artefacts tie: 31B, A 47.9% / B 33.3% / R 33.3%; 26B, A 43.8% / B 29.2% / R 27.1% (B−R = 0.00 [−0.31, +0.25], +0.06 [−0.38, +0.69]). Because R was derived from B, the test isolates register, not information: it bounds the framing claim and is not evidence that anticipation has no value.
 
-The security benefit is paid for in functional reliability:
+The security benefit is paid for in functional reliability (Table 7):
+
+**Table 7.** What the security gain costs in functional reliability, per implementer.
 
 | implementer | violations A→B | functional pass A→B |
 |---|---|---|
@@ -170,9 +184,11 @@ Generated corpora are half-usable: yield 6/12, two references wrong about their 
 
 Two LLM-authored threat models with indistinguishable elicitation F1 (0.77 vs 0.75) had different measured effects, so the field's metric cannot rank interventions. The practical recommendation is four words: **name the mechanism**. A generic requirement is inert; a specific one works whether written as a threat or as a requirement. The mistake is not the threat list — it is treating a list of categories as if it carried the mechanism.
 
-For AI safety this reframes assurance. Threat models justify the permissions an agent holds and the boundaries it may cross. If an artefact's value is its knowledge of the specific failure mode, review should require it to name the property that will be tested, visibly in the evaluation harness rather than implicitly in the taxonomy. The same logic applies to system cards, red-team reports and policy documents that inherit credence from their form.
+For AI safety this reframes assurance. Threat models justify the permissions an agent holds and the boundaries it may cross. If an artefact's value is its knowledge of the specific failure mode, review should require it to name the property that will be tested — visibly in the evaluation harness, not implicitly in the taxonomy. The same logic covers system cards, red-team reports and policy documents that inherit credence from their form.
 
-**What this study does not contain.** Requirements authored *without* any threat analysis — from the specification alone — would test whether anticipation has value when it is genuinely absent. Our R always inherits B's content, so the boundary test bounds the framing claim, not the information claim. That is the next experiment and it is not in this paper.
+**The objection this result invites.** If an artefact must name the property the judge tests, is the finding circular — telling the implementer the answer helps it pass the test? Partly, and better said than left to a reader. What keeps it from being trivial is the contrast structure: `RBS` names mechanisms precisely and still fails (38.9%), so specificity without knowledge of the tested property buys nothing, and `BPROP` carries the property without its acceptance criterion and recovers half the effect, so the benefit is graded in how much of the test the artefact anticipates rather than present or absent. The claim that survives is narrow: an assurance artefact's measured value is the share of the test it anticipates, and generic categories anticipate none of it.
+
+**What this study does not contain.** Requirements authored from the specification alone would test whether anticipation has value when it is genuinely absent. Our R always inherits B's content, so the boundary test bounds the framing claim, not the information claim. That is the next experiment and it is not in this paper.
 
 ### 5.1 Limitations
 
@@ -190,9 +206,9 @@ Across six corpora and 2,832 runs, a threat model changes the security of the co
 
 - **Code**: `github.com/VasanthSaravanann/threat-model-knowledge` — harness (`delta_test/harness/`), corpora, arms, per-run JSON, figures.
 - **Data**: all 2,832 run records in `delta_test/results/`; `FINAL.md` consolidates every table, interval and deviation. Third-party papers are listed with identifiers in `docs/LITERATURE_REVIEW.md`, not redistributed.
-- **Reproduction**: `python3 delta_test/harness/verify.py` — 96 instrument checks, no network, no API key, no model call. It fails rather than reporting a vacuous pass.
+- **Reproduction**: `python3 delta_test/harness/verify.py` — 96 instrument checks, no network, no API key. It fails rather than reporting a vacuous pass.
 
-Single author: Vasanth Saravanan designed the study, built the instrument, ran the corpora, performed the analyses and wrote the report.
+Single author: designed the study, built the instrument, ran the corpora, and wrote the report.
 
 ## References
 
@@ -204,12 +220,11 @@ Single author: Vasanth Saravanan designed the study, built the instrument, ran t
 6. Hazimeh et al. Magma: A Ground-Truth Fuzzing Benchmark. *ACM SIGMETRICS* 2021. doi:10.1145/3543516.3456276
 7. Bostanci et al. LLMs Cannot Reliably Identify and Reason About Security Vulnerabilities (Yet?). arXiv:2312.12575, 2023.
 8. Ding et al. Vulnerability Detection with Code Language Models: How Far Are We? arXiv:2403.18624, 2024.
-9. Geifman, El-Yaniv. Selective Classification for Deep Neural Networks. arXiv:1705.08500, 2017.
-10. Kleinberg, Raghavan. Algorithmic monoculture and social welfare. *PNAS* 118(22), 2021. doi:10.1073/pnas.2018340118
+9. Kleinberg, Raghavan. Algorithmic monoculture and social welfare. *PNAS* 118(22), 2021. doi:10.1073/pnas.2018340118
 
 ## Appendix A — Limitations and Dual-Use / Ethical Considerations
 
-**What the results establish.** A framing-and-knowledge effect on module-scale artefacts, measured under intention-to-treat, with scoring reliability κ ≥ 0.85 and instrument validity 38/38. Within that scope the finding is replicated across two implementer families, four corpora and two pre-specified designs, and it is falsifiable by the harness that produced it.
+**What the results establish.** A framing-and-knowledge effect on module-scale artefacts, measured under intention-to-treat, with scoring reliability κ ≥ 0.85 and instrument validity 48/54 (38/38 on the four hand-built corpora). Within that scope the finding is replicated across two implementer families, four corpora and two pre-specified designs, and it is falsifiable by the harness that produced it.
 
 **What they do not establish.** An effect in human teams, at system scale, or for hazards whose requirement the analyst cannot write. They do not establish that threat modelling is useless — only that its measured benefit is carried by knowledge of the specific property, and that generic categories do not carry it. They do not license the claim that requirements beat threats: that contrast tied on fresh units.
 
