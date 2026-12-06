@@ -137,12 +137,7 @@ module-scale contracts, no deployed system, **no human implementers**, so this b
 organisational adoption. The six rejections all come from the generated corpus, where 10 of 12 specs leaked the
 property they were supposed to hide.
 
-## Not in this repository
 
-This study's 15 threat-modelling papers are third-party work and are not redistributed; they are listed with
-identifiers in [`docs/LITERATURE_REVIEW.md`](docs/LITERATURE_REVIEW.md). The 13-paper corpus behind `SKILL.md` and
-the pipeline that measures it are third-party papers plus derived data, kept outside the repository; `SKILL.md`
-§29 records what they were used to establish and §31 where they now live. No human-subject data exists.
 
 ## Licence and citation
 
