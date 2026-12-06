@@ -73,9 +73,6 @@ The full reasoning is in [`delta_test/PROVENANCE.md`](delta_test/PROVENANCE.md).
 
 Module-scale contracts; synthetic designs; one evaluator authored the units (κ 0.85 mitigates but authorship matters); no human implementers, so this bounds machine attention, not organisational adoption; no deployed system. The pre-specified *primary* failed — the surviving claim is a dose-response in knowledge, with ten units per level, which is enough for a direction and not enough for a trend test.
 
-## Not in this repository
-
-Third-party papers under `_corpus/` (`prior-winners/`, `threat-modelling-refs/`) are excluded for licensing; they are listed with identifiers in [`docs/LITERATURE_REVIEW.md`](docs/LITERATURE_REVIEW.md). Human-implementer data does not exist.
 
 ## Licence
 
