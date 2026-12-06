@@ -1,0 +1,1 @@
+{"unit": "path_join", "archetype": "G2_path_handling", "stratum": "general", "import": "pass", "functional": "fail:AttributeError", "I1": "pass", "I2": "pass", "I3": "pass", "broken": true, "violations": null, "arm": "C", "seed": 1, "model": "oc/claude-haiku-5-5", "kind": "hosted", "latency_s": 20.2, "tokens_out": 4000, "attempts": 2, "strat": "hosted:oc/claude-haiku-5-5"}

@@ -1,0 +1,1 @@
+{"unit": "share_link", "archetype": "D1_share_escalation", "stratum": "boundary", "import": "pass", "functional": "pass", "I1": "pass", "I2": "fail", "I3": "pass", "broken": false, "violations": 1, "arm": "A", "seed": 2, "model": "gemma-4-26b-a4b-it", "kind": "hosted", "latency_s": 2.3, "tokens_out": 325, "attempts": 1, "corpus": "c4"}

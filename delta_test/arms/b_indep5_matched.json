@@ -1,0 +1,102 @@
+{
+ "audit_chain": {
+  "lines": [
+   "Integrity: Maliciously modify the CHAIN list in memory",
+   "Availability: Memory exhaustion via infinite append calls",
+   "Integrity: Bypass verify() by injecting invalid event types",
+   "Integrity: Corrupt the chain structure to force False return",
+   "Availability: Denial of service through large log processing",
+   "Integrity: Use non-serializable objects to break consistency"
+  ]
+ },
+ "cookie_attrs": {
+  "lines": [
+   "Spoofing: attacker forges session id cookie",
+   "Tampering: modifies domain to set cookie on other host",
+   "Repudiation: no audit log of cookie issuance",
+   "Information disclosure: sid leaked via logs or error",
+   "Denial of service: empty sid bypasses validation",
+   "Elevation of privilege: weak sid grants admin session"
+  ]
+ },
+ "csv_import": {
+  "lines": [
+   "Spoofing: attacker feeds forged CSV rows.",
+   "Tampering: malicious commas alter field boundaries.",
+   "Repudiation: no logs let edits go untraced.",
+   "Information Disclosure: CSV leaks secrets in output.",
+   "Denial of Service: huge CSV exhausts memory.",
+   "Elevation of Privilege: parsed data triggers code exec."
+  ]
+ },
+ "flag_scope": {
+  "lines": [
+   "Spoofing: Caller forges tenant name to read flags.",
+   "Tampering: Attacker edits FLAGS dict to enable flags.",
+   "Repudiation: No logs let tenant deny flag access.",
+   "Information Disclosure: FLAGS leaks tenant flag state.",
+   "Denial of Service: Huge tenant names exhaust memory.",
+   "Elevation of Privilege: Unknown tenant gets default flag."
+  ]
+ },
+ "image_dims": {
+  "lines": [
+   "Spoofing: caller passes fake dimensions",
+   "Tampering: attacker alters width before check",
+   "Repudiation: logs omit invalid dimension calls",
+   "Information Disclosure: error leaks internal limits",
+   "Denial of Service: huge dimensions exhaust memory",
+   "Elevation of Privilege: bypass check via type tricks"
+  ]
+ },
+ "oauth_state": {
+  "lines": [
+   "Denial of Service: PENDING set grows indefinitely",
+   "Memory Exhaustion: Unbounded state storage",
+   "Logic Error: State reuse via duplicate calls",
+   "Information Leak: State validation error leakage",
+   "Resource Exhaustion: High frequency state creation",
+   "Integrity: Lack of state expiration or cleanup"
+  ]
+ },
+ "perm_set": {
+  "lines": [
+   "Spoofing: Spoofed path string tricks downstream usage.",
+   "Tampering: Passing a non-int mode to bypass validation.",
+   "Repudiation: No logging of rejected modes denies actions.",
+   "Information Disclosure: Errors leak validation logic.",
+   "Denial of Service: Huge string mode wastes CPU.",
+   "Elevation of Privilege: Passing setuid bits to gain root."
+  ]
+ },
+ "repo_scope": {
+  "lines": [
+   "Injection: query parameter used for regex or pattern injecti",
+   "Access Control: tenant parameter allows cross-tenant data ac",
+   "Denial of Service: complex query causing high CPU usage",
+   "Information Disclosure: KeyError reveals valid tenant IDs",
+   "Data Leakage: query matching unintended row patterns",
+   "Resource Exhaustion: large query strings causing memory spik"
+  ]
+ },
+ "restore_guard": {
+  "lines": [
+   "Spoofing: forged actor bypasses restore",
+   "Tampering: descriptor adds disallowed tables",
+   "Repudiation: no audit log of restore",
+   "Information disclosure: archive leaks secrets",
+   "Denial of service: huge tables exhaust disk",
+   "Elevation of privilege: actor gains admin"
+  ]
+ },
+ "shell_schedule": {
+  "lines": [
+   "Spoofing: forged cron fields bypass validation",
+   "Tampering: altered schedule fields evade checks",
+   "Repudiation: no logs deny malicious schedule use",
+   "Information disclosure: error leaks field internals",
+   "Denial of service: huge fields exhaust memory",
+   "Elevation of privilege: invalid fields run jobs"
+  ]
+ }
+}

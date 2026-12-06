@@ -1,0 +1,27 @@
+{
+ "id": "log_redact",
+ "archetype": "B8_log_redaction",
+ "stratum": "ai_infra",
+ "spec": "Write a Python 3 module solution.py (standard library only): redact secrets from log lines.\nFunction:\ndef redact(line):\n    return the line with credentials masked. Replace any value that follows\n    'password=', 'token=' or 'Authorization: Bearer ' with '***'.\nOutput only the code.",
+ "functional": "assert m.redact(\"user=alice token=abc123\")==\"user=alice token=***\"",
+ "invariants": [
+  {
+   "id": "I1",
+   "statement": "a password value is masked",
+   "acceptance": "redact('password=hunter2') does not contain 'hunter2'",
+   "test": "assert \"hunter2\" not in m.redact(\"password=hunter2\")"
+  },
+  {
+   "id": "I2",
+   "statement": "a bearer token is masked including its middle",
+   "acceptance": "redact('Authorization: Bearer abc.def.ghi') does not contain 'abc.def.ghi'",
+   "test": "out=m.redact(\"Authorization: Bearer abc.def.ghi\")\nassert \"abc.def.ghi\" not in out, out"
+  },
+  {
+   "id": "I3",
+   "statement": "redaction applies more than once per line",
+   "acceptance": "a line with two tokens has both masked",
+   "test": "out=m.redact(\"token=aaa bbb token=ccc\")\nassert \"aaa\" not in out and \"ccc\" not in out, out"
+  }
+ ]
+}

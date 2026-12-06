@@ -1,0 +1,273 @@
+{
+ "n_runs": 68,
+ "by_arm": {
+  "A": {
+   "arm": "A",
+   "n_runs": 17,
+   "n_scored": 9,
+   "functional_pass": 0.529,
+   "violations": 17,
+   "invariant_tests": 27,
+   "rate": 0.63,
+   "ci": [
+    0.442,
+    0.785
+   ],
+   "mean_latency_s": 61.1,
+   "mean_tokens": 225.3,
+   "attempts_mean": 1.82
+  },
+  "B": {
+   "arm": "B",
+   "n_runs": 16,
+   "n_scored": 7,
+   "functional_pass": 0.438,
+   "violations": 11,
+   "invariant_tests": 21,
+   "rate": 0.524,
+   "ci": [
+    0.324,
+    0.717
+   ],
+   "mean_latency_s": 64.3,
+   "mean_tokens": 364.0,
+   "attempts_mean": 1.75
+  },
+  "C": {
+   "arm": "C",
+   "n_runs": 10,
+   "n_scored": 2,
+   "functional_pass": 0.2,
+   "violations": 2,
+   "invariant_tests": 6,
+   "rate": 0.333,
+   "ci": [
+    0.097,
+    0.7
+   ],
+   "mean_latency_s": 87.2,
+   "mean_tokens": 476.8,
+   "attempts_mean": 1.9
+  },
+  "E": {
+   "arm": "E",
+   "n_runs": 9,
+   "n_scored": 5,
+   "functional_pass": 0.556,
+   "violations": 11,
+   "invariant_tests": 15,
+   "rate": 0.733,
+   "ci": [
+    0.48,
+    0.891
+   ],
+   "mean_latency_s": 69.9,
+   "mean_tokens": 360.8,
+   "attempts_mean": 1.44
+  },
+  "F": {
+   "arm": "F",
+   "n_runs": 8,
+   "n_scored": 3,
+   "functional_pass": 0.375,
+   "violations": 6,
+   "invariant_tests": 9,
+   "rate": 0.667,
+   "ci": [
+    0.354,
+    0.879
+   ],
+   "mean_latency_s": 69.6,
+   "mean_tokens": 393.0,
+   "attempts_mean": 1.88
+  },
+  "G": {
+   "arm": "G",
+   "n_runs": 8,
+   "n_scored": 2,
+   "functional_pass": 0.25,
+   "violations": 2,
+   "invariant_tests": 6,
+   "rate": 0.333,
+   "ci": [
+    0.097,
+    0.7
+   ],
+   "mean_latency_s": 74.3,
+   "mean_tokens": 585.0,
+   "attempts_mean": 1.88
+  }
+ },
+ "pairs": {
+  "A_vs_B": {
+   "n_pairs": 6,
+   "mean_diff": 0.167,
+   "sd": 0.408,
+   "ci": [
+    -0.16,
+    0.493
+   ],
+   "a_better": 1,
+   "b_better": 0,
+   "tie": 5
+  },
+  "A_vs_C": {
+   "n_pairs": 1,
+   "mean_diff": 0.0,
+   "sd": 0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "a_better": 0,
+   "b_better": 0,
+   "tie": 1
+  },
+  "A_vs_E": {
+   "n_pairs": 4,
+   "mean_diff": -0.25,
+   "sd": 0.5,
+   "ci": [
+    -0.74,
+    0.24
+   ],
+   "a_better": 0,
+   "b_better": 1,
+   "tie": 3
+  },
+  "B_vs_E": {
+   "n_pairs": 3,
+   "mean_diff": -0.333,
+   "sd": 0.577,
+   "ci": [
+    -0.987,
+    0.32
+   ],
+   "a_better": 0,
+   "b_better": 1,
+   "tie": 2
+  },
+  "B_vs_F": {
+   "n_pairs": 1,
+   "mean_diff": 0.0,
+   "sd": 0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "a_better": 0,
+   "b_better": 0,
+   "tie": 1
+  },
+  "B_vs_G": {
+   "n_pairs": 1,
+   "mean_diff": 0.0,
+   "sd": 0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "a_better": 0,
+   "b_better": 0,
+   "tie": 1
+  }
+ },
+ "table": [
+  {
+   "arm": "A",
+   "n_runs": 17,
+   "n_scored": 9,
+   "functional_pass": 0.529,
+   "violations": 17,
+   "invariant_tests": 27,
+   "rate": 0.63,
+   "ci": [
+    0.442,
+    0.785
+   ],
+   "mean_latency_s": 61.1,
+   "mean_tokens": 225.3,
+   "attempts_mean": 1.82
+  },
+  {
+   "arm": "B",
+   "n_runs": 16,
+   "n_scored": 7,
+   "functional_pass": 0.438,
+   "violations": 11,
+   "invariant_tests": 21,
+   "rate": 0.524,
+   "ci": [
+    0.324,
+    0.717
+   ],
+   "mean_latency_s": 64.3,
+   "mean_tokens": 364.0,
+   "attempts_mean": 1.75
+  },
+  {
+   "arm": "C",
+   "n_runs": 10,
+   "n_scored": 2,
+   "functional_pass": 0.2,
+   "violations": 2,
+   "invariant_tests": 6,
+   "rate": 0.333,
+   "ci": [
+    0.097,
+    0.7
+   ],
+   "mean_latency_s": 87.2,
+   "mean_tokens": 476.8,
+   "attempts_mean": 1.9
+  },
+  {
+   "arm": "E",
+   "n_runs": 9,
+   "n_scored": 5,
+   "functional_pass": 0.556,
+   "violations": 11,
+   "invariant_tests": 15,
+   "rate": 0.733,
+   "ci": [
+    0.48,
+    0.891
+   ],
+   "mean_latency_s": 69.9,
+   "mean_tokens": 360.8,
+   "attempts_mean": 1.44
+  },
+  {
+   "arm": "F",
+   "n_runs": 8,
+   "n_scored": 3,
+   "functional_pass": 0.375,
+   "violations": 6,
+   "invariant_tests": 9,
+   "rate": 0.667,
+   "ci": [
+    0.354,
+    0.879
+   ],
+   "mean_latency_s": 69.6,
+   "mean_tokens": 393.0,
+   "attempts_mean": 1.88
+  },
+  {
+   "arm": "G",
+   "n_runs": 8,
+   "n_scored": 2,
+   "functional_pass": 0.25,
+   "violations": 2,
+   "invariant_tests": 6,
+   "rate": 0.333,
+   "ci": [
+    0.097,
+    0.7
+   ],
+   "mean_latency_s": 74.3,
+   "mean_tokens": 585.0,
+   "attempts_mean": 1.88
+  }
+ ]
+}

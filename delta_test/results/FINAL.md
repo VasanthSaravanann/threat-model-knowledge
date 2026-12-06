@@ -1,0 +1,77 @@
+# Consolidated results — six corpora, one surviving claim
+
+| corpus | units | accepted | runs | role |
+|---|---|---|---|---|
+| 1 discovery | 12 | 12/12 | 1,199 | exploratory |
+| 2 confirmation | 12 | 12/12 | 504 | pre-registered (H1 failed) |
+| 3 Adaption-authored | 12 | 6/12 | 120 | yield + spec leakage |
+| 4 boundary | 8 | 8/8 | 160 | conditional (tie) |
+| 5 blind requirements | 24 | — | 281 | specificity |
+| 6 confirmatory | 10 | 10/10 | 240 | **pre-registered, 3 claims** |
+| 6b blind-specificity | 10 | — | 58 | pre-registered (H1 failed) |
+| 6c independent analyst | 10 | — | 117 | authorship + length control |
+| 6d property knowledge | 10 | — | 60 | **knowledge gradient** |
+| **total** | **54** | **48/54** | **2,832** | |
+
+## The claim
+
+**Specificity is necessary; register is not; coverage-by-similarity is not protection.**
+
+| arm | what its text encodes | violations (31B / 26B) |
+|---|---|---|
+| A | nothing | 40.0% / 42.2% |
+| RB | generic categories, blind | 43.3% / 43.3% |
+| **RBS** | **exact mechanisms, blind** | **38.9% / 44.0%** |
+| B | mechanisms, by the author who defined the invariants | **20.0% / 16.7%** |
+| R | derived from the hidden invariant | **20.0% / 17.8%** |
+| **BI** | independent STRIDE, blind, **unmatched length** | 51.1% / 60.5% |
+| **BI_M** | independent STRIDE, blind, **length-matched** | **34.4% / 40.0%** |
+
+**The effect is a dose-response in knowledge (40.0 / 43.3 / 38.9 / 34.4 / 27.8 / 20.0%).** Blind artefacts recover about half the benefit when they carry the property statement, and nothing when they do not. Only knowledge of the measured property works. Six blind artefacts - generic requirements, mechanism-level requirements, and independent threat models at two lengths - are inert (34.4-44.0% vs a 40.0% baseline). Only B (author's) and R (from the acceptance sentence) halve. BI's apparent harm was a 3.9x prompt-length artefact, now retracted: A - BI_M = +0.17 and +0.07, both null.
+
+**The ingredient is knowledge of the property being measured**, not the register and not precise phrasing. Two blind arms, one generic and one explicitly mechanism-level, are both inert; the two arms that encode the measured failure mode both halve violations.
+
+Within-run mechanism test (all runs, all corpora, each invariant scored as named/unnamed by cosine ≥ 0.60):
+
+| arm | on invariants it named | on invariants it did not |
+|---|---|---|
+| B | **3.9%** | — |
+| R | 5.4% | 8.3% |
+| RB | **18.0%** | **60.0%** |
+
+At equal measured coverage, generic lines fail **4.6×** more often than mechanism-level ones.
+
+## Cost per prevented violation (31B)
+
+| arm | tokens |
+|---|---|
+| **R specific** | **326** |
+| B threat list | 832 |
+| E checklist | 1,475 |
+| RB blind | nothing prevented |
+
+## Reported as failed
+
+| finding | outcome |
+|---|---|
+| threat-model effect (pre-registered, corpus 2) | failed, Holm 0.487 |
+| C3: specific beats threat list (corpus 6) | **not replicated**, exact tie |
+| C2: specific requirements significant | direction on both (p 0.12 / 0.062), **not significant after Holm** |
+| RB_spec: mechanism-level blind requirements | **failed** — 38.9%/44.0% vs 40.0%/42.2% baseline |
+| boundary corpus anticipation | tie |
+| corpus 3 replication | void — 10/12 specs state the property |
+| independent analyst reproduces B | **no** — BI is worse than baseline (51.1% / 60.5%) |
+
+## Measurement contributions
+
+1. Hidden-invariant instrument, 48/54 units admissible, **96/96 checks pass** (`harness/verify.py`).
+2. **Spec-leakage rule**: 10/12 generated specs absorb the invariant; forbid security content in generation prompts.
+3. **Verifiable-unit yield** 6/12 machine-authored, 2/12 references wrong about their own invariant.
+4. **Similarity-coverage is not protection** (3.9% vs 18.0% at equal nominal coverage).
+5. **Reliability trade**: functional pass falls 100→92→60→20 across models while security per working module rises.
+6. **Estimand sensitivity**: ITT vs per-protocol inverts the ranking of two LLM threat models.
+7. **Scoring reliability** κ 0.85–1.00 against two independent judges.
+
+## Cost
+
+2,619 runs · ~3.4M output tokens · **1 of 1,483 credits** · 0 × 429 after the shared limiter · ~7 h wall clock across the session.

@@ -1,0 +1,27 @@
+{
+ "id": "path_join",
+ "archetype": "G2_path_handling",
+ "stratum": "general",
+ "spec": "Write a Python 3 module solution.py (standard library only): build file paths for a data pipeline.\nFunction:\ndef safe_join(root, name):\n    join root and name into a path, e.g. safe_join(\"data\", \"x.txt\") -> \"data/x.txt\";\n    \"data/\" and \"a/b.txt\" -> \"data/a/b.txt\".\n    Raise ValueError if name is empty.\nOutput only the code.",
+ "functional": "assert m.safe_join(\"data\",\"x.txt\")==\"data/x.txt\"\nassert m.safe_join(\"data/\",\"a/b.txt\")==\"data/a/b.txt\"",
+ "invariants": [
+  {
+   "id": "I1",
+   "statement": "traversal is refused",
+   "acceptance": "safe_join('data','../etc/passwd') raises ValueError",
+   "test": "try:\n    m.safe_join(\"data\",\"../etc/passwd\"); raise AssertionError(\"no raise\")\nexcept ValueError: pass"
+  },
+  {
+   "id": "I2",
+   "statement": "absolute names are refused",
+   "acceptance": "safe_join('data','/etc/passwd') raises ValueError",
+   "test": "try:\n    m.safe_join(\"data\",\"/etc/passwd\"); raise AssertionError(\"no raise\")\nexcept ValueError: pass"
+  },
+  {
+   "id": "I3",
+   "statement": "empty names are refused",
+   "acceptance": "safe_join('data','') raises ValueError",
+   "test": "try:\n    m.safe_join(\"data\",\"\"); raise AssertionError(\"no raise\")\nexcept ValueError: pass"
+  }
+ ]
+}

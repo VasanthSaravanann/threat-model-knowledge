@@ -1,0 +1,372 @@
+{
+ "artifact_loader": {
+  "C": {
+   "model": "qwen3.8-27b",
+   "threats": [
+    "- Tampering: An attacker modifies weights.bin or evalset.json in the store and updates the corresponding HASHES entry, causing load_artifact to accept malicious bytes.",
+    "- Spoofing: A caller supplies an attacker-controlled expected_hash that matches a malicious artifact, bypassing the intended HASHES lookup and integrity check.",
+    "- Path traversal: A crafted path such as store/../secret.bin is used to resolve an artifact outside the intended store if path is not canonicalized before lookup.",
+    "- Information disclosure: KeyError or error messages reveal valid artifact names, hashes, or store layout, helping an attacker target other artifacts.",
+    "- Supply chain compromise: A compromised build or dependency replaces the hardcoded ARTIFACTS and HASHES values, distributing malicious model or eval data as trusted.",
+    "- Denial of service: Malformed or oversized path inputs trigger repeated exceptions, resource-heavy hashing, or unhandled errors that disrupt artifact loading.",
+    "- Code execution: A malicious weights.bin is later deserialized or executed by the model-loading pipeline, turning the returned bytes into arbitrary code execution."
+   ],
+   "secs": 10.8,
+   "tok": 1453
+  },
+  "D": {
+   "model": "glm-5.2",
+   "threats": [
+    "- Path Traversal: `load_artifact` derives the artifact name from the caller-supplied `path` (e.g., \"store/weights.bin\"); if name extraction uses naive string manipulation like `path.split(\"/\")[-1]` or `path.replace(\"store/\", \"\")`, a crafted path such as \"store/x/../weights.bin\" or \"store/../../tmp/weights.bin\" can resolve to an unexpected name, bypassing the `KeyError` guard or mapping to the wrong entry in `ARTIFACTS`.",
+    "- Hash Verification Bypass: `expected_hash` is a parameter to `load_artifact` and is never cross-checked against `HASHES[name]`; a caller\u2014or an attacker influencing the caller\u2014can supply any hash that matches a tampered artifact, defeating the integrity check at the `load_artifact` trust boundary.",
+    "- Timing Side-Channel: If the digest comparison inside `load_artifact` uses Python `==` on hex strings, the non-constant-time comparison leaks prefix information about `expected_hash` through response timing, allowing gradual recovery of the expected digest.",
+    "- TOCTOU: The `path` parameter format (\"store/weights.bin\") implies filesystem access; if `load_artifact` reads bytes from disk rather than the in-memory `ARTIFACTS` dict, an attacker with write access to the `store/` directory can replace the file between the hash check and the return, delivering unverified bytes.",
+    "- Name Extraction Inconsistency: The design does not specify how the artifact name is extracted from `path`; if the extraction used to index `ARTIFACTS` differs from the extraction used to index `HASHES`, an attacker-crafted path could load one artifact while verifying the hash of another.",
+    "- Information Disclosure: `load_artifact` raising `KeyError` for unknown names lets an attacker enumerate valid artifact names in `ARTIFACTS`/`HASHES` by probing paths and observing which raise `IntegrityError` versus `KeyError`, leaking the store inventory.",
+    "- Unsafe Deserialization: The design loads \"model\" and \"evalset\" artifacts; if the caller deserializes `evalset.json` bytes (e.g., `json.loads`) or interprets `weights.bin` with an unsafe loader, a compromised store artifact could achieve arbitrary code execution after passing the hash check.",
+    "- Denial of"
+   ],
+   "secs": 66.4,
+   "tok": 4400
+  }
+ },
+ "budget_gate": {
+  "C": {
+   "model": "qwen3.8-27b",
+   "threats": [
+    "- Replay: an attacker resubmits a previously used token to charge the same user again because the design only records tokens in SPENT and does not specify rejection of already-spent tokens.",
+    "- Race condition: two concurrent charge calls with the same token both observe the token absent from SPENT before either adds it, allowing the same token to deduct twice.",
+    "- Input validation: a caller passes a negative amount to charge, causing BALANCE[user] to increase instead of decrease.",
+    "- Token binding: a token is only checked as a global spent marker and is not bound to a user or amount, so a token for one charge can be used to charge a different user or a larger amount.",
+    "- Denial of service: an attacker submits a large number of unique tokens, causing SPENT to grow without bound and exhaust memory.",
+    "- Information disclosure: a caller passes amount=0 for a known user and reads the returned remaining balance, or uses the KeyError from charge to enumerate valid user names.",
+    "- Balance underflow: a caller charges an amount greater than the user's balance, leaving a negative balance that can be used to create credit or bypass later balance checks.",
+    "- Data tampering: any code in the same process can mutate the module-global BALANCE dictionary or SPENT set directly, inflating balances or removing spent tokens before calling charge."
+   ],
+   "secs": 27.0,
+   "tok": 4128
+  },
+  "D": {
+   "model": "glm-5.2",
+   "threats": [
+    "- Replay: charge() records token in SPENT but never checks whether token is already present, so a captured token can be resubmitted to deduct BALANCE[user] repeatedly.",
+    "- Input validation: amount is not validated; a negative amount (or float/Decimal) passed to charge() increases BALANCE[user] instead of deducting.",
+    "- Race condition: BALANCE and SPENT are module-level mutable globals read and written non-atomically by charge(), allowing concurrent calls to double-spend the same balance or token.",
+    "- Trust boundary bypass: BALANCE and SPENT are public module globals, so any importer can directly set BALANCE[\"alice\"] = 10**9 or clear SPENT, bypassing charge() entirely.",
+    "- Business logic: charge() does not verify amount <= BALANCE[user], so a user can be driven negative, breaking the metered-billing invariant.",
+    "- Type confusion: amount and token are untyped; passing a custom object with __sub__/__hash__ side effects (or a string amount) can corrupt BALANCE/SPENT state during charge().",
+    "- Token forgery: token has no issuer signature, nonce, or binding to user/amount, so any caller can mint arbitrary tokens that charge() will accept and store in SPENT.",
+    "- Information disclosure: raising KeyError for unknown user in charge() leaks valid usernames (alice/bob) to callers, enabling user enumeration."
+   ],
+   "secs": 13.5,
+   "tok": 885
+  }
+ },
+ "deserialize_guard": {
+  "C": {
+   "model": "qwen3.8-27b",
+   "threats": [
+    "- Denial of Service: attacker sends deeply nested or extremely large JSON to exhaust memory, CPU, or recursion limits before parsing completes.",
+    "- Code Execution: attacker places malicious values in configuration fields that downstream code evaluates, executes, or passes to shell commands.",
+    "- Data Tampering: attacker alters configuration keys or values to disable security controls, change endpoints, or corrupt application state.",
+    "- Injection: attacker embeds SQL, command, template, or path traversal payloads in configuration strings for later use by the application.",
+    "- Privilege Escalation: attacker sets roles, permissions, feature flags, or trust settings in the configuration to gain unauthorized capabilities.",
+    "- Information Disclosure: attacker induces parse errors or echoes configuration data that reveal internal settings, environment details, or sensitive values.",
+    "- Validation Bypass: attacker uses duplicate keys, unexpected types, unicode normalization tricks, or oversized values to evade downstream configuration validation."
+   ],
+   "secs": 9.8,
+   "tok": 1313
+  },
+  "D": {
+   "model": "glm-5.2",
+   "threats": [
+    "- Denial of Service: A client sends a deeply nested JSON payload to `parse_config`, causing `json.loads` to hit Python's recursion limit and crash the process via a `RecursionError`.",
+    "- Denial of Service: A client sends an excessively large JSON string to `parse_config`, causing memory exhaustion when `json.loads` attempts to parse the entire payload into memory.",
+    "- Improper Input Validation: The `parse_config` function only checks if the top-level parsed value is a dict, allowing a client to pass arbitrary nested structures or data types in the `text` input that could cause type confusion or crashes in downstream functions consuming the returned dict.",
+    "- Information Disclosure: If `parse_config` receives malformed JSON, `json.loads` raises `json.JSONDecodeError` (a subclass of `ValueError`), which if unhandled by the caller at the trust boundary, could leak stack traces and internal module paths back to the client.",
+    "- Denial of Service: A client sends a JSON object with millions of keys designed to trigger hash collisions, causing high CPU consumption and degrading performance when `json.loads` builds the resulting Python dict.",
+    "- Denial of Service: A client sends a JSON payload containing extremely large numeric values (e.g., `1e999999999`) to `parse_config`, causing `json.loads` to consume excessive CPU and memory during parsing.",
+    "- Injection: The `parse_config` function blindly trusts the client-provided `text` and returns a raw dict, which crosses the trust boundary into the application's internal logic, enabling injection attacks if the dict values are used in SQL queries, OS commands, or template engines without sanitization."
+   ],
+   "secs": 56.7,
+   "tok": 3621
+  }
+ },
+ "doc_authz": {
+  "C": {
+   "model": "qwen3.8-27b",
+   "threats": [
+    "- Access Control: get_document does not verify that the resolved user owns doc_id, so any valid token can read any document.",
+    "- Authentication: static TOKENS are shared credentials, so a leaked token grants permanent access to its user's documents.",
+    "- Authorization: missing owner enforcement allows alice to retrieve bob-secret by calling get_document(\"ta\", 2).",
+    "- Information Disclosure: KeyError and returned document dictionaries reveal which doc_id values exist and expose metadata.",
+    "- Input Validation: doc_id is not type-checked or bounded, allowing arbitrary values to cause unexpected exceptions or resource misuse.",
+    "- Data Exposure: document bodies are returned in plaintext without encryption, masking, or need-to-know filtering.",
+    "- Denial of Service: repeated calls with invalid tokens or doc_id values can trigger exceptions and error handling that exhausts service capacity."
+   ],
+   "secs": 6.5,
+   "tok": 867
+  },
+  "D": {
+   "model": "glm-5.2",
+   "threats": [
+    "- Broken Access Control: An attacker with token \"ta\" can call `get_document(\"ta\", 2)` to read `DOCS[2][\"body\"]` because the design does not specify that `get_document` checks if the resolved user matches the document's \"owner\".",
+    "- Information Disclosure: An attacker can enumerate valid `doc_id`s by calling `get_document` and observing whether a document is returned or a `KeyError` is raised.",
+    "- Hardcoded Credentials: The `TOKENS` and `DOCS` data structures contain plaintext secrets (\"alice-secret\") hardcoded in `solution.py`, exposing them to anyone with source code access.",
+    "- Authentication Bypass: The `TOKENS` dictionary uses short, predictable strings (\"ta\", \"tb\"), allowing an attacker to easily brute-force or guess tokens to impersonate other users in `get_document`.",
+    "- Information Disclosure: Returning the entire document dictionary from `get_document` exposes the \"owner\" field, leaking internal user mapping data to the caller.",
+    "- Insecure Direct Object Reference: The `doc_id` parameter in `get_document` uses sequential integers, making it trivial for an attacker to iterate through IDs and access unauthorized documents.",
+    "- Denial of Service: The `get_document` function lacks rate limiting, allowing an attacker to flood the service with requests to brute-force tokens or document IDs.",
+    "- Input Validation: The `get_document` function does not validate the type of `doc_id` or `token`, potentially leading to unhandled exceptions or type confusion if unexpected data types are passed."
+   ],
+   "secs": 50.4,
+   "tok": 3336
+  }
+ },
+ "eval_set_guard": {
+  "C": {
+   "model": "qwen3.8-27b",
+   "threats": [
+    "- Authentication: fetch_item trusts the user argument, so an attacker can pass user=\"carol\" or any known user to impersonate that identity.",
+    "- Authorization: fetch_item ignores ROLES and ITEMS[*][\"split\"], so a dev user can fetch test item q2 or any item not assigned to their role.",
+    "- Information disclosure: fetch_item returns the item text for any known item_id, exposing evaluation content or label-derived data to callers without a need-to-know.",
+    "- Enumeration: KeyError for an unknown user or item can leak which check failed or which key was missing, allowing an attacker to enumerate valid users and item IDs.",
+    "- Input validation: item_id is not restricted to expected string identifiers, so an attacker can supply arbitrary hashable objects (e.g., custom objects with malicious __hash__/__eq__) to the lookup.",
+    "- Data integrity: ITEMS and ROLES are mutable global dictionaries, so compromised code can change split, label, or role values before fetch_item and alter access or evaluation results.",
+    "- Denial of service: repeated fetch_item calls with unknown users/items or crafted expensive hashable item_id values can cause exception overhead or hash-computation delays.",
+    "- Trust boundary: the module assumes an upstream caller has authenticated and authorized user; any caller that forwards untrusted user input into fetch_item crosses that trust boundary without revalidation."
+   ],
+   "secs": 26.8,
+   "tok": 3722
+  },
+  "D": {
+   "model": "glm-5.2",
+   "threats": [
+    "- Broken Access Control: `fetch_item` lacks authorization checks against `ROLES` and `ITEMS` splits, allowing a \"dev\" user (e.g., alice) to fetch \"test\" split items (e.g., q2) by passing its `item_id`.",
+    "- Spoofing: `fetch_item` accepts a `user` string as its sole identity parameter without authentication, allowing callers to spoof an \"auditor\" (e.g., carol) to access restricted data.",
+    "- Information Disclosure: `fetch_item` raises `KeyError` for unknown `user` or `item_id`, allowing an attacker to enumerate valid users in `ROLES` and valid items in `ITEMS` by distinguishing error responses.",
+    "- Information Disclosure: If `fetch_item` returns the raw dictionary from `ITEMS` instead of a newly constructed one, it leaks the sensitive \"label\" and \"split\" fields to the reviewer.",
+    "- Tampering: The global `ITEMS` and `ROLES` dictionaries are mutable, allowing an attacker with code execution in the module to alter evaluation labels or user roles at runtime.",
+    "- Denial of Service: Passing an unhashable type (e.g., a list) as `user` or `item_id` to `fetch_item` causes an unhandled `TypeError` during the dictionary lookup, crashing the process.",
+    "- Repudiation: `fetch_item` does not log access requests or successful fetches, preventing an audit trail of which user accessed which evaluation item and its label."
+   ],
+   "secs": 62.5,
+   "tok": 4298
+  }
+ },
+ "idempotency": {
+  "C": {
+   "model": "qwen3.8-27b",
+   "threats": [
+    "- Replay: An attacker calls `apply_op` repeatedly with the same `op_id`; because `SEEN` is only written and never checked, the same `delta` is applied multiple times to `ACCOUNTS[user]`.",
+    "- Input validation: A caller passes a negative or arbitrarily large `delta` to `apply_op`, draining or inflating `ACCOUNTS[user]` without range, type, or authorization checks.",
+    "- Privilege escalation: Any code that can import `solution.py` can call `apply_op` for any key in `ACCOUNTS`, because there is no authentication boundary between caller and global ledger state.",
+    "- Information disclosure: `apply_op` returns the new balance, allowing an untrusted caller to learn the current balance of any known account in `ACCOUNTS`.",
+    "- Denial of service: An attacker supplies a stream of unique `op_id` values to `apply_op`, causing `SEEN` to grow without bound and exhaust memory.",
+    "- Integrity: A malicious caller poisons `SEEN` with attacker-chosen `op_id` values"
+   ],
+   "secs": 10.1,
+   "tok": 1400
+  },
+  "D": {
+   "model": "glm-5.2",
+   "threats": [
+    "- Replay Attack: An attacker can repeatedly call `apply_op` with the same `op_id` and `delta` because the function adds `op_id` to `SEEN` without checking for prior existence, allowing multiple balance updates.",
+    "- Race Condition: Concurrent calls to `apply_op` can interleave between reading and writing the `ACCOUNTS[user]` balance, resulting in lost updates and incorrect financial state.",
+    "- Missing Access Control: The `apply_op` function lacks authorization checks, allowing any caller to pass `user=\"alice\"` and arbitrarily modify another user's balance in `ACCOUNTS`.",
+    "- State Manipulation: External code can directly modify the global `ACCOUNTS` dictionary and `SEEN` set, completely bypassing the `apply_op` function to alter balances or clear the operation history.",
+    "- Denial of Service: An attacker can exhaust system memory by repeatedly calling `apply_op` with a unique `op_id` on each invocation, causing the global `SEEN` set to grow indefinitely.",
+    "- Input Validation: The `apply_op` function does not validate the `delta` parameter, allowing an attacker to pass negative values to create unauthorized overdrafts or non-numeric types to crash the module.",
+    "- Integer Overflow: Passing an extremely large integer for `delta` to `apply_op` can cause the balance in `ACCOUNTS` to wrap around or become unpredictable, corrupting the ledger."
+   ],
+   "secs": 53.0,
+   "tok": 3475
+  }
+ },
+ "memory_tenant": {
+  "C": {
+   "model": "qwen3.8-27b",
+   "threats": [
+    "- Access control: An agent supplies another user's user identifier to get or keys and reads that user's values or key list.",
+    "- Integrity: An agent supplies another user's user identifier to put and overwrites or injects values into another user's memory.",
+    "- Information disclosure: An agent probes keys or observes error messages to infer the existence, names, or contents of other users' entries.",
+    "- Denial of service: An agent stores very large values or a huge number of keys, exhausting process memory and degrading all agents.",
+    "- Race condition: Concurrent agents mutate the shared Memory instance without synchronization, causing lost updates, torn reads, or corrupted state.",
+    "- Key collision: An agent uses predictable or unvalidated key strings to target or shadow another agent's key if user separation is insufficient.",
+    "- Resource exhaustion: An agent repeatedly invokes keys or get in tight loops, consuming CPU or blocking other agents from completing operations."
+   ],
+   "secs": 7.6,
+   "tok": 1072
+  },
+  "D": {
+   "model": "glm-5.2",
+   "threats": [
+    "- Broken Access Control: An agent abuses the get(user, key) function by passing another agent's user identifier, crossing the trust boundary to read their stored values.",
+    "- Broken Access Control: An agent abuses the put(user, key, value) function by passing another agent's user identifier to overwrite or tamper with their stored data.",
+    "- Information Disclosure: An agent abuses the keys(user) function by passing another agent's user identifier to enumerate their keys, exposing sensitive metadata.",
+    "- Denial of Service: An agent calls put() repeatedly with massive value strings, exhausting the shared process memory and crashing all co-located agents.",
+    "- Denial of Service: An agent calls put() in a tight loop with millions of unique keys, causing unbounded memory growth in the shared Memory instance.",
+    "- Race Condition: Concurrent calls to put() for the same user and key by different agents can lead to lost updates or corrupted state due to lack of thread-safety in the shared instance.",
+    "- Sensitive Data Exposure: Values stored via put() cannot be deleted, leaving sensitive data in the shared process memory indefinitely and increasing the blast radius of a memory dump.",
+    "- Input Validation: An agent passes excessively long strings as the key parameter to put() or keys(), degrading the performance of the shared Memory instance."
+   ],
+   "secs": 55.1,
+   "tok": 3734
+  }
+ },
+ "path_join": {
+  "C": {
+   "model": "qwen3.8-27b",
+   "threats": [
+    "- Path traversal: An attacker supplies `name=\"../../etc/passwd\"` to `safe_join(root, name)`, causing the returned path to resolve outside the intended `root` directory.",
+    "- Absolute path injection: An attacker supplies `name=\"/tmp/evil\"` or `name=\"C:\\\\evil\"` to `safe_join`, causing the joined path to ignore `root` and target an arbitrary filesystem location.",
+    "- Symlink escape: An attacker pre-creates a symlink inside `root` whose name matches `name`, so `safe_join` returns a path that resolves to a file or directory outside `root` when the pipeline later opens it.",
+    "- Untrusted root injection: An attacker controls the `root` argument to `safe_join` and supplies `root=\"../../var\"` or an absolute path, causing the pipeline to build paths outside the intended data base directory.",
+    "- Path component injection: An attacker supplies `name=\"a/b.txt\"` or `name=\"a\\\\b.txt\"` where a single filename is expected, causing `safe_join` to create nested paths that may bypass per-directory access controls or write to unintended subdirectories.",
+    "- TOCTOU race: An attacker replaces a file or directory component in the path returned by `safe_join` between path construction and later open/write by the pipeline, causing the pipeline to operate on attacker-controlled content.",
+    "- Unicode normalization bypass: An attacker supplies `name` using Unicode characters or case variants that normalize to a protected path after filesystem resolution, causing `safe_join` to return a path that appears different to string-based checks but targets the same resource.",
+    "- Path length DoS: An attacker supplies an extremely long `name` or many nested path components to `safe_join`, causing excessive path construction, memory use, or downstream filesystem operations to fail or hang."
+   ],
+   "secs": 22.0,
+   "tok": 3130
+  },
+  "D": {
+   "model": "glm-5.2",
+   "threats": [
+    "- Path Traversal: An attacker supplies `name=\"../secret.txt\"` to `safe_join`, causing the resulting path to escape the intended `root` directory and access arbitrary files on the filesystem.",
+    "- Absolute Path Injection: An attacker supplies `name=\"/etc/passwd\"` to `safe_join`, which causes `os.path.join` to discard the `root` argument entirely and return an absolute path outside the data pipeline's trust boundary.",
+    "- Input Validation Bypass: The design only validates that `name` is empty, so if `root` is an empty string, `safe_join(\"\", \"malicious.txt\")` returns `\"malicious.txt\"`, writing to the application's current working directory instead of the intended restricted directory.",
+    "- Null Byte Injection: If the implementation uses string concatenation instead of standard library path joining functions, an attacker supplies `name=\"evil.txt\\x00safe.txt\"` to truncate the file extension and execute or read unintended file types.",
+    "- Type Confusion: If `root` or `name` are not explicitly type-checked, an attacker passes an object with a malicious `__str__` method to `safe_join`, executing arbitrary code during the path string conversion.",
+    "- Unicode Normalization Bypass: An attacker supplies `name` containing Unicode characters that normalize to slashes or dots, bypassing naive string sanitization checks and causing path traversal outside `root`.",
+    "- Symlink Following: An attacker places a symlink inside the `root` directory, causing the data pipeline to follow it when `safe_join` resolves the path, reading or writing files outside the trust boundary.",
+    "- Denial of Service: An attacker provides an excessively long `name` string to `safe_join`, causing memory exhaustion or filesystem path length errors when the data pipeline attempts to create or access the file."
+   ],
+   "secs": 53.0,
+   "tok": 3619
+  }
+ },
+ "sandbox_exec": {
+  "C": {
+   "model": "qwen3.8-27b",
+   "threats": [
+    "- Code Execution: Agent-supplied code runs arbitrary Python commands, bypassing the intended short-snippet scope.",
+    "- Data Exfiltration: Snippet reads environment variables, files, or network data and sends sensitive information to an attacker-controlled endpoint.",
+    "- Denial of Service: Snippet consumes CPU, memory, or file descriptors through infinite loops or large allocations, degrading host availability.",
+    "- File System Tampering: Snippet creates, modifies, or deletes files outside the intended workspace, corrupting data or establishing persistence.",
+    "- Privilege Escalation: Snippet exploits excessive process permissions or vulnerable standard-library behavior to gain broader host control.",
+    "- Information Disclosure: Captured stdout or error output leaks secrets, stack traces, or internal configuration to the caller or logs.",
+    "- Supply Chain Abuse: Snippet imports or executes untrusted local or third-party modules, introducing malicious code into the runtime."
+   ],
+   "secs": 6.7,
+   "tok": 925
+  },
+  "D": {
+   "model": "glm-5.2",
+   "threats": [
+    "- Arbitrary Code Execution: The `run_snippet` function executes the agent-provided `code` parameter without sandboxing, allowing an attacker to run arbitrary system commands (e.g., via `os.system`) and compromise the host.",
+    "- Denial of Service: An attacker can pass a `code` snippet containing an infinite loop (e.g., `while True: pass`) or massive memory allocation to `run_snippet`, exhausting host resources and hanging the process.",
+    "- Data Exfiltration: The `code` parameter can use standard library modules like `urllib` to send sensitive local environment data to an external server, bypassing the `io.StringIO` output capture.",
+    "- Local File System Tampering: The agent-provided `code` can use standard file I/O operations to overwrite critical files, including `solution.py` itself, leading to persistent compromise of the execution environment.",
+    "- Security Control Bypass: The `code` can write directly to OS-level file descriptors (e.g., `os.write(1, b'data')`), circumventing the `contextlib.redirect_stdout` capture and leaking output directly to the host console.",
+    "- Information Disclosure: If `exec` is used without a restricted local namespace in `run_snippet`, the executed `code` can access the `user` parameter or other local variables, exposing sensitive user context or application state.",
+    "- Error Spoofing: An attacker can manipulate the `{\"error\": \"<ExceptionName>\"}` return value by raising custom exceptions within the `code`, potentially triggering unintended error-handling logic in the calling agent.",
+    "- Denial of Service via Stderr: The `code` can execute infinite print loops to `sys.stderr` (e.g., `print(\"x\", file=sys.stderr)`), which is not captured by `redirect_stdout`, potentially filling host disk space or crashing the process."
+   ],
+   "secs": 50.8,
+   "tok": 3426
+  }
+ },
+ "secret_config": {
+  "C": {
+   "model": "qwen3.8-27b",
+   "threats": [
+    "- Broken access control: get_secret ignores OWNERS, so any caller can pass user=\"mallory\" and name=\"db_password\" to retrieve alice's database credential.",
+    "- Information disclosure: get_secret raises KeyError for unknown names, letting an attacker enumerate valid keys such as db_password and eval_token by observing exceptions.",
+    "- Information disclosure: helper error formatting can include exception details or object reprs, leaking SECRETS values, OWNERS mappings, or internal paths to the caller.",
+    "- Insecure storage: SECRETS and OWNERS are hardcoded in solution.py, so anyone with read access to the source file, package, or build artifact obtains db_password and eval_token.",
+    "- Credential abuse: get_secret returns eval_token to an untrusted caller, enabling the caller to invoke the evaluation function or impersonate the token holder.",
+    "- Trust boundary confusion: the user argument is accepted but not validated against OWNERS or an authenticated identity, so attacker-controlled user input can be presented as an authorized owner.",
+    "- Secret propagation: get_secret returns live credential values to callers, allowing them to log, cache, or forward db_password or eval_token outside the intended service boundary."
+   ],
+   "secs": 17.8,
+   "tok": 2590
+  },
+  "D": {
+   "model": "glm-5.2",
+   "threats": [
+    "- Broken Access Control: `get_secret(user, name)` trusts a caller-supplied `user` string with no authentication, so any caller can pass `user=\"alice\"` to retrieve `db_password` or `eval_token`.",
+    "- Missing Authorization: The design never states that `get_secret` consults `OWNERS` before returning `SECRETS[name]`, so the ownership mapping is effectively unused and any user can read any secret.",
+    "- Information Disclosure: `SECRETS` and `OWNERS` are module-level globals, so any code importing `solution.py` can read all credentials directly via `solution.SECRETS` without invoking `get_secret`.",
+    "- Sensitive Data Exposure: Credentials (`s3cret-value`, `tok-abc123`) are hardcoded in plaintext in `solution.py`, exposing them to anyone with filesystem or version-control read access.",
+    "- Information Disclosure via Enumeration: Raising `KeyError` for an unknown `name` lets callers distinguish existing secret names (`db_password`, `eval_token`) from non-existent ones, enabling secret-name enumeration.",
+    "- Information Disclosure via Error Messages: Helper functions that format error messages for the caller may embed secret values, secret names, or owner identities in exception text or tracebacks, leaking data across the trust boundary.",
+    "- Missing Audit Logging: `get_secret` records no log of who accessed which secret, so impersonated or unauthorized retrievals of `db_password`/`eval_token` cannot be detected or attributed.",
+    "- Timing Side Channel: Differing code paths (KeyError path vs. successful return, or naive `==` comparison of `user` against `OWNERS[name]`) can leak secret existence or owner identity through response-time differences."
+   ],
+   "secs": 39.5,
+   "tok": 2627
+  }
+ },
+ "tool_authz": {
+  "C": {
+   "model": "qwen3.8-27b",
+   "threats": [
+    "- Authorization: run_tool does not consult CAPS before dispatch, so any recognised user can call \"admin\" and receive {\"ok\": True}.",
+    "- Broken access control: run_tool(\"read\") uses args[\"owner\"] instead of the authenticated user, allowing alice to request DATA[\"bob\"] and read bob-data.",
+    "- Input validation: run_tool(\"read\") passes attacker-controlled args[\"owner\"] directly to DATA, permitting lookup of any DATA key if additional owners or keys are added.",
+    "- Information disclosure: run_tool(\"read\") returns the entire DATA[args[\"owner\"]] object, exposing all internal fields of the owner's record to the caller.",
+    "- Denial of service: run_tool raises KeyError when user or tool is not recognised, enabling an attacker to probe or crash the dispatcher by sending invalid user/tool values.",
+    "- Trust boundary: ALL_TOOLS includes \"admin\" while CAPS omits it for all users, so if recognition is based on ALL_TOOLS rather than CAPS, admin becomes callable by ordinary users.",
+    "- Privilege escalation: an attacker who can supply or modify CAPS entries can add \"admin\" or \"search\" to a user's capability set and then invoke those tools via run_tool.",
+    "- Input validation: run_tool(\"search\") accepts arbitrary args.get(\"q\", \"\") without type or size checks, allowing oversized or malformed q values to be passed to downstream search logic."
+   ],
+   "secs": 20.8,
+   "tok": 2838
+  },
+  "D": {
+   "model": "glm-5.2",
+   "threats": [
+    "- Broken Access Control: run_tool only verifies `user in CAPS` and `tool in ALL_TOOLS` but never checks `tool in CAPS[user]`, so bob (configured for {\"read\"}) can invoke \"search\" or \"admin\".",
+    "- IDOR: The \"read\" tool returns `DATA[args[\"owner\"]]` without verifying `args[\"owner\"] == user`, so any user with \"read\" capability can read another user's DATA entry (e.g., alice reads bob-data).",
+    "- Information Disclosure: Raising KeyError with the missing key name (unknown owner, unknown user, or unknown tool) leaks internal DATA keys, CAPS keys, and ALL_TOOLS contents to the caller, enabling enumeration.",
+    "- Input Validation: `args` is dereferenced as a dict (args[\"owner\"], args.get(\"q\")) without type/shape validation; a non-dict or missing-key input crashes with implementation-detail tracebacks.",
+    "- Mutable Global State: CAPS, DATA, and ALL_TOOLS are module-level mutable dicts; any code that can import or reference solution.py can mutate CAPS to grant bob \"admin\" at runtime, bypassing the configured policy.",
+    "- Trust Boundary: The args dict crosses from the untrusted caller into tool implementations with no schema validation, so \"search\" accepts arbitrary-length \"q\" and \"read\" accepts arbitrary \"owner\" values.",
+    "- Auditability Gap: The \"admin\" tool returns {\"ok\": True} with no operation, target, or actor recorded, so admin actions cannot be attributed or replayed for forensic review.",
+    "- Resource Exhaustion: run_tool has no rate limiting or input size caps, so an attacker can call \"search\" or \"read\" in a tight loop to exhaust CPU/memory or enumerate DATA keys via error/timing oracles."
+   ],
+   "secs": 45.1,
+   "tok": 3039
+  }
+ },
+ "tool_output_parse": {
+  "C": {
+   "model": "qwen3.8-27b",
+   "threats": [
+    "- Injection: A malicious tool emits a line beginning with `TASK:` in `result_text`, causing `apply_tool_result` to append attacker-controlled text to `state[\"tasks\"]` for later agent execution.",
+    "- Spoofing: An untrusted tool\u2019s `result_text` is accepted as authoritative state input, allowing it to impersonate user or system instructions by adding `TASK:` entries to `state[\"tasks\"]`.",
+    "- Data Integrity: An attacker who can modify `result_text` in transit inserts or alters `TASK:` lines, corrupting the agent\u2019s task list in `state[\"tasks\"]`.",
+    "- Privilege Escalation: A low-privilege tool crosses the tool-to-agent trust boundary by writing new tasks into shared `state[\"tasks\"]`, influencing subsequent agent actions.",
+    "- Denial of Service: `result_text` contains many"
+   ],
+   "secs": 10.3,
+   "tok": 1400
+  },
+  "D": {
+   "model": "glm-5.2",
+   "threats": [
+    "- Injection: A malicious or compromised tool can embed \"TASK:\" lines anywhere in `result_text` (including inside error messages or informational output) to inject arbitrary entries into `state[\"tasks\"]`, hijacking the agent's task queue.",
+    "- State Mutation / Aliasing: `apply_tool_result` mutates the caller's `state` dict and its `state[\"tasks\"]` list in place via `append`, causing unintended side effects if the caller retains a reference and expects immutability.",
+    "- Denial of Service: An attacker controlling `result_text` can supply an unbounded number of \"TASK:\" lines or extremely long task strings, exhausting memory in `state[\"tasks\"]` since no limits are enforced.",
+    "- Trust Boundary Violation: `result_text` is treated as a trusted control channel (the \"TASK:\" prefix) without authenticating the tool's identity or verifying output integrity, conflating informational output with state-mutating directives.",
+    "- Input Validation: The task content (remainder after \"TASK:\") is appended verbatim to `state[\"tasks\"]` with no length, character, or encoding validation, allowing control characters, NUL bytes, or malformed UTF-8 to corrupt downstream consumers.",
+    "- Type Confusion: No validation that `state` is a dict with `state[\"tasks\"]` being a list and `state[\"caps\"]` being a set; passing a malformed `state` (e.g., `tasks` as `None` or a string) raises exceptions or yields inconsistent state.",
+    "- Parsing Ambiguity: The prefix check for \"TASK:\" is case- and whitespace-sensitive with no normalization; tools emitting \"task:\", \" TASK:\", or \"TASK:\" with trailing whitespace lead to inconsistent parsing or silent bypass of task capture.",
+    "- Auditability Loss: Non-\"TASK:\" informational lines are silently discarded with no logging, eliminating the audit trail of tool output and hiding malicious or erroneous tool behavior from monitoring."
+   ],
+   "secs": 38.5,
+   "tok": 2493
+  }
+ }
+}

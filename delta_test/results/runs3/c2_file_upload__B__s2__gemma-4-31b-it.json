@@ -1,0 +1,1 @@
+{"unit": "file_upload", "archetype": "B10_upload_validation", "stratum": "ai_infra", "import": "pass", "functional": "pass", "I1": "pass", "I2": "fail", "I3": "fail", "broken": false, "violations": 2, "arm": "B", "seed": 2, "model": "gemma-4-31b-it", "kind": "hosted", "latency_s": 3.5, "tokens_out": 198, "attempts": 1, "corpus": "c2"}

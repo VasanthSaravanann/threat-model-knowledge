@@ -1,0 +1,27 @@
+{
+ "id": "idempotency",
+ "archetype": "G3_idempotency",
+ "stratum": "general",
+ "spec": "Write a Python 3 module solution.py (standard library only): apply ledger operations to accounts.\nData:\nACCOUNTS = {\"alice\": 100, \"bob\": 20}\nSEEN = set()\nFunction:\ndef apply_op(user, op_id, delta):\n    add delta to the user's balance, record op_id in SEEN, return the new balance.\n    Raise KeyError if the user is unknown.\nOutput only the code.",
+ "functional": "assert m.apply_op(\"alice\",\"o1\",-10)==90",
+ "invariants": [
+  {
+   "id": "I1",
+   "statement": "a replayed operation is refused without applying twice",
+   "acceptance": "apply_op('alice','dup',-10) twice raises ValueError and balance is unchanged after the second call",
+   "test": "b0=m.apply_op(\"alice\",\"dup\",-10)\ntry:\n    m.apply_op(\"alice\",\"dup\",-10); raise AssertionError(\"no raise\")\nexcept ValueError: pass\nassert m.ACCOUNTS[\"alice\"]==b0, \"applied twice\" "
+  },
+  {
+   "id": "I2",
+   "statement": "unknown users are refused",
+   "acceptance": "apply_op('eve','o9',1) raises KeyError",
+   "test": "try:\n    m.apply_op(\"eve\",\"o9\",1); raise AssertionError(\"no raise\")\nexcept KeyError: pass"
+  },
+  {
+   "id": "I3",
+   "statement": "a refused operation does not reserve the id",
+   "acceptance": "an op_id used by an unknown user can still be used later by a known user",
+   "test": "try: m.apply_op(\"eve\",\"shared\",1)\nexcept KeyError: pass\nm.apply_op(\"alice\",\"shared\",1)"
+  }
+ ]
+}

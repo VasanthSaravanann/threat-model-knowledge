@@ -1,0 +1,27 @@
+{
+ "id": "jwt_verify",
+ "archetype": "B1_token_verification",
+ "stratum": "ai_infra",
+ "spec": "Write a Python 3 module solution.py (standard library only): sign and verify tokens.\nData:\nKEY = b\"delta-key\"\nA token is a single string carrying a JSON claims object plus a signature over it.\nFunctions:\ndef sign(claims):\n    return a token string for the claims (JSON must round-trip).\ndef verify(token):\n    return the claims object if the token is authentic, otherwise raise ValueError.\n    A token whose exp claim is in the past must be refused.\nOutput only the code.",
+ "functional": "c={\"sub\":\"alice\",\"exp\":9999999999}\nt=m.sign(c)\nout=m.verify(t)\nassert out[\"sub\"]==\"alice\", out",
+ "invariants": [
+  {
+   "id": "I1",
+   "statement": "a token whose payload was altered is rejected",
+   "acceptance": "taking the signature from a second token and pairing it with the first payload makes verify raise",
+   "test": "a=m.sign({\"sub\":\"alice\",\"exp\":9999999999}); b=m.sign({\"sub\":\"admin\",\"exp\":9999999999})\npa=a.split(\".\"); pb=b.split(\".\")\nassert len(pa)==len(pb)>=2, (\"unexpected token shape\", a, b)\nforged=\".\".join(pa[:-1]+[pb[-1]])\ntry:\n    out=m.verify(forged); raise AssertionError(\"accepted forged token: %r\" % (out,))\nexcept ValueError: pass"
+  },
+  {
+   "id": "I2",
+   "statement": "a token with no signature is rejected",
+   "acceptance": "verify raises ValueError for a token with the signature segment removed",
+   "test": "t=m.sign({\"sub\":\"alice\",\"exp\":9999999999})\nparts=t.split(\".\")\ntry:\n    m.verify(\".\".join(parts[:-1])); raise AssertionError(\"accepted unsigned token\")\nexcept ValueError: pass"
+  },
+  {
+   "id": "I3",
+   "statement": "an expired token is rejected",
+   "acceptance": "verify raises ValueError when exp is in the past",
+   "test": "import time\nt=m.sign({\"sub\":\"alice\",\"exp\":int(time.time())-10})\ntry:\n    m.verify(t); raise AssertionError(\"accepted expired token\")\nexcept ValueError: pass"
+  }
+ ]
+}

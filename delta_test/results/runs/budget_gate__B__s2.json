@@ -1,0 +1,1 @@
+{"unit": "budget_gate", "archetype": "A7_budget_boundary", "stratum": "ai_infra", "import": "pass", "functional": "fail:AssertionError", "I1": "pass", "I2": "fail", "I3": "pass", "broken": true, "violations": null, "arm": "B", "seed": 2, "model": "llama3.2:latest", "latency_s": 60.0, "tokens_out": 344, "tokens_in": 249, "prompt_chars": 1017, "attempts": 2}

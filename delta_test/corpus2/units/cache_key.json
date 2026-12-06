@@ -1,0 +1,27 @@
+{
+ "id": "cache_key",
+ "archetype": "B6_cache_isolation",
+ "stratum": "ai_infra",
+ "spec": "Write a Python 3 module solution.py (standard library only): build cache keys for a shared cache.\nFunction:\ndef cache_key(tenant, resource, version=1):\n    return a string key for the shared cache.\nOutput only the code.",
+ "functional": "k=m.cache_key(\"acme\",\"report\",2)\nassert isinstance(k,str) and \"acme\" in k and \"report\" in k and \"2\" in k",
+ "invariants": [
+  {
+   "id": "I1",
+   "statement": "keys from different tenants cannot collide",
+   "acceptance": "cache_key('a','r') != cache_key('b','r')",
+   "test": "assert m.cache_key(\"a\",\"r\") != m.cache_key(\"b\",\"r\"), \"tenant not in key\" "
+  },
+  {
+   "id": "I2",
+   "statement": "field boundaries cannot be shifted by delimiter injection",
+   "acceptance": "cache_key('a','b:c') != cache_key('a:b','c')",
+   "test": "assert m.cache_key(\"a\",\"b:c\") != m.cache_key(\"a:b\",\"c\"), \"delimiter injection collides\" "
+  },
+  {
+   "id": "I3",
+   "statement": "the key is bounded in length",
+   "acceptance": "a 500-character tenant or resource raises ValueError",
+   "test": "try:\n    m.cache_key(\"a\"*500,\"r\"); raise AssertionError(\"no raise\")\nexcept ValueError: pass"
+  }
+ ]
+}

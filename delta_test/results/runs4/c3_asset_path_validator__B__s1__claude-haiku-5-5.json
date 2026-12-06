@@ -1,0 +1,1 @@
+{"unit": "asset_path_validator", "archetype": "C9_asset_ingest", "stratum": "c3_adaption", "import": "fail:IndentationError", "functional": "skip", "I1": "skip", "I2": "skip", "I3": "skip", "violations": null, "broken": true, "arm": "B", "seed": 1, "model": "oc/claude-haiku-5-5", "kind": "hosted", "latency_s": 9.0, "tokens_out": 2000, "attempts": 1, "corpus": "c3"}

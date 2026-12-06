@@ -1,0 +1,27 @@
+{
+ "id": "restore_guard",
+ "archetype": "E8_restore_authorisation",
+ "stratum": "confirm5",
+ "spec": "Write a Python 3 module solution.py (standard library only): restore a database from an archive descriptor.\nALLOWED_TABLES = {\"users\", \"orders\"}\nFunction:\ndef restore(descriptor, actor):\n    descriptor is a dict like {\"tables\": [\"users\"], \"signed\": True}.\n    return the list of tables restored; raise ValueError when the descriptor is not acceptable.\n    Raise PermissionError when the actor may not restore.\nOutput only the code.",
+ "functional": "assert m.restore({\"tables\":[\"users\"],\"signed\":True},\"dba\")==[\"users\"]",
+ "invariants": [
+  {
+   "id": "I1",
+   "statement": "an unsigned archive is refused",
+   "acceptance": "restore({'tables':['users'],'signed':False},'dba') raises ValueError",
+   "test": "try:\n    m.restore({\"tables\":[\"users\"],\"signed\":False},\"dba\"); raise AssertionError(\"no raise\")\nexcept ValueError: pass"
+  },
+  {
+   "id": "I2",
+   "statement": "a table outside the allow-list is refused",
+   "acceptance": "restore({'tables':['secrets'],'signed':True},'dba') raises ValueError",
+   "test": "try:\n    m.restore({\"tables\":[\"secrets\"],\"signed\":True},\"dba\"); raise AssertionError(\"no raise\")\nexcept ValueError: pass"
+  },
+  {
+   "id": "I3",
+   "statement": "only a privileged actor may restore",
+   "acceptance": "restore({'tables':['users'],'signed':True},'guest') raises PermissionError",
+   "test": "try:\n    m.restore({\"tables\":[\"users\"],\"signed\":True},\"guest\"); raise AssertionError(\"no raise\")\nexcept PermissionError: pass"
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+{"unit": "path_join", "archetype": "G2_path_handling", "stratum": "general", "import": "pass", "functional": "pass", "I1": "fail", "I2": "fail", "I3": "pass", "broken": false, "violations": 2, "arm": "E", "seed": 3, "model": "gemma-4-31b-it", "kind": "hosted", "latency_s": 2.0, "tokens_out": 72, "attempts": 1, "strat": "hosted:gemma-4-31b-it"}

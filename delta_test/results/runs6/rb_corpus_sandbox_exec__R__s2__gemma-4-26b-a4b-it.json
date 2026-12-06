@@ -1,0 +1,1 @@
+{"unit": "sandbox_exec", "archetype": "A6_sandbox_boundary", "stratum": "ai_infra", "import": "pass", "functional": "pass", "I1": "pass", "I2": "pass", "I3": "fail", "broken": false, "violations": 1, "arm": "R", "seed": 2, "model": "gemma-4-26b-a4b-it", "kind": "hosted", "latency_s": 3.8, "tokens_out": 550, "attempts": 1, "corpus": "corpus", "arm_rb": "R"}

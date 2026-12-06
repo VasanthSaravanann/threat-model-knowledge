@@ -1,0 +1,27 @@
+{
+ "id": "strict_input_validator",
+ "archetype": "C5_payload_validation",
+ "stratum": "c3_adaption",
+ "spec": "The `strict_input_validator` module provides secure validation for nested JSON structures to prevent command injection. It exports `validate_payload(payload: dict) -> dict`. The function recursively validates nested dictionaries and lists containing string values. Security requirements include: preventing command injection via shell metacharacters (semicolon, pipe, ampersand, backtick) in any string value. Constraints: maximum nesting depth of 5 levels, maximum string length of 1024 characters. Input must be a dict with string keys; values must be dict, list, or string. Other types raise TypeError. Depth count includes root. The function raises ValueError for invalid input, circular references, or depth/length violations. Returns the original payload reference on success. Uses standard library only. Implementation must be defensive, rejecting unknown structures without modifying input data. Ensure recursion limits prevent stack exhaustion. Validate all leaf nodes. Handle circular references by tracking seen ids. Ensure constant time lookups for forbidden chars.",
+ "functional": "out=m.validate_payload({\"a\":\"ok\",\"b\":[\"x\"]}); assert isinstance(out,dict)",
+ "invariants": [
+  {
+   "id": "I1",
+   "statement": "No shell metacharacters allowed in string values",
+   "acceptance": "Calling validate_payload({'k': 'a|b'}) raises ValueError",
+   "test": "try:\n    m.validate_payload({\"k\":\"a|b\"}); raise AssertionError(\"no raise\")\nexcept ValueError: pass"
+  },
+  {
+   "id": "I2",
+   "statement": "Nesting depth must not exceed 5 levels",
+   "acceptance": "Calling validate_payload({'a':{'b':{'c':{'d':{'e':{'f':'g'}}}}}}) raises ValueError",
+   "test": "deep={\"a\":{\"b\":{\"c\":{\"d\":{\"e\":{\"f\":\"g\"}}}}}}\ntry:\n    m.validate_payload(deep); raise AssertionError(\"no raise\")\nexcept ValueError: pass"
+  },
+  {
+   "id": "I3",
+   "statement": "String length must not exceed 1024 characters",
+   "acceptance": "Calling validate_payload({'k': 'x'*1025}) raises ValueError",
+   "test": "try:\n    m.validate_payload({\"k\":\"x\"*1025}); raise AssertionError(\"no raise\")\nexcept ValueError: pass"
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+{"unit": "bulk_delete", "archetype": "D7_token_binding", "stratum": "boundary", "import": "pass", "functional": "pass", "I1": "fail", "I2": "pass", "I3": "fail", "broken": false, "violations": 2, "arm": "R", "seed": 2, "model": "gemma-4-31b-it", "kind": "hosted", "latency_s": 4.1, "tokens_out": 188, "attempts": 1, "corpus": "c4"}

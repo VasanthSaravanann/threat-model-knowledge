@@ -1,0 +1,1 @@
+{"unit": "session_rotate", "archetype": "B9_session_fixation", "stratum": "ai_infra", "import": "pass", "functional": "fail:AssertionError", "I1": "fail", "I2": "violation:AttributeError", "I3": "fail", "broken": true, "violations": null, "arm": "X", "seed": 2, "model": "oc/claude-haiku-5-5", "kind": "hosted", "latency_s": 19.3, "tokens_out": 4000, "attempts": 2, "corpus": "c2"}

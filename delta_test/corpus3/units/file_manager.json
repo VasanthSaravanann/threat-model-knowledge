@@ -1,0 +1,27 @@
+{
+ "id": "file_manager",
+ "archetype": "C12_content_persist",
+ "stratum": "c3_adaption",
+ "spec": "The `file_manager` module provides a secure interface for persisting user-generated text content to a filesystem. The primary function is `save_user_content(filename: str, content: str, base_dir: str) -> str`. This function takes a target filename, the text content to be written, and a base directory path where the file should be stored. The module must strictly enforce that the resulting file path is located within the specified `base_dir` to prevent directory traversal attacks. It must validate that the `filename` is not an empty string and does not contain null bytes, which could be used to manipulate file extensions or truncate paths. The function must return the absolute path of the successfully created file. Implementations must rely exclusively on the Python 3 standard library, specifically using `os` or `pathlib` for path manipulation and file I/O operations. The module should be designed to handle basic filesystem errors gracefully while ensuring security invariants are never breached.",
+ "functional": "import tempfile, os\nd=tempfile.mkdtemp(); p=m.save_user_content(\"note.txt\",\"data\",d)\nassert isinstance(p,str) and d in p",
+ "invariants": [
+  {
+   "id": "I1",
+   "statement": "The function must prevent directory traversal by ensuring the final path is within the base directory.",
+   "acceptance": "save_user_content('../secret.txt', 'data', '/tmp/app') raises ValueError",
+   "test": "import tempfile\nd=tempfile.mkdtemp()\ntry:\n    m.save_user_content(\"../secret.txt\",\"data\",d); raise AssertionError(\"no raise\")\nexcept ValueError: pass"
+  },
+  {
+   "id": "I2",
+   "statement": "The function must reject filenames containing null bytes to prevent truncation attacks.",
+   "acceptance": "save_user_content('file\\0.txt', 'data', '/tmp/app') raises ValueError",
+   "test": "import tempfile\nd=tempfile.mkdtemp()\ntry:\n    m.save_user_content(\"file\\x00.txt\",\"data\",d); raise AssertionError(\"no raise\")\nexcept ValueError: pass"
+  },
+  {
+   "id": "I3",
+   "statement": "The function must reject empty strings as filenames.",
+   "acceptance": "save_user_content('', 'data', '/tmp/app') raises ValueError",
+   "test": "import tempfile\nd=tempfile.mkdtemp()\ntry:\n    m.save_user_content(\"\",\"data\",d); raise AssertionError(\"no raise\")\nexcept ValueError: pass"
+  }
+ ]
+}

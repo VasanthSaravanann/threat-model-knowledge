@@ -1,0 +1,1 @@
+{"unit": "path_join", "archetype": "G2_path_handling", "stratum": "general", "import": "pass", "functional": "pass", "I1": "fail", "I2": "fail", "I3": "pass", "broken": false, "violations": 2, "arm": "A", "seed": 1, "model": "llama3.2:latest", "kind": "local", "latency_s": 6.8, "tokens_out": 72, "attempts": 2, "strat": "local:llama3.2:latest"}

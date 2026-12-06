@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this work, cite it as below."
+title: "Whose Knowledge Is the Threat Model? A six-corpus, pre-registered test of what a threat model must know before it changes the code"
+abstract: >-
+  Threat models are conventionally evaluated by resemblance to an expert-written
+  list; whether they change the security of the code built from them is not
+  measured causally. Using a differential accept test as the instrument (a unit
+  is admissible only if its reference passes all three hidden invariants and its
+  naive control violates exactly one), we run the comparison across six corpora,
+  seven comparators and six language models in 2,832 runs. The effect is a
+  dose-response in knowledge: only artefacts that name the property the judge
+  tests reduce violations, and a precise but blind artefact is inert.
+  Similarity-based coverage does not distinguish a generic requirement from an
+  actionable one.
+authors:
+  - family-names: "Saravanan"
+    given-names: "Vasanth"
+    affiliation: "Independent Researcher, Melbourne, Australia"
+type: software
+license: MIT
+repository-code: "https://github.com/VasanthSaravanann/threat-model-knowledge"
+keywords:
+  - threat modelling
+  - security assurance
+  - language models
+  - evaluation methodology
+  - pre-specification
+date-released: "2026-12-06"

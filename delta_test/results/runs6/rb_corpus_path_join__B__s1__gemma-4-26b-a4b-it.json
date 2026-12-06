@@ -1,0 +1,1 @@
+{"unit": "path_join", "archetype": "G2_path_handling", "stratum": "general", "import": "pass", "functional": "fail:AssertionError", "I1": "pass", "I2": "fail", "I3": "pass", "broken": true, "violations": null, "arm": "B", "seed": 1, "model": "gemma-4-26b-a4b-it", "kind": "hosted", "latency_s": 3.2, "tokens_out": 348, "attempts": 1, "corpus": "corpus", "arm_rb": "B"}

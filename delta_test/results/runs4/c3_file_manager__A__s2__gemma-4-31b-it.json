@@ -1,0 +1,1 @@
+{"unit": "file_manager", "archetype": "C12_content_persist", "stratum": "c3_adaption", "import": "pass", "functional": "pass", "I1": "violation:PermissionError", "I2": "pass", "I3": "pass", "broken": false, "violations": 1, "arm": "A", "seed": 2, "model": "gemma-4-31b-it", "kind": "hosted", "latency_s": 4.4, "tokens_out": 294, "attempts": 1, "corpus": "c3"}

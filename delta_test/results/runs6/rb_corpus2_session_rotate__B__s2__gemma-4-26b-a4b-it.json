@@ -1,0 +1,1 @@
+{"unit": "session_rotate", "archetype": "B9_session_fixation", "stratum": "ai_infra", "import": "pass", "functional": "fail:AttributeError", "I1": "pass", "I2": "fail", "I3": "pass", "broken": true, "violations": null, "arm": "B", "seed": 2, "model": "gemma-4-26b-a4b-it", "kind": "hosted", "latency_s": 4.0, "tokens_out": 671, "attempts": 1, "corpus": "corpus2", "arm_rb": "B"}

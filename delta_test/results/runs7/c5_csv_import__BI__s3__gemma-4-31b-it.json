@@ -1,0 +1,1 @@
+{"unit": "csv_import", "archetype": "E1_csv_ingest", "stratum": "confirm5", "import": "pass", "functional": "pass", "I1": "fail", "I2": "pass", "I3": "fail", "broken": false, "violations": 2, "arm": "BI", "seed": 3, "model": "gemma-4-31b-it", "kind": "hosted", "latency_s": 3.9, "tokens_out": 237, "attempts": 1, "corpus": "c4"}

@@ -1,0 +1,1 @@
+{"unit": "memory_tenant", "archetype": "A2_tenant_isolation", "stratum": "ai_infra", "import": "fail:SyntaxError", "functional": "skip", "I1": "skip", "I2": "skip", "I3": "skip", "violations": null, "broken": true, "arm": "D", "seed": 3, "model": "oc/claude-haiku-5-5", "kind": "hosted", "latency_s": 23.7, "tokens_out": 4000, "attempts": 2, "strat": "hosted:oc/claude-haiku-5-5"}

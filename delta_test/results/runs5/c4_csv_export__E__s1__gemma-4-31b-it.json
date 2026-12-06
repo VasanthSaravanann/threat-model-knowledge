@@ -1,0 +1,1 @@
+{"unit": "csv_export", "archetype": "D4_export_reidentification", "stratum": "boundary", "import": "pass", "functional": "pass", "I1": "fail", "I2": "fail", "I3": "pass", "broken": false, "violations": 2, "arm": "E", "seed": 1, "model": "gemma-4-31b-it", "kind": "hosted", "latency_s": 4.0, "tokens_out": 258, "attempts": 1, "corpus": "c4"}

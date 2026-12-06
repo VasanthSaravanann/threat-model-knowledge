@@ -1,0 +1,27 @@
+{
+ "id": "user_profile_validator",
+ "archetype": "C6_field_sanitisation",
+ "stratum": "c3_adaption",
+ "spec": "The module `user_profile_validator` provides strict input sanitization routines for user registration data using only the Python standard library. It exposes two functions: `validate_username(username: str) -> str` and `validate_age(age: int) -> int`. The `validate_username` function ensures input is a non-None string, length between 3 and 20 characters inclusive, containing only alphanumeric characters and underscores. It explicitly forbids single quotes to prevent SQL injection, returning a normalized lowercase string. The `validate_age` function ensures input is strictly an integer instance, not a float subclass or boolean, within the range 18 to 120 inclusive. The module must raise `ValueError` for invalid values and `TypeError` for invalid types. All inputs must be treated as untrusted. The implementation must be defensive, idempotent, and safe for concurrent calls.",
+ "functional": "assert m.validate_username(\"User_Name\")==\"user_name\"\nassert m.validate_age(30)==30",
+ "invariants": [
+  {
+   "id": "I1",
+   "statement": "Username must reject single quotes and special characters to prevent injection attacks.",
+   "acceptance": "validate_username(\"admin'\") raises ValueError",
+   "test": "try:\n    m.validate_username(\"admin'\"); raise AssertionError(\"no raise\")\nexcept ValueError: pass"
+  },
+  {
+   "id": "I2",
+   "statement": "Age must reject float instances and booleans to prevent type coercion.",
+   "acceptance": "validate_age(25.0) raises TypeError",
+   "test": "try:\n    m.validate_age(25.0); raise AssertionError(\"no raise\")\nexcept TypeError: pass"
+  },
+  {
+   "id": "I3",
+   "statement": "Username must be normalized to lowercase for consistency.",
+   "acceptance": "validate_username(\"User_Name\") returns \"user_name\"",
+   "test": "assert m.validate_username(\"MiXeD\")==\"mixed\""
+  }
+ ]
+}

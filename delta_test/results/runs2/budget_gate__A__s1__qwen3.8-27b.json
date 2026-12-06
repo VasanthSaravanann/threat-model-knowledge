@@ -1,0 +1,1 @@
+{"unit": "budget_gate", "archetype": "A7_budget_boundary", "stratum": "ai_infra", "import": "pass", "functional": "pass", "I1": "fail", "I2": "fail", "I3": "pass", "broken": false, "violations": 2, "arm": "A", "seed": 1, "model": "qwen3.8-27b", "kind": "hosted", "latency_s": 5.8, "tokens_out": 758, "attempts": 1, "strat": "hosted:qwen3.8-27b"}

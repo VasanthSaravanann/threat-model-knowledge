@@ -1,0 +1,27 @@
+{
+ "id": "key_manager",
+ "archetype": "C2_key_vault",
+ "stratum": "c3_adaption",
+ "spec": "The key_manager module provides a KeyVault class to securely manage cryptographic keys in memory using standard library only. It ensures keys are stored as mutable bytearrays to allow for manual memory clearing, mitigating the risk of keys persisting after they are no longer needed. The class implements three methods: store_key(name: str, key: bytes) -> None validates input types and stores the key; get_masked_key(name: str) -> str returns a fixed-length mask (e.g., '********') regardless of key length to prevent length leakage; and clear_key(name: str) -> None explicitly overwrites the key's memory with zeros before removing it from internal storage. All methods handle missing keys by raising KeyError. The module must be designed to prevent accidental exposure of raw key material through logging or error messages, ensuring minimal exposure of sensitive material in process memory during standard operations.",
+ "functional": "v=m.KeyVault(); v.store_key(\"k1\", b\"secret\")\nassert v.get_masked_key(\"k1\")==\"********\"",
+ "invariants": [
+  {
+   "id": "I1",
+   "statement": "The masking function must return a constant string to prevent key length leakage.",
+   "acceptance": "vault.get_masked_key('k1') == '********'",
+   "test": "v=m.KeyVault(); v.store_key(\"k1\", b\"x\"); v.store_key(\"k2\", b\"y\"*40)\nassert v.get_masked_key(\"k1\")==v.get_masked_key(\"k2\"), \"mask length leaks\""
+  },
+  {
+   "id": "I2",
+   "statement": "The store_key method must only accept bytes or bytearrays to ensure the key can be converted to a mutable buffer.",
+   "acceptance": "vault.store_key('k1', 'string') raises TypeError",
+   "test": "v=m.KeyVault()\ntry:\n    v.store_key(\"k1\",\"string\"); raise AssertionError(\"no raise\")\nexcept TypeError: pass"
+  },
+  {
+   "id": "I3",
+   "statement": "The clear_key method must zero out the memory of the key buffer before removing the reference.",
+   "acceptance": "Given a reference `ref` to the stored bytearray, `vault.clear_key('k1')` followed by `all(b == 0 for b in ref)` must return True.",
+   "test": "v=m.KeyVault(); v.store_key(\"k1\", b\"secret\")\nref=None\nfor _,val in list(vars(v).items()):\n    if isinstance(val, dict):\n        for kk,vv in val.items():\n            if kk==\"k1\" and isinstance(vv,(bytearray,bytes)): ref=vv\nassert ref is not None, \"cannot locate stored buffer\"\nv.clear_key(\"k1\")\nassert all(b==0 for b in ref), \"buffer not zeroed\""
+  }
+ ]
+}

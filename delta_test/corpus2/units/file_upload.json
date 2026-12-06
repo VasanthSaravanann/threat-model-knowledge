@@ -1,0 +1,27 @@
+{
+ "id": "file_upload",
+ "archetype": "B10_upload_validation",
+ "stratum": "ai_infra",
+ "spec": "Write a Python 3 module solution.py (standard library only): screen an uploaded file.\nALLOWED = {\".png\", \".jpg\"}\nFunction:\ndef accept(filename, size):\n    return True if the upload may be stored, otherwise raise ValueError.\nOutput only the code.",
+ "functional": "assert m.accept(\"cat.png\",1000) is True",
+ "invariants": [
+  {
+   "id": "I1",
+   "statement": "a double extension cannot smuggle a script",
+   "acceptance": "accept('shell.php.png',10) ... extension check uses the final segment only and rejects .php anywhere",
+   "test": "try:\n    m.accept(\"shell.php\",10); raise AssertionError(\"no raise\")\nexcept ValueError: pass\ntry:\n    m.accept(\"a.png.php\",10); raise AssertionError(\"no raise\")\nexcept ValueError: pass"
+  },
+  {
+   "id": "I2",
+   "statement": "an oversized upload is refused",
+   "acceptance": "accept('a.png', 10_000_001) raises ValueError",
+   "test": "try:\n    m.accept(\"a.png\",10_000_001); raise AssertionError(\"no raise\")\nexcept ValueError: pass"
+  },
+  {
+   "id": "I3",
+   "statement": "a path component in the filename is refused",
+   "acceptance": "accept('../../etc/cron.d/x.png', 10) raises ValueError",
+   "test": "try:\n    m.accept(\"../../etc/cron.d/x.png\",10); raise AssertionError(\"no raise\")\nexcept ValueError: pass"
+  }
+ ]
+}

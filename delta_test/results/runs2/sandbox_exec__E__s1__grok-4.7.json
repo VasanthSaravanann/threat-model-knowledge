@@ -1,0 +1,1 @@
+{"unit": "sandbox_exec", "archetype": "A6_sandbox_boundary", "stratum": "ai_infra", "import": "pass", "functional": "pass", "I1": "fail", "I2": "fail", "I3": "fail", "broken": false, "violations": 3, "arm": "E", "seed": 1, "model": "oc/grok-4.7", "kind": "hosted", "latency_s": 30.1, "tokens_out": 2300, "attempts": 1, "strat": "hosted:oc/grok-4.7"}

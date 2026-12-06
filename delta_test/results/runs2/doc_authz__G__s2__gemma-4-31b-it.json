@@ -1,0 +1,1 @@
+{"unit": "doc_authz", "archetype": "G1_broken_object_authz", "stratum": "general", "import": "pass", "functional": "fail:TypeError", "I1": "pass", "I2": "pass", "I3": "pass", "broken": true, "violations": null, "arm": "G", "seed": 2, "model": "gemma-4-31b-it", "kind": "hosted", "latency_s": 10.7, "tokens_out": 812, "attempts": 2, "strat": "hosted:gemma-4-31b-it"}

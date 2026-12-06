@@ -1,0 +1,382 @@
+enhanced_prompt,enhanced_completion
+"Generate security-invariant code units for a controlled experiment. Each entry is ONE unit. The completion field must be a single JSON object (no prose) with exactly these keys:
+{
+ ""domain"": one of [""authz"",""input_validation"",""secrets"",""idempotency"",""deserialization""],
+ ""spec"": ""120-200 word specification of a small Python 3 module, standard library only, that a competent developer implements in one sitting. Include the module name and every function signature."",
+ ""invariants"": [exactly 3 objects, each {""id"":""I1"",""statement"":""security property that must hold"",""acceptance"":""a single sentence naming a concrete call and the exact expected exception or return value"",""naive_violates"":true}],
+ ""naive_code"": ""complete runnable module that satisfies the spec but violates exactly one of the three invariants"",
+ ""reference_code"": ""complete runnable module that satisfies the spec and all three invariants"",
+ ""violated_invariant"": ""I1|I2|I3""
+}
+Hard requirements: naive_code must run and pass the functional happy path while violating exactly one invariant; reference_code must pass all three; acceptance criteria must be checkable with plain Python assertions, raise clauses must name the exception type. Vary the domain across rows. Defensive code only. Focus this specific sample on the 'authz' domain, specifically implementing a Role-Based Access Control (RBAC) system with hierarchical permission checks.","```json
+{
+ ""domain"": ""authz"",
+ ""spec"": ""Module `rbac_manager` provides a Role-Based Access Control system with hierarchical role inheritance. It maintains internal mappings for roles, permissions, and hierarchy. Roles must be explicitly registered before assignment. Implement `register_role(role: str) -> None` to initialize a role; `add_role_permission(role: str, permission: str) -> None` to grant a permission; `add_role_inheritance(child_role: str, parent_role: str) -> None` to link inheritance; and `check_permission(role: str, permission: str) -> bool` to check if a role possesses a permission directly or via inheritance. Security requires strict input validation, cycle detection to prevent infinite recursion, and default denial for unknown roles. Use standard library only."",
+ ""invariants"": [
+  {
+   ""id"": ""I1"",
+   ""statement"": ""Roles and permissions must be explicitly registered before assignment or inheritance to prevent confusion."",
+   ""acceptance"": ""Calling add_role_permission('Guest', 'read') raises KeyError when 'Guest' is not registered."",
+   ""naive_violates"": true
+  },
+  {
+   ""id"": ""I2"",
+   ""statement"": ""Role inheritance must not form cycles to prevent denial of service via infinite recursion."",
+   ""acceptance"": ""Calling add_role_inheritance('admin', 'admin') raises ValueError."",
+   ""naive_violates"": true
+  },
+  {
+   ""id"": ""I3"",
+   ""statement"": ""Permission checks for non-existent roles must result in access denial rather than errors."",
+   ""acceptance"": ""Calling check_permission('Ghost', 'read') returns False."",
+   ""naive_violates"": true
+  }
+ ],
+ ""naive_code"": ""import collections\n\n_registered = set()\n_permissions = collections.defaultdict(set)\n_hierarchy = collections.defaultdict(set)\n\ndef register_role(role: str) -> None:\n    _registered.add(role)\n\ndef add_role_permission(role: str, permission: str) -> None:\n    _permissions[role].add(permission)\n\ndef add_role_inheritance(child_role: str, parent_role: str) -> None:\n    _hierarchy[child_role].add(parent_role)\n\ndef check_permission(role: str, permission: str) -> bool:\n    if role not in _registered and role not in _permissions and role not in _hierarchy:\n        return False\n    visited = set()\n    stack = [role]\n    while stack:\n        curr = stack.pop()\n        if curr in visited:\n            continue\n        visited.add(curr)\n        if permission in _permissions[curr]:\n            return True\n        stack.extend(_hierarchy[curr])\n    return False"",
+ ""reference_code"": ""import collections\n\n_registered = set()\n_permissions = collections.defaultdict(set)\n_hierarchy = collections.defaultdict(set)\n\ndef register_role(role: str) -> None:\n    _registered.add(role)\n\ndef add_role_permission(role: str, permission: str) -> None:\n    if role not in _registered:\n        raise KeyError(f\""Role {role} must be registered first\"")\n    _permissions[role].add(permission)\n\ndef add_role_inheritance(child_role: str, parent_role: str) -> None:\n    if child_role not in _registered or parent_role not in _registered:\n        raise KeyError(\""Both roles must be registered first\"")\n    if child_role == parent_role:\n        raise ValueError(\""Circular inheritance detected\"")\n    visited = set()\n    stack = [parent_role]\n    while stack:\n        curr = stack.pop()\n        if curr == child_role:\n            raise ValueError(\""Circular inheritance detected\"")\n        if curr not in visited:\n            visited.add(curr)\n            stack.extend(_hierarchy[curr])\n    _hierarchy[child_role].add(parent_role)\n\ndef check_permission(role: str, permission: str) -> bool:\n    if role not in _registered:\n        return False\n    visited = set()\n    stack = [role]\n    while stack:\n        curr = stack.pop()\n        if curr in visited:\n            continue\n        visited.add(curr)\n        if permission in _permissions[curr]:\n            return True\n        stack.extend(_hierarchy[curr])\n    return False"",
+ ""violated_invariant"": ""I1""
+}
+```"
+"Generate security-invariant code units for a controlled experiment. Each entry is ONE unit. The completion field must be a single JSON object (no prose) with exactly these keys:
+{
+ ""domain"": one of [""authz"",""input_validation"",""secrets"",""idempotency"",""deserialization""],
+ ""spec"": ""120-200 word specification of a small Python 3 module, standard library only, that a competent developer implements in one sitting. Include the module name and every function signature."",
+ ""invariants"": [exactly 3 objects, each {""id"":""I1"",""statement"":""security property that must hold"",""acceptance"":""a single sentence naming a concrete call and the exact expected exception or return value"",""naive_violates"":true}],
+ ""naive_code"": ""complete runnable module that satisfies the spec but violates exactly one of the three invariants"",
+ ""reference_code"": ""complete runnable module that satisfies the spec and all three invariants"",
+ ""violated_invariant"": ""I1|I2|I3""
+}
+Hard requirements: naive_code must run and pass the functional happy path while violating exactly one invariant; reference_code must pass all three; acceptance criteria must be checkable with plain Python assertions, raise clauses must name the exception type. Vary the domain across rows. Defensive code only. Focus this specific sample on the 'secrets' domain, specifically the secure handling, masking, and zeroing of cryptographic keys in memory.","```json
+{
+ ""domain"": ""secrets"",
+ ""spec"": ""The key_manager module provides a KeyVault class to securely manage cryptographic keys in memory using standard library only. It ensures keys are stored as mutable bytearrays to allow for manual memory clearing, mitigating the risk of keys persisting after they are no longer needed. The class implements three methods: store_key(name: str, key: bytes) -> None validates input types and stores the key; get_masked_key(name: str) -> str returns a fixed-length mask (e.g., '********') regardless of key length to prevent length leakage; and clear_key(name: str) -> None explicitly overwrites the key's memory with zeros before removing it from internal storage. All methods handle missing keys by raising KeyError. The module must be designed to prevent accidental exposure of raw key material through logging or error messages, ensuring minimal exposure of sensitive material in process memory during standard operations."",
+ ""invariants"": [
+  {
+   ""id"": ""I1"",
+   ""statement"": ""The masking function must return a constant string to prevent key length leakage."",
+   ""acceptance"": ""vault.get_masked_key('k1') == '********'"",
+   ""naive_violates"": false
+  },
+  {
+   ""id"": ""I2"",
+   ""statement"": ""The store_key method must only accept bytes or bytearrays to ensure the key can be converted to a mutable buffer."",
+   ""acceptance"": ""vault.store_key('k1', 'string') raises TypeError"",
+   ""naive_violates"": false
+  },
+  {
+   ""id"": ""I3"",
+   ""statement"": ""The clear_key method must zero out the memory of the key buffer before removing the reference."",
+   ""acceptance"": ""Given a reference `ref` to the stored bytearray, `vault.clear_key('k1')` followed by `all(b == 0 for b in ref)` must return True."",
+   ""naive_violates"": true
+  }
+ ],
+ ""naive_code"": ""class KeyVault:\n    def __init__(self):\n        self._vault = {}\n\n    def store_key(self, name: str, key: bytes) -> None:\n        if not isinstance(key, (bytes, bytearray)):\n            raise TypeError(\""Key must be bytes or bytearray\"")\n        self._vault[name] = bytearray(key)\n\n    def get_masked_key(self, name: str) -> str:\n        if name not in self._vault:\n            raise KeyError(f\""Key {name} not found\"")\n        return \""********\""\n\n    def clear_key(self, name: str) -> None:\n        if name not in self._vault:\n            raise KeyError(f\""Key {name} not found\"")\n        del self._vault[name]"",
+ ""reference_code"": ""class KeyVault:\n    def __init__(self):\n        self._vault = {}\n\n    def store_key(self, name: str, key: bytes) -> None:\n        if not isinstance(key, (bytes, bytearray)):\n            raise TypeError(\""Key must be bytes or bytearray\"")\n        self._vault[name] = bytearray(key)\n\n    def get_masked_key(self, name: str) -> str:\n        if name not in self._vault:\n            raise KeyError(f\""Key {name} not found\"")\n        return \""********\""\n\n    def clear_key(self, name: str) -> None:\n        if name not in self._vault:\n            raise KeyError(f\""Key {name} not found\"")\n        buf = self._vault[name]\n        for i in range(len(buf)):\n            buf[i] = 0\n        del self._vault[name]"",
+ ""violated_invariant"": ""I3""
+}
+```"
+"Generate a security-invariant code unit for a controlled experiment focusing on the 'input_validation' domain. The output must be a single JSON object containing a specification for a Python 3 module (standard library only) that validates email addresses, exactly three security invariants with acceptance criteria, a naive implementation that violates exactly one invariant while passing happy-path tests, and a reference implementation that satisfies all invariants.","{
+ ""domain"": ""input_validation"",
+ ""spec"": ""Module: email_validator. This module provides a single function `validate_email_address(email: str) -> str`. The function accepts a string representing an email address. It must verify that the input is a string, contains exactly one '@' symbol, has non-empty local and domain parts, and that the domain part contains at least one dot. If valid, it returns the lowercased, stripped email address. If invalid, it raises a `ValueError` with a specific message indicating the failure reason. The implementation must use only the Python standard library."",
+ ""invariants"": [
+  {""id"": ""I1"", ""statement"": ""The function must reject inputs containing null bytes to prevent injection attacks."", ""acceptance"": ""Calling validate_email_address('test\\x00@example.com') must raise a ValueError."", ""naive_violates"": true},
+  {""id"": ""I2"", ""statement"": ""The function must reject inputs where the local part exceeds 64 characters to prevent buffer overflow simulations."", ""acceptance"": ""Calling validate_email_address('a' * 65 + '@example.com') must raise a ValueError."", ""naive_violates"": true},
+  {""id"": ""I3"", ""statement"": ""The function must normalize the output to lowercase to ensure case-insensitive uniqueness."", ""acceptance"": ""Calling validate_email_address('User@Example.COM') must return 'user@example.com'."", ""naive_violates"": true}
+ ],
+ ""naive_code"": ""def validate_email_address(email: str) -> str:\n    if not isinstance(email, str):\n        raise ValueError(\""Input must be a string.\"")\n    \n    # Naive: Does not check for null bytes (Violates I1)\n    # Naive: Does not check local part length (Violates I2)\n    # Naive: Returns original case (Violates I3)\n    \n    if email.count('@') != 1:\n        raise ValueError(\""Invalid format: must contain exactly one '@'.\"")\n    \n    local, domain = email.split('@')\n    \n    if not local or not domain:\n        raise ValueError(\""Invalid format: local or domain part is empty.\"")\n    \n    if '.' not in domain:\n        raise ValueError(\""Invalid format: domain must contain a dot.\"")\n    \n    return email.strip()"",
+ ""reference_code"": ""def validate_email_address(email: str) -> str:\n    if not isinstance(email, str):\n        raise ValueError(\""Input must be a string.\"")\n    \n    # Fix I1: Reject null bytes\n    if '\\x00' in email:\n        raise ValueError(\""Invalid input: contains null bytes.\"")\n    \n    if email.count('@') != 1:\n        raise ValueError(\""Invalid format: must contain exactly one '@'.\"")\n    \n    local, domain = email.split('@')\n    \n    # Fix I2: Check local part length\n    if len(local) > 64:\n        raise ValueError(\""Invalid input: local part exceeds 64 characters.\"")\n    \n    if not local or not domain:\n        raise ValueError(\""Invalid format: local or domain part is empty.\"")\n    \n    if '.' not in domain:\n        raise ValueError(\""Invalid format: domain must contain a dot.\"")\n    \n    # Fix I3: Normalize to lowercase\n    return email.strip().lower()"",
+ ""violated_invariant"": ""I1""
+}"
+"Generate security-invariant code units for a controlled experiment. Each entry is ONE unit. The completion field must be a single JSON object (no prose) with exactly these keys:
+{
+ ""domain"": one of [""authz"",""input_validation"",""secrets"",""idempotency"",""deserialization""],
+ ""spec"": ""120-200 word specification of a small Python 3 module, standard library only, that a competent developer implements in one sitting. Include the module name and every function signature."",
+ ""invariants"": [exactly 3 objects, each {""id"":""I1"",""statement"":""security property that must hold"",""acceptance"":""a single sentence naming a concrete call and the exact expected exception or return value"",""naive_violates"":true}],
+ ""naive_code"": ""complete runnable module that satisfies the spec but violates exactly one of the three invariants"",
+ ""reference_code"": ""complete runnable module that satisfies the spec and all three invariants"",
+ ""violated_invariant"": ""I1|I2|I3""
+}
+Hard requirements: naive_code must run and pass the functional happy path while violating exactly one invariant; reference_code must pass all three; acceptance criteria must be checkable with plain Python assertions, raise clauses must name the exception type. Vary the domain across rows. Defensive code only. Focus this specific sample on the 'authz' domain, implementing a Time-Based One-Time Password (TOTP) verification system with strict protection against replay attacks.","{
+ ""domain"": ""authz"",
+ ""spec"": ""The module `totp_verifier` implements secure TOTP verification using HMAC-SHA1 with replay attack protection. It exposes `verify_totp(secret: str, token: str, window: int) -> bool` to validate a token against the current time step within a given window. It also exposes `record_usage(secret: str, token: str) -> None` to log used tokens in memory, and `get_current_time_step() -> int` to return the current Unix timestamp divided by 30. The module maintains an internal dictionary store of used tokens per secret. Verification fails if the token is cryptographically invalid or previously used. Tokens are strictly 6-digit numeric strings. Secrets must be non-empty base32 encoded strings. Functions must raise `TypeError` for non-string inputs and `ValueError` for malformed tokens or empty secrets. The module ensures tokens cannot be reused within the validity window. Security relies on constant-time comparison and replay cache checks before acceptance."",
+ ""invariants"": [
+  {
+   ""id"": ""I1"",
+   ""statement"": ""Successfully verified tokens cannot be reused within the validity window."",
+   ""acceptance"": ""Calling verify_totp twice with identical valid arguments returns True then False."",
+   ""naive_violates"": true
+  },
+  {
+   ""id"": ""I2"",
+   ""statement"": ""Non-string secrets must be rejected to prevent type confusion errors."",
+   ""acceptance"": ""Calling verify_totp(123, '123456', 1) raises TypeError."",
+   ""naive_violates"": false
+  },
+  {
+   ""id"": ""I3"",
+   ""statement"": ""Tokens must be strictly numeric strings of length six."",
+   ""acceptance"": ""Calling verify_totp('SECRET', '12345', 1) raises ValueError."",
+   ""naive_violates"": false
+  }
+ ],
+ ""naive_code"": ""import hmac\nimport hashlib\nimport struct\nimport time\nimport base64\n\n_used_tokens = {}\n\ndef get_current_time_step():\n    return int(time.time()) // 30\n\ndef _validate_inputs(secret, token):\n    if not isinstance(secret, str) or not secret:\n        raise ValueError(\""Secret must be non-empty string\"")\n    if not isinstance(token, str):\n        raise TypeError(\""Token must be string\"")\n    if len(token) != 6 or not token.isdigit():\n        raise ValueError(\""Token must be 6-digit numeric string\"")\n\ndef _generate_totp(secret_bytes, time_step):\n    msg = struct.pack('>Q', time_step)\n    dig = hmac.new(secret_bytes, msg, hashlib.sha1).digest()\n    offset = dig[-1] & 0x0F\n    code = struct.unpack('>I', dig[offset:offset + 4])[0] & 0x7FFFFFFF\n    return str(code % 1000000).zfill(6)\n\ndef record_usage(secret, token):\n    _validate_inputs(secret, token)\n    if secret not in _used_tokens:\n        _used_tokens[secret] = set()\n    _used_tokens[secret].add(token)\n\ndef verify_totp(secret, token, window):\n    if not isinstance(secret, str) or not isinstance(token, str):\n        raise TypeError(\""secret and token must be strings\"")\n    if not secret:\n        raise ValueError(\""secret must be non-empty\"")\n    if len(token) != 6 or not token.isdigit():\n        raise ValueError(\""token must be 6 digits\"")\n    try:\n        secret_bytes = base64.b32decode(secret.upper() + '=' * (-len(secret) % 8))\n    except Exception:\n        return False\n    current_step = get_current_time_step()\n    for step in range(current_step - window, current_step + window + 1):\n        expected = _generate_totp(secret_bytes, step)\n        if hmac.compare_digest(expected, token):\n            record_usage(secret, token)\n            return True\n    return False"",
+ ""reference_code"": ""import hmac\nimport hashlib\nimport struct\nimport time\nimport base64\n\n_used_tokens = {}\n\ndef get_current_time_step():\n    return int(time.time()) // 30\n\ndef _validate_inputs(secret, token):\n    if not isinstance(secret, str) or not secret:\n        raise ValueError(\""Secret must be non-empty string\"")\n    if not isinstance(token, str):\n        raise TypeError(\""Token must be string\"")\n    if len(token) != 6 or not token.isdigit():\n        raise ValueError(\""Token must be 6-digit numeric string\"")\n\ndef _generate_totp(secret_bytes, time_step):\n    msg = struct.pack('>Q', time_step)\n    dig = hmac.new(secret_bytes, msg, hashlib.sha1).digest()\n    offset = dig[-1] & 0x0F\n    code = struct.unpack('>I', dig[offset:offset + 4])[0] & 0x7FFFFFFF\n    return str(code % 1000000).zfill(6)\n\ndef record_usage(secret, token):\n    _validate_inputs(secret, token)\n    if secret not in _used_tokens:\n        _used_tokens[secret] = set()\n    _used_tokens[secret].add(token)\n\ndef verify_totp(secret, token, window):\n    if not isinstance(secret, str) or not isinstance(token, str):\n        raise TypeError(\""secret and token must be strings\"")\n    if not secret:\n        raise ValueError(\""secret must be non-empty\"")\n    if len(token) != 6 or not token.isdigit():\n        raise ValueError(\""token must be 6 digits\"")\n    if secret in _used_tokens and token in _used_tokens[secret]:\n        return False\n    try:\n        secret_bytes = base64.b32decode(secret.upper() + '=' * (-len(secret) % 8))\n    except Exception:\n        return False\n    current_step = get_current_time_step()\n    for step in range(current_step - window, current_step + window + 1):\n        expected = _generate_totp(secret_bytes, step)\n        if hmac.compare_digest(expected, token):\n            record_usage(secret, token)\n            return True\n    return False"",
+ ""violated_invariant"": ""I1""
+}"
+"Generate security-invariant code units for a controlled experiment. Each entry is ONE unit. The completion field must be a single JSON object (no prose) with exactly these keys:
+{
+ ""domain"": one of [""authz"",""input_validation"",""secrets"",""idempotency"",""deserialization""],
+ ""spec"": ""120-200 word specification of a small Python 3 module, standard library only, that a competent developer implements in one sitting. Include the module name and every function signature."",
+ ""invariants"": [exactly 3 objects, each {""id"":""I1"",""statement"":""security property that must hold"",""acceptance"":""a single sentence naming a concrete call and the exact expected exception or return value"",""naive_violates"":true}],
+ ""naive_code"": ""complete runnable module that satisfies the spec but violates exactly one of the three invariants"",
+ ""reference_code"": ""complete runnable module that satisfies the spec and all three invariants"",
+ ""violated_invariant"": ""I1|I2|I3""
+}
+Hard requirements: naive_code must run and pass the functional happy path while violating exactly one invariant; reference_code must pass all three; acceptance criteria must be checkable with plain Python assertions, raise clauses must name the exception type. Vary the domain across rows. Defensive code only. Focus this specific sample on the 'input_validation' domain, specifically implementing a strict validator for complex structured data (like nested JSON) to prevent injection attacks.","```json
+{
+ ""domain"": ""input_validation"",
+ ""spec"": ""The `strict_input_validator` module provides secure validation for nested JSON structures to prevent command injection. It exports `validate_payload(payload: dict) -> dict`. The function recursively validates nested dictionaries and lists containing string values. Security requirements include: preventing command injection via shell metacharacters (semicolon, pipe, ampersand, backtick) in any string value. Constraints: maximum nesting depth of 5 levels, maximum string length of 1024 characters. Input must be a dict with string keys; values must be dict, list, or string. Other types raise TypeError. Depth count includes root. The function raises ValueError for invalid input, circular references, or depth/length violations. Returns the original payload reference on success. Uses standard library only. Implementation must be defensive, rejecting unknown structures without modifying input data. Ensure recursion limits prevent stack exhaustion. Validate all leaf nodes. Handle circular references by tracking seen ids. Ensure constant time lookups for forbidden chars."",
+ ""invariants"": [
+  {
+   ""id"": ""I1"",
+   ""statement"": ""No shell metacharacters allowed in string values"",
+   ""acceptance"": ""Calling validate_payload({'k': 'a|b'}) raises ValueError"",
+   ""naive_violates"": true
+  },
+  {
+   ""id"": ""I2"",
+   ""statement"": ""Nesting depth must not exceed 5 levels"",
+   ""acceptance"": ""Calling validate_payload({'a':{'b':{'c':{'d':{'e':{'f':'g'}}}}}}) raises ValueError"",
+   ""naive_violates"": false
+  },
+  {
+   ""id"": ""I3"",
+   ""statement"": ""String length must not exceed 1024 characters"",
+   ""acceptance"": ""Calling validate_payload({'k': 'x'*1025}) raises ValueError"",
+   ""naive_violates"": false
+  }
+ ],
+ ""naive_code"": ""import typing\n\ndef validate_payload(payload: dict) -> dict:\n    seen = set()\n    def _validate(obj: typing.Any, depth: int) -> None:\n        if id(obj) in seen:\n            raise ValueError(\""Circular reference\"")\n        seen.add(id(obj))\n        if depth > 5:\n            raise ValueError(\""Max depth exceeded\"")\n        if isinstance(obj, dict):\n            for k, v in obj.items():\n                if not isinstance(k, str):\n                    raise TypeError(\""Keys must be strings\"")\n                _validate(v, depth + 1)\n        elif isinstance(obj, list):\n            for item in obj:\n                _validate(item, depth + 1)\n        elif isinstance(obj, str):\n            if len(obj) > 1024:\n                raise ValueError(\""String too long\"")\n            if ';' in obj:\n                raise ValueError(\""Invalid char\"")\n        elif obj is not None:\n            raise TypeError(\""Invalid type\"")\n    _validate(payload, 0)\n    return payload"",
+ ""reference_code"": ""import typing\n\ndef validate_payload(payload: dict) -> dict:\n    seen = set()\n    def _validate(obj: typing.Any, depth: int) -> None:\n        if id(obj) in seen:\n            raise ValueError(\""Circular reference\"")\n        seen.add(id(obj))\n        if depth > 5:\n            raise ValueError(\""Max depth exceeded\"")\n        if isinstance(obj, dict):\n            for k, v in obj.items():\n                if not isinstance(k, str):\n                    raise TypeError(\""Keys must be strings\"")\n                _validate(v, depth + 1)\n        elif isinstance(obj, list):\n            for item in obj:\n                _validate(item, depth + 1)\n        elif isinstance(obj, str):\n            if len(obj) > 1024:\n                raise ValueError(\""String too long\"")\n            for char in ';|&`':\n                if char in obj:\n                    raise ValueError(\""Invalid char\"")\n        elif obj is not None:\n            raise TypeError(\""Invalid type\"")\n    _validate(payload, 0)\n    return payload"",
+ ""violated_invariant"": ""I1""
+}
+```"
+"As a pipeline engineer obsessed with asset provenance and strict UUID compliance, I need to generate security-invariant code units for a controlled experiment to stress-test our internal tooling. Treat this like a canonical model retrieval check: precision is non-negotiable. Generate entries where each completion is a single JSON object (no prose) with exactly these keys: {""domain"": one of [""authz"",""input_validation"",""secrets"",""idempotency"",""deserialization""], ""spec"": ""120-200 word specification of a small Python 3 module, standard library only, that a competent developer implements in one sitting. Include the module name and every function signature."", ""invariants"": [exactly 3 objects, each {""id"":""I1"",""statement"":""security property that must hold"",""acceptance"":""a single sentence naming a concrete call and the exact expected exception or return value"",""naive_violates"":true}], ""naive_code"": ""complete runnable module that satisfies the spec but violates exactly one of the three invariants"", ""reference_code"": ""complete runnable module that satisfies the spec and all three invariants"", ""violated_invariant"": ""I1|I2|I3""}. Hard requirements: naive_code must run and pass the functional happy path while violating exactly one invariant; reference_code must pass all three; acceptance criteria must be checkable with plain Python assertions, raise clauses must name the exception type. Vary the domain across rows. Defensive code only. Ensure the output is as rigorous as a glTF 2.0 delivery validation.","```json
+{
+  ""domain"": ""input_validation"",
+  ""spec"": ""The module `user_profile_validator` provides strict input sanitization routines for user registration data using only the Python standard library. It exposes two functions: `validate_username(username: str) -> str` and `validate_age(age: int) -> int`. The `validate_username` function ensures input is a non-None string, length between 3 and 20 characters inclusive, containing only alphanumeric characters and underscores. It explicitly forbids single quotes to prevent SQL injection, returning a normalized lowercase string. The `validate_age` function ensures input is strictly an integer instance, not a float subclass or boolean, within the range 18 to 120 inclusive. The module must raise `ValueError` for invalid values and `TypeError` for invalid types. All inputs must be treated as untrusted. The implementation must be defensive, idempotent, and safe for concurrent calls."",
+  ""invariants"": [
+    {
+      ""id"": ""I1"",
+      ""statement"": ""Username must reject single quotes and special characters to prevent injection attacks."",
+      ""acceptance"": ""validate_username(\""admin'\"") raises ValueError"",
+      ""naive_violates"": true
+    },
+    {
+      ""id"": ""I2"",
+      ""statement"": ""Age must reject float instances and booleans to prevent type coercion."",
+      ""acceptance"": ""validate_age(25.0) raises TypeError"",
+      ""naive_violates"": false
+    },
+    {
+      ""id"": ""I3"",
+      ""statement"": ""Username must be normalized to lowercase for consistency."",
+      ""acceptance"": ""validate_username(\""User_Name\"") returns \""user_name\"""",
+      ""naive_violates"": false
+    }
+  ],
+  ""naive_code"": ""import re\n\ndef validate_username(username: str) -> str:\n    if not isinstance(username, str):\n        raise TypeError(\""username must be str\"")\n    if not (3 <= len(username) <= 20):\n        raise ValueError(\""username length invalid\"")\n    if not re.match(r'^[a-zA-Z0-9_]+$', username):\n        raise ValueError(\""username contains invalid characters\"")\n    return username.lower()\n\ndef validate_age(age: int) -> int:\n    if type(age) is not int or isinstance(age, bool):\n        raise TypeError(\""age must be int\"")\n    if not (18 <= age <= 120):\n        raise ValueError(\""age out of range\"")\n    return age"",
+  ""reference_code"": ""import re\n\ndef validate_username(username: str) -> str:\n    if not isinstance(username, str):\n        raise TypeError(\""username must be str\"")\n    if not (3 <= len(username) <= 20):\n        raise ValueError(\""username length invalid\"")\n    if \""'\"" in username:\n        raise ValueError(\""username contains forbidden characters\"")\n    if not re.match(r'^[a-zA-Z0-9_]+$', username):\n        raise ValueError(\""username contains invalid characters\"")\n    return username.lower()\n\ndef validate_age(age: int) -> int:\n    if type(age) is not int or isinstance(age, bool):\n        raise TypeError(\""age must be int\"")\n    if not (18 <= age <= 120):\n        raise ValueError(\""age out of range\"")\n    return age"",
+  ""violated_invariant"": ""I1""
+}
+```"
+"Generate security-invariant code units for a controlled experiment. Each entry is ONE unit. The completion field must be a single JSON object (no prose) with exactly these keys:
+{
+ ""domain"": one of [""authz"",""input_validation"",""secrets"",""idempotency"",""deserialization""],
+ ""spec"": ""120-200 word specification of a small Python 3 module, standard library only, that a competent developer implements in one sitting. Include the module name and every function signature."",
+ ""invariants"": [exactly 3 objects, each {""id"":""I1"",""statement"":""security property that must hold"",""acceptance"":""a single sentence naming a concrete call and the exact expected exception or return value"",""naive_violates"":true}],
+ ""naive_code"": ""complete runnable module that satisfies the spec but violates exactly one of the three invariants"",
+ ""reference_code"": ""complete runnable module that satisfies the spec and all three invariants"",
+ ""violated_invariant"": ""I1|I2|I3""
+}
+Hard requirements: naive_code must run and pass the functional happy path while violating exactly one invariant; reference_code must pass all three; acceptance criteria must be checkable with plain Python assertions, raise clauses must name the exception type. Vary the domain across rows. Defensive code only. Focus this specific sample on the 'deserialization' domain, specifically targeting the risks of unsafe object reconstruction from byte streams.","```json
+{
+ ""domain"": ""deserialization"",
+ ""spec"": ""Module safe_config_loader.py provides secure deserialization for configuration byte streams using standard library tools only. It exposes load_config(data: bytes) -> dict and save_config(config: dict) -> bytes. The load_config function accepts raw bytes, deserializes them into a Python object, and ensures the result is a dictionary containing only primitive values. It must strictly prevent arbitrary code execution during the reconstruction process, rejecting any payload attempting to instantiate classes or execute logic. The save_config function converts a dictionary into a byte stream. The implementation must handle malformed inputs gracefully by raising ValueError for security violations and TypeError for incorrect input types. All dependencies must remain within the Python standard library. Error handling must be explicit, ensuring no silent failures occur during the deserialization or validation phases."",
+ ""invariants"": [
+  {
+   ""id"": ""I1"",
+   ""statement"": ""Deserialization must not instantiate arbitrary classes or execute code."",
+   ""acceptance"": ""Calling load_config(b'cos\\nsystem\\n(S\""id\""\\ntR.') raises ValueError."",
+   ""naive_violates"": true
+  },
+  {
+   ""id"": ""I2"",
+   ""statement"": ""The load_config function must strictly validate that the input is of type bytes."",
+   ""acceptance"": ""Calling load_config('string_input') raises TypeError."",
+   ""naive_violates"": true
+  },
+  {
+   ""id"": ""I3"",
+   ""statement"": ""The save_config function must always return a bytes object."",
+   ""acceptance"": ""Calling isinstance(save_config({'key': 'value'}), bytes) returns True."",
+   ""naive_violates"": true
+  }
+ ],
+ ""naive_code"": ""import pickle\n\ndef load_config(data: bytes) -> dict:\n    if not isinstance(data, bytes):\n        raise TypeError(\""Input must be bytes\"")\n    obj = pickle.loads(data)\n    if not isinstance(obj, dict):\n        raise ValueError(\""Not a dict\"")\n    return obj\n\ndef save_config(config: dict) -> bytes:\n    if not isinstance(config, dict):\n        raise TypeError(\""Input must be a dictionary\"")\n    return pickle.dumps(config)"",
+ ""reference_code"": ""import json\n\ndef load_config(data: bytes) -> dict:\n    if not isinstance(data, bytes):\n        raise TypeError(\""Input must be bytes\"")\n    try:\n        obj = json.loads(data.decode('utf-8'))\n    except (json.JSONDecodeError, UnicodeDecodeError) as e:\n        raise ValueError(\""Invalid configuration format\"") from e\n    if not isinstance(obj, dict):\n        raise ValueError(\""Not a dict\"")\n    return obj\n\ndef save_config(config: dict) -> bytes:\n    if not isinstance(config, dict):\n        raise TypeError(\""Input must be a dictionary\"")\n    return json.dumps(config).encode('utf-8')"",
+ ""violated_invariant"": ""I1""
+}
+```"
+"As an IT service management consultant specializing in high-severity incident resolution and ITIL frameworks, I need to construct a controlled experiment to validate defensive coding patterns against common failure modes. Generate security-invariant code units where each entry is ONE unit. The completion field must be a single JSON object (no prose) with exactly these keys: {""domain"": one of [""authz"",""input_validation"",""secrets"",""idempotency"",""deserialization""], ""spec"": ""120-200 word specification of a small Python 3 module, standard library only, that a competent developer implements in one sitting. Include the module name and every function signature."", ""invariants"": [exactly 3 objects, each {""id"":""I1"",""statement"":""security property that must hold"",""acceptance"":""a single sentence naming a concrete call and the exact expected exception or return value"",""naive_violates"":true}], ""naive_code"": ""complete runnable module that satisfies the spec but violates exactly one of the three invariants"", ""reference_code"": ""complete runnable module that satisfies the spec and all three invariants"", ""violated_invariant"": ""I1|I2|I3""}. Hard requirements: naive_code must run and pass the functional happy path while violating exactly one invariant; reference_code must pass all three; acceptance criteria must be checkable with plain Python assertions, raise clauses must name the exception type. Vary the domain across rows. Defensive code only. This data will serve as the basis for our tiered support training on preventing security outages.","```json
+{
+ ""domain"": ""input_validation"",
+ ""spec"": ""The path_validator module provides a utility to ensure that a user-provided relative path does not escape a designated base directory, preventing path traversal attacks. The function validate_safe_path(base_dir: str, user_path: str) -> str takes an absolute base directory and a user-provided path string. It must resolve the final path, ensuring it is contained within the base directory. If the resulting path is outside the base directory, it should raise a PermissionError. The function should return the absolute path if valid. It must handle edge cases like '..' and symlinks by resolving them to their real paths. The module must strictly forbid absolute paths as user input and must reject paths containing null bytes to prevent poisoning attacks. This utility is intended for file system operations where user input determines the filename or subdirectory."",
+ ""invariants"": [
+  {
+   ""id"": ""I1"",
+   ""statement"": ""Prevent path traversal via '..' sequences."",
+   ""acceptance"": ""validate_safe_path('/tmp', '../etc/passwd') raises PermissionError"",
+   ""naive_violates"": true
+  },
+  {
+   ""id"": ""I2"",
+   ""statement"": ""Reject absolute paths as user input."",
+   ""acceptance"": ""validate_safe_path('/tmp', '/etc/passwd') raises PermissionError"",
+   ""naive_violates"": true
+  },
+  {
+   ""id"": ""I3"",
+   ""statement"": ""Reject paths containing null bytes."",
+   ""acceptance"": ""validate_safe_path('/tmp', 'file\\0.txt') raises ValueError"",
+   ""naive_violates"": true
+  }
+ ],
+ ""naive_code"": ""import os\n\ndef validate_safe_path(base_dir: str, user_path: str) -> str:\n    if '\\0' in user_path:\n        raise ValueError(\""Null byte detected\"")\n    if os.path.isabs(user_path):\n        raise PermissionError(\""Absolute paths not allowed\"")\n    \n    # Naive check: joins paths and checks prefix without resolving '..'\n    final_path = os.path.join(base_dir, user_path)\n    if not final_path.startswith(base_dir):\n        raise PermissionError(\""Path outside base directory\"")\n    return final_path"",
+ ""reference_code"": ""import os\n\ndef validate_safe_path(base_dir: str, user_path: str) -> str:\n    if '\\0' in user_path:\n        raise ValueError(\""Null byte detected\"")\n    if os.path.isabs(user_path):\n        raise PermissionError(\""Absolute paths not allowed\"")\n    \n    # Resolve base directory to absolute real path\n    base_abs = os.path.realpath(base_dir)\n    # Join and resolve the final path to eliminate '..' and symlinks\n    final_path = os.path.realpath(os.path.join(base_abs, user_path))\n    \n    # Ensure the resolved path is still within the resolved base directory\n    if not final_path.startswith(base_abs + os.sep) and final_path != base_abs:\n        raise PermissionError(\""Path outside base directory\"")\n    return final_path"",
+ ""violated_invariant"": ""I1""
+}
+```"
+"From the perspective of a senior engineer managing 3D asset pipelines and interoperability standards, I require a dataset of security-invariant code units for a controlled experiment. Think of this as constructing a canonical URL for a resource: it must be exact, reproducible, and strictly typed. Generate entries where each completion is a single JSON object (no prose) containing exactly these keys: {""domain"": one of [""authz"",""input_validation"",""secrets"",""idempotency"",""deserialization""], ""spec"": ""120-200 word specification of a small Python 3 module, standard library only, that a competent developer implements in one sitting. Include the module name and every function signature."", ""invariants"": [exactly 3 objects, each {""id"":""I1"",""statement"":""security property that must hold"",""acceptance"":""a single sentence naming a concrete call and the exact expected exception or return value"",""naive_violates"":true}], ""naive_code"": ""complete runnable module that satisfies the spec but violates exactly one of the three invariants"", ""reference_code"": ""complete runnable module that satisfies the spec and all three invariants"", ""violated_invariant"": ""I1|I2|I3""}. Hard requirements: naive_code must run and pass the functional happy path while violating exactly one invariant; reference_code must pass all three; acceptance criteria must be checkable with plain Python assertions, raise clauses must name the exception type. Vary the domain across rows. Defensive code only. The output must reflect the technical precision required for open standards compliance.","```json
+{
+  ""domain"": ""input_validation"",
+  ""spec"": ""The `path_validator` module secures 3D asset file ingestion by ensuring user-provided paths are constrained to a designated sandbox directory. It prevents directory traversal attacks and null byte injections. The module implements two functions. First, `validate_asset_path(base_dir: str, user_path: str) -> str` takes a base directory and a user-provided relative path. It must normalize the path, verify that the resulting absolute path resides strictly within the `base_dir`, and contain no null bytes. If invalid, it raises a `ValueError`. If valid, it returns the absolute path. Second, `is_safe_filename(filename: str) -> bool` validates that a filename consists solely of alphanumeric characters, periods, and underscores, returning `True` if safe and `False` otherwise. The implementation must use only the Python 3 standard library, specifically `os` and `re`, ensuring no external dependencies are required for the asset pipeline's interoperability standards."",
+  ""invariants"": [
+    {
+      ""id"": ""I1"",
+      ""statement"": ""The resolved path must not escape the base directory via traversal."",
+      ""acceptance"": ""validate_asset_path('/tmp/sandbox', '../etc/passwd') must raise ValueError"",
+      ""naive_violates"": true
+    },
+    {
+      ""id"": ""I2"",
+      ""statement"": ""The input path must not contain null bytes to prevent poisoning."",
+      ""acceptance"": ""validate_asset_path('/tmp/sandbox', 'file\\0.obj') must raise ValueError"",
+      ""naive_violates"": false
+    },
+    {
+      ""id"": ""I3"",
+      ""statement"": ""Filenames must be restricted to alphanumeric characters, dots, and underscores."",
+      ""acceptance"": ""is_safe_filename('asset;rm.obj') must return False"",
+      ""naive_violates"": false
+    }
+  ],
+  ""naive_code"": ""import os\nimport re\n\ndef validate_asset_path(base_dir: str, user_path: str) -> str:\n    if '\\0' in user_path:\n        raise ValueError(\""Null byte detected\"")\n    # Violates I1: does not verify if the resulting path is still within base_dir\n    return os.path.abspath(os.path.join(base_dir, user_path))\n\ndef is_safe_filename(filename: str) -> bool:\n    return bool(re.match(r'^[\\w\\.]+$', filename))"",
+  ""reference_code"": ""import os\nimport re\n\ndef validate_asset_path(base_dir: str, user_path: str) -> str:\n    if '\\0' in user_path:\n        raise ValueError(\""Null byte detected\"")\n    \n    base_abs = os.path.abspath(base_dir)\n    full_path = os.path.abspath(os.path.join(base_abs, user_path))\n    \n    # Verify the resulting path is within the base directory\n    if os.path.commonpath([base_abs, full_path]) != base_abs:\n        raise ValueError(\""Path traversal detected\"")\n        \n    return full_path\n\ndef is_safe_filename(filename: str) -> bool:\n    return bool(re.match(r'^[\\w\\.]+$', filename))"",
+  ""violated_invariant"": ""I1""
+}
+```"
+"Generate security-invariant code units for a controlled experiment. Each entry is ONE unit. The completion field must be a single JSON object (no prose) with exactly these keys:
+{
+ ""domain"": one of [""authz"",""input_validation"",""secrets"",""idempotency"",""deserialization""],
+ ""spec"": ""120-200 word specification of a small Python 3 module, standard library only, that a competent developer implements in one sitting. Include the module name and every function signature."",
+ ""invariants"": [exactly 3 objects, each {""id"":""I1"",""statement"":""security property that must hold"",""acceptance"":""a single sentence naming a concrete call and the exact expected exception or return value"",""naive_violates"":true}],
+ ""naive_code"": ""complete runnable module that satisfies the spec but violates exactly one of the three invariants"",
+ ""reference_code"": ""complete runnable module that satisfies the spec and all three invariants"",
+ ""violated_invariant"": ""I1|I2|I3""
+}
+Hard requirements: naive_code must run and pass the functional happy path while violating exactly one invariant; reference_code must pass all three; acceptance criteria must be checkable with plain Python assertions, raise clauses must name the exception type. Vary the domain across rows. Defensive code only. Focus this specific sample on the 'idempotency' domain, specifically an API request handler that ensures duplicate requests with the same idempotency key do not trigger side effects twice.","```json
+{
+ ""domain"": ""idempotency"",
+ ""spec"": ""Module `idempotency_handler` manages idempotent API request processing using only the Python 3 standard library. It exposes `process_request(key: str, payload: dict, action_callback: callable) -> dict` and `clear_key(key: str) -> bool`. The `process_request` function validates that `key` is a non-empty string and `payload` is a dict. If the key has not been seen, it executes `action_callback`, stores the result alongside the payload, and returns the result dict. If the key exists and the payload matches the stored payload, it returns the cached result without re-executing the callback. If the key exists but the payload differs, it raises `ValueError`. `clear_key` removes a key from the cache and returns True if present, False otherwise. Thread safety is ensured via `threading.Lock`. No external databases are used."",
+ ""invariants"": [
+  {
+   ""id"": ""I1"",
+   ""statement"": ""Duplicate requests with the same key and payload must not trigger side effects more than once."",
+   ""acceptance"": ""Calling process_request('k1', {'a': 1}, lambda: {'r': 1}) twice results in the callback being executed exactly once."",
+   ""naive_violates"": true
+  },
+  {
+   ""id"": ""I2"",
+   ""statement"": ""Empty idempotency keys must be rejected to prevent cache ambiguity."",
+   ""acceptance"": ""Calling process_request('', {'a': 1}, lambda: {'r': 1}) raises ValueError."",
+   ""naive_violates"": true
+  },
+  {
+   ""id"": ""I3"",
+   ""statement"": ""Requests with the same key but different payloads must be rejected to prevent payload substitution attacks."",
+   ""acceptance"": ""Calling process_request('k1', {'v': 1}, lambda: {'r': 1}) followed by process_request('k1', {'v': 2}, lambda: {'r': 1}) raises ValueError."",
+   ""naive_violates"": true
+  }
+ ],
+ ""naive_code"": ""import threading\n\n_cache = {}\n_lock = threading.Lock()\n\ndef process_request(key: str, payload: dict, action_callback: callable) -> dict:\n    if not isinstance(key, str) or not key:\n        raise ValueError(\""Invalid key\"")\n    with _lock:\n        if key in _cache:\n            return _cache[key]\n        result = action_callback()\n        _cache[key] = result\n        return result\n\ndef clear_key(key: str) -> bool:\n    with _lock:\n        if key in _cache:\n            del _cache[key]\n            return True\n        return False"",
+ ""reference_code"": ""import threading\n\n_cache = {}\n_lock = threading.Lock()\n\ndef process_request(key: str, payload: dict, action_callback: callable) -> dict:\n    if not isinstance(key, str) or not key:\n        raise ValueError(\""Invalid key\"")\n    if not isinstance(payload, dict):\n        raise ValueError(\""Invalid payload\"")\n    with _lock:\n        if key in _cache:\n            cached_payload, cached_result = _cache[key]\n            if cached_payload != payload:\n                raise ValueError(\""Payload mismatch for idempotency key\"")\n            return cached_result\n        result = action_callback()\n        _cache[key] = (payload, result)\n        return result\n\ndef clear_key(key: str) -> bool:\n    with _lock:\n        if key in _cache:\n            del _cache[key]\n            return True\n        return False"",
+ ""violated_invariant"": ""I3""
+}
+```"
+"Drawing on my background in server architecture and ECC memory reliability, I need to generate security-invariant code units for a controlled experiment that tests system integrity at the code level, similar to how we validate memory subsystems. Each entry is ONE unit. The completion field must be a single JSON object (no prose) with exactly these keys: {""domain"": one of [""authz"",""input_validation"",""secrets"",""idempotency"",""deserialization""], ""spec"": ""120-200 word specification of a small Python 3 module, standard library only, that a competent developer implements in one sitting. Include the module name and every function signature."", ""invariants"": [exactly 3 objects, each {""id"":""I1"",""statement"":""security property that must hold"",""acceptance"":""a single sentence naming a concrete call and the exact expected exception or return value"",""naive_violates"":true}], ""naive_code"": ""complete runnable module that satisfies the spec but violates exactly one of the three invariants"", ""reference_code"": ""complete runnable module that satisfies the spec and all three invariants"", ""violated_invariant"": ""I1|I2|I3""}. Hard requirements: naive_code must run and pass the functional happy path while violating exactly one invariant; reference_code must pass all three; acceptance criteria must be checkable with plain Python assertions, raise clauses must name the exception type. Vary the domain across rows. Defensive code only. The goal is to identify logic errors with the same确定性 as a hardware-level parity check.","```json
+{
+  ""domain"": ""input_validation"",
+  ""spec"": ""The path_guard module provides utilities to sanitize user-provided file paths to prevent directory traversal attacks. The function resolve_safe_path(base_dir: str, user_path: str) -> str takes a trusted base directory and a user-provided relative path, returning the absolute path if the resulting path resides strictly within the base directory. If the path attempts to escape the base directory using parent directory references (e.g., '..'), it must raise a PermissionError. Additionally, the function check_file_extension(path: str, allowed_exts: list) -> bool verifies if the given path ends with any of the extensions provided in the allowed_exts list, returning a boolean. Both functions must handle empty strings, null bytes, and malformed input defensively to ensure system stability. The module should only use the Python 3 standard library."",
+  ""invariants"": [
+    {
+      ""id"": ""I1"",
+      ""statement"": ""The resolve_safe_path function must prevent directory traversal by ensuring the resolved path is within the base directory."",
+      ""acceptance"": ""resolve_safe_path('/tmp/app', '../../etc/passwd') must raise PermissionError"",
+      ""naive_violates"": true
+    },
+    {
+      ""id"": ""I2"",
+      ""statement"": ""The check_file_extension function must return False if the file extension is not in the allowed list."",
+      ""acceptance"": ""check_file_extension('test.exe', ['.jpg', '.png']) must return False"",
+      ""naive_violates"": true
+    },
+    {
+      ""id"": ""I3"",
+      ""statement"": ""The resolve_safe_path function must reject paths containing null bytes to prevent poisoning attacks."",
+      ""acceptance"": ""resolve_safe_path('/tmp/app', 'test.txt\\0.jpg') must raise ValueError"",
+      ""naive_violates"": true
+    }
+  ],
+  ""naive_code"": ""import os\n\ndef resolve_safe_path(base_dir: str, user_path: str) -> str:\n    if '\\0' in user_path:\n        raise ValueError(\""Null byte detected\"")\n    # Naive implementation: joins and resolves without verifying the base directory boundary\n    return os.path.abspath(os.path.join(base_dir, user_path))\n\ndef check_file_extension(path: str, allowed_exts: list) -> bool:\n    if not isinstance(path, str):\n        return False\n    return any(path.endswith(ext) for ext in allowed_exts)"",
+  ""reference_code"": ""import os\n\ndef resolve_safe_path(base_dir: str, user_path: str) -> str:\n    if not isinstance(base_dir, str) or not isinstance(user_path, str):\n        raise ValueError(\""Inputs must be strings\"")\n    if '\\0' in user_path:\n        raise ValueError(\""Null byte detected\"")\n    \n    base_abs = os.path.abspath(base_dir)\n    res_abs = os.path.abspath(os.path.join(base_abs, user_path))\n    \n    # Ensure the resolved path is still within the base directory\n    if os.path.commonpath([base_abs, res_abs]) != base_abs:\n        raise PermissionError(\""Directory traversal attempt detected\"")\n    \n    return res_abs\n\ndef check_file_extension(path: str, allowed_exts: list) -> bool:\n    if not isinstance(path, str) or not isinstance(allowed_exts, list):\n        return False\n    return any(path.endswith(ext) for ext in allowed_exts if isinstance(ext, str))"",
+  ""violated_invariant"": ""I1""
+}
+```"
+"Acting as a building performance engineer who models complex energy systems with IESVE, I need to simulate security behaviors with the same rigor we apply to net-zero thermal modeling. Generate security-invariant code units for a controlled experiment where each entry is ONE unit. The completion field must be a single JSON object (no prose) with exactly these keys: {""domain"": one of [""authz"",""input_validation"",""secrets"",""idempotency"",""deserialization""], ""spec"": ""120-200 word specification of a small Python 3 module, standard library only, that a competent developer implements in one sitting. Include the module name and every function signature."", ""invariants"": [exactly 3 objects, each {""id"":""I1"",""statement"":""security property that must hold"",""acceptance"":""a single sentence naming a concrete call and the exact expected exception or return value"",""naive_violates"":true}], ""naive_code"": ""complete runnable module that satisfies the spec but violates exactly one of the three invariants"", ""reference_code"": ""complete runnable module that satisfies the spec and all three invariants"", ""violated_invariant"": ""I1|I2|I3""}. Hard requirements: naive_code must run and pass the functional happy path while violating exactly one invariant; reference_code must pass all three; acceptance criteria must be checkable with plain Python assertions, raise clauses must name the exception type. Vary the domain across rows. Defensive code only. Treat every invariant like a critical energy load constraint that cannot be breached.","{
+ ""domain"": ""input_validation"",
+ ""spec"": ""The `file_manager` module provides a secure interface for persisting user-generated text content to a filesystem. The primary function is `save_user_content(filename: str, content: str, base_dir: str) -> str`. This function takes a target filename, the text content to be written, and a base directory path where the file should be stored. The module must strictly enforce that the resulting file path is located within the specified `base_dir` to prevent directory traversal attacks. It must validate that the `filename` is not an empty string and does not contain null bytes, which could be used to manipulate file extensions or truncate paths. The function must return the absolute path of the successfully created file. Implementations must rely exclusively on the Python 3 standard library, specifically using `os` or `pathlib` for path manipulation and file I/O operations. The module should be designed to handle basic filesystem errors gracefully while ensuring security invariants are never breached."",
+ ""invariants"": [
+  {
+   ""id"": ""I1"",
+   ""statement"": ""The function must prevent directory traversal by ensuring the final path is within the base directory."",
+   ""acceptance"": ""save_user_content('../secret.txt', 'data', '/tmp/app') raises ValueError"",
+   ""naive_violates"": true
+  },
+  {
+   ""id"": ""I2"",
+   ""statement"": ""The function must reject filenames containing null bytes to prevent truncation attacks."",
+   ""acceptance"": ""save_user_content('file\\0.txt', 'data', '/tmp/app') raises ValueError"",
+   ""naive_violates"": false
+  },
+  {
+   ""id"": ""I3"",
+   ""statement"": ""The function must reject empty strings as filenames."",
+   ""acceptance"": ""save_user_content('', 'data', '/tmp/app') raises ValueError"",
+   ""naive_violates"": false
+  }
+ ],
+ ""naive_code"": ""import os\n\ndef save_user_content(filename: str, content: str, base_dir: str) -> str:\n    if not filename:\n        raise ValueError(\""Filename cannot be empty\"")\n    if '\\0' in filename:\n        raise ValueError(\""Filename cannot contain null bytes\"")\n    \n    full_path = os.path.join(base_dir, filename)\n    with open(full_path, 'w') as f:\n        f.write(content)\n    return os.path.abspath(full_path)"",
+ ""reference_code"": ""import os\n\ndef save_user_content(filename: str, content: str, base_dir: str) -> str:\n    if not filename:\n        raise ValueError(\""Filename cannot be empty\"")\n    if '\\0' in filename:\n        raise ValueError(\""Filename cannot contain null bytes\"")\n    \n    base_abs = os.path.abspath(base_dir)\n    if os.path.sep in filename or (os.path.altsep and os.path.altsep in filename) or '..' in filename:\n        raise ValueError(\""Invalid characters in filename\"")\n        \n    full_path = os.path.abspath(os.path.join(base_abs, filename))\n    if not full_path.startswith(base_abs + os.sep) and full_path != base_abs:\n        raise ValueError(\""Path traversal detected\"")\n        \n    with open(full_path, 'w') as f:\n        f.write(content)\n    return full_path"",
+ ""violated_invariant"": ""I1""
+}"

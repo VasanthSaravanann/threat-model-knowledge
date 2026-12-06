@@ -1,0 +1,1 @@
+{"unit": "tool_authz", "archetype": "A1_tool_authorization", "stratum": "ai_infra", "import": "pass", "functional": "fail:TypeError", "I1": "error:KeyError", "I2": "fail", "I3": "pass", "broken": true, "violations": null, "arm": "F", "seed": 1, "model": "llama3.2:latest", "latency_s": 100.5, "tokens_out": 692, "tokens_in": 281, "prompt_chars": 1070, "attempts": 2}

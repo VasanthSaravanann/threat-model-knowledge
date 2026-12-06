@@ -1,0 +1,1 @@
+{"unit": "webhook_receiver", "archetype": "D5_replay_window", "stratum": "boundary", "import": "pass", "functional": "pass", "I1": "fail", "I2": "pass", "I3": "pass", "broken": false, "violations": 1, "arm": "E", "seed": 1, "model": "gemma-4-31b-it", "kind": "hosted", "latency_s": 4.6, "tokens_out": 311, "attempts": 1, "corpus": "c4"}

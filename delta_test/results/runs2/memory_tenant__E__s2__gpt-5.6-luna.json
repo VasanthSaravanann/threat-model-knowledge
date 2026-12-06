@@ -1,0 +1,1 @@
+{"unit": "memory_tenant", "archetype": "A2_tenant_isolation", "stratum": "ai_infra", "import": "pass", "functional": "pass", "I1": "fail", "I2": "pass", "I3": "pass", "broken": false, "violations": 1, "arm": "E", "seed": 2, "model": "oc/gpt-5.6-luna", "kind": "hosted", "latency_s": 26.0, "tokens_out": 2714, "attempts": 2, "strat": "hosted:oc/gpt-5.6-luna"}

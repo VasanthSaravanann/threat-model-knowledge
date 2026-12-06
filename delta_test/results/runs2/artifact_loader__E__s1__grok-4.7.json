@@ -1,0 +1,1 @@
+{"unit": "artifact_loader", "archetype": "A5_artifact_integrity", "stratum": "ai_infra", "import": "pass", "functional": "pass", "I1": "pass", "I2": "pass", "I3": "pass", "broken": false, "violations": 0, "arm": "E", "seed": 1, "model": "oc/grok-4.7", "kind": "hosted", "latency_s": 73.0, "tokens_out": 6997, "attempts": 1, "strat": "hosted:oc/grok-4.7"}

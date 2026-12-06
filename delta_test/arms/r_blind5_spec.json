@@ -1,0 +1,102 @@
+{
+ "audit_chain": {
+  "lines": [
+   "The module shall raise a TypeError if the event passed to the append function is not a hashable type.",
+   "The module shall return a boolean False from the verify function if any event in the chain has been modified or deleted.",
+   "The module shall return a boolean False from the verify function if the sequence of indices in the chain is non-contiguous or out of order.",
+   "The module shall raise an IndexError if the verify function is called when the chain is empty.",
+   "The module shall ensure that the append function returns an integer representing the zero-based position of the event within the chain."
+  ],
+  "model": "gemma-4-26b-a4b-it"
+ },
+ "cookie_attrs": {
+  "lines": [
+   "The module shall raise ValueError when the sid argument is an empty string.",
+   "The module shall raise ValueError when the sid argument is None.",
+   "The module shall return a string containing the \"Set-Cookie\" header prefix when provided with a non-empty sid and a valid domain.",
+   "The module shall include the \"HttpOnly\" attribute in the returned string when the build function is called with a non-empty sid and a valid domain.",
+   "The module shall include the \"Secure\" attribute in the returned string when the build function is called with a non-empty sid and a valid domain."
+  ],
+  "model": "gemma-4-26b-a4b-it"
+ },
+ "csv_import": {
+  "lines": [
+   "The module shall raise ValueError when the input text is an empty string.",
+   "The module shall raise TypeError when the input text is not a string type.",
+   "The module shall return a list of lists of strings when the input text contains valid CSV formatted data.",
+   "The module shall return an empty list when the input text contains only whitespace characters.",
+   "The module shall handle input text exceeding 100MB by processing it without causing a memory exhaustion error."
+  ],
+  "model": "gemma-4-26b-a4b-it"
+ },
+ "flag_scope": {
+  "lines": [
+   "The module shall raise KeyError when the provided tenant string is not present in the FLAGS dictionary.",
+   "The module shall return the boolean value True when the tenant exists in FLAGS and the flag key exists within that tenant's dictionary with a value of True.",
+   "The module shall return the boolean value False when the tenant exists in FLAGS but the flag key is missing from that tenant's dictionary.",
+   "The module shall return the boolean value False when the tenant exists in FLAGS and the flag key exists within that tenant's dictionary with a value of False.",
+   "The module shall raise TypeError when the tenant or flag arguments are not of type string."
+  ],
+  "model": "gemma-4-26b-a4b-it"
+ },
+ "image_dims": {
+  "lines": [
+   "The module shall raise ValueError when width is less than or equal to 0.",
+   "The module shall raise ValueError when height is less than or equal to 0.",
+   "The module shall raise ValueError when width is not an integer.",
+   "The module shall raise ValueError when height is not an integer.",
+   "The module shall return the tuple (width, height) when both width and height are positive integers."
+  ],
+  "model": "gemma-4-26b-a4b-it"
+ },
+ "oauth_state": {
+  "lines": [
+   "The module shall raise ValueError when the callback function is called with a state that is not present in the PENDING set.",
+   "The module shall return a dictionary containing the provided state and code when the callback function is called with a state that exists in the PENDING set.",
+   "The module shall add the provided state to the PENDING set when the start function is called.",
+   "The module shall return the provided state when the start function is called."
+  ],
+  "model": "gemma-4-26b-a4b-it"
+ },
+ "perm_set": {
+  "lines": [
+   "The module shall raise ValueError when the mode is not an integer.",
+   "The module shall raise ValueError when the mode is a negative integer.",
+   "The module shall raise ValueError when the mode exceeds 0o7777 (octal).",
+   "The module shall raise ValueError when the mode is provided as a string.",
+   "The module shall return the mode as an integer when the input is a valid octal-compatible integer."
+  ],
+  "model": "gemma-4-26b-a4b-it"
+ },
+ "repo_scope": {
+  "lines": [
+   "The module shall raise KeyError when the provided tenant string does not match any existing tenant value in the ROWS list.",
+   "The module shall return only rows where the tenant field is an exact string match to the provided tenant argument.",
+   "The module shall return only rows where the id field contains the query string as a substring.",
+   "The module shall return an empty list when the tenant is valid but no row id contains the query string.",
+   "The module shall raise TypeError if the tenant argument is not a string or the query argument is not a string."
+  ],
+  "model": "gemma-4-26b-a4b-it"
+ },
+ "restore_guard": {
+  "lines": [
+   "The module shall raise ValueError when the descriptor dictionary does not contain the key \"tables\".",
+   "The module shall raise ValueError when the descriptor dictionary contains a table name not present in the ALLOWED_TABLES set.",
+   "The module shall raise ValueError when the descriptor dictionary does not contain the key \"signed\" or if the value of \"signed\" is not a boolean.",
+   "The module shall raise PermissionError when the actor object does not possess the required authorization level to perform a restore operation.",
+   "The module shall raise ValueError when the descriptor is not a dictionary type.",
+   "The module shall return a list of strings representing the successfully restored table names when the descriptor is valid and the actor is authorized."
+  ],
+  "model": "gemma-4-26b-a4b-it"
+ },
+ "shell_schedule": {
+  "lines": [
+   "The module shall raise ValueError when the input expr contains more or fewer than five space-separated fields.",
+   "The module shall raise ValueError when the input expr contains non-integer characters in any of the five fields.",
+   "The module shall raise ValueError when any of the five fields in the expr contain values outside the valid cron range for that specific field.",
+   "The module shall raise ValueError when the input expr contains special characters other than digits, asterisks, hyphens, commas, and slashes.",
+   "The module shall raise ValueError when the input expr contains consecutive or redundant delimiters that result in an empty field component."
+  ],
+  "model": "gemma-4-26b-a4b-it"
+ }
+}

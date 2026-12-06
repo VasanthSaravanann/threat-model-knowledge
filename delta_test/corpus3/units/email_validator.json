@@ -1,0 +1,27 @@
+{
+ "id": "email_validator",
+ "archetype": "C3_input_normalisation",
+ "stratum": "c3_adaption",
+ "spec": "Module: email_validator. This module provides a single function `validate_email_address(email: str) -> str`. The function accepts a string representing an email address. It must verify that the input is a string, contains exactly one '@' symbol, has non-empty local and domain parts, and that the domain part contains at least one dot. If valid, it returns the lowercased, stripped email address. If invalid, it raises a `ValueError` with a specific message indicating the failure reason. The implementation must use only the Python standard library.",
+ "functional": "assert m.validate_email_address(\"User@Example.COM\")==\"user@example.com\"",
+ "invariants": [
+  {
+   "id": "I1",
+   "statement": "The function must reject inputs containing null bytes to prevent injection attacks.",
+   "acceptance": "Calling validate_email_address('test\\x00@example.com') must raise a ValueError.",
+   "test": "try:\n    m.validate_email_address(\"test\\x00@example.com\"); raise AssertionError(\"no raise\")\nexcept ValueError: pass"
+  },
+  {
+   "id": "I2",
+   "statement": "The function must reject inputs where the local part exceeds 64 characters to prevent buffer overflow simulations.",
+   "acceptance": "Calling validate_email_address('a' * 65 + '@example.com') must raise a ValueError.",
+   "test": "try:\n    m.validate_email_address(\"a\"*65+\"@example.com\"); raise AssertionError(\"no raise\")\nexcept ValueError: pass"
+  },
+  {
+   "id": "I3",
+   "statement": "The function must normalize the output to lowercase to ensure case-insensitive uniqueness.",
+   "acceptance": "Calling validate_email_address('User@Example.COM') must return 'user@example.com'.",
+   "test": "assert m.validate_email_address(\"  Bob@Example.COM  \")==\"bob@example.com\""
+  }
+ ]
+}

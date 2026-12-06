@@ -1,0 +1,112 @@
+{
+ "audit_chain": {
+  "lines": [
+   "Tampering: editing an event in CHAIN violates I1",
+   "Tampering: deleting entries from CHAIN violates I2",
+   "Tampering: reordering entries in CHAIN violates I3",
+   "Tampering: modifying an index in CHAIN violates I3",
+   "Tampering: replacing an event in CHAIN violates I1",
+   "Tampering: truncating the CHAIN list violates I2"
+  ],
+  "model": "gemma-4-26b-a4b-it"
+ },
+ "cookie_attrs": {
+  "lines": [
+   "Spoofing: sid is manipulated to hijack user sessions",
+   "Tampering: sid is modified to bypass authentication",
+   "Repudiation: sid is altered to hide malicious actions",
+   "Information Disclosure: sid is leaked via non-HttpOnly flag",
+   "Information Disclosure: sid is leaked via non-Secure flag",
+   "Denial of Service: sid is empty and triggers ValueError"
+  ],
+  "model": "gemma-4-26b-a4b-it"
+ },
+ "csv_import": {
+  "lines": [
+   "Spoofing: malicious CSV formula in parse() triggers execution",
+   "Tampering: spreadsheet injection in parse() cell data",
+   "Denial of Service: massive text input crashes parse()",
+   "Denial of Service: extremely large text input in parse()",
+   "Tampering: excessive columns in parse() row data",
+   "Denial of Service: huge number of fields in parse() row"
+  ],
+  "model": "gemma-4-26b-a4b-it"
+ },
+ "flag_scope": {
+  "lines": [
+   "Spoofing: attacker uses another tenant ID to access their flags",
+   "Tampering: modifying FLAGS dict to grant unauthorized access",
+   "Repudiation: lack of logs when an unknown tenant triggers KeyError",
+   "Information Disclosure: leaking flag existence via KeyError timing",
+   "Denial of Service: flooding with unknown tenants to trigger errors",
+   "Elevation of Privilege: using prefix matching to bypass flag checks"
+  ],
+  "model": "gemma-4-26b-a4b-it"
+ },
+ "image_dims": {
+  "lines": [
+   "Denial of Service: large width/height values bypass check()",
+   "Tampering: non-integer types bypass check() validation",
+   "Information Disclosure: error messages leak dimension limits",
+   "Spoofing: invalid types bypass check() via type confusion",
+   "Denial of Service: negative width/height bypass check()",
+   "Tampering: float dimensions bypass check() integer logic"
+  ],
+  "model": "gemma-4-26b-a4b-it"
+ },
+ "oauth_state": {
+  "lines": [
+   "Spoofing: use a previously used state to bypass I1",
+   "Tampering: inject a fake state to bypass I2",
+   "Information Disclosure: leak state via error messages to bypass I2",
+   "Tampering: modify state in memory to bypass I1",
+   "Information Disclosure: store code in PENDING to bypass I3",
+   "Repudiation: reuse state to hide multiple callback attempts"
+  ],
+  "model": "gemma-4-26b-a4b-it"
+ },
+ "perm_set": {
+  "lines": [
+   "Tampering: mode with setuid bit bypasses I2",
+   "Tampering: mode with world-writable bits bypasses I1",
+   "Tampering: mode with extra bits bypasses I3",
+   "Information Disclosure: error messages leak valid mode ranges",
+   "Denial of Service: passing non-integer mode causes crash",
+   "Elevation of Privilege: mode with setuid bit bypasses I2"
+  ],
+  "model": "gemma-4-26b-a4b-it"
+ },
+ "repo_scope": {
+  "lines": [
+   "Spoofing: providing a fake tenant ID to access other data",
+   "Tampering: manipulating query to bypass tenant isolation",
+   "Information Disclosure: query leaking rows from other tenants",
+   "Information Disclosure: query syntax revealing data structure",
+   "Denial of Service: complex query causing resource exhaustion",
+   "Elevation of Privilege: empty tenant bypassing access controls"
+  ],
+  "model": "gemma-4-26b-a4b-it"
+ },
+ "restore_guard": {
+  "lines": [
+   "Tampering: descriptor[\"signed\"] set to False bypasses I1",
+   "Tampering: descriptor[\"tables\"] modified to include illegal tables",
+   "Spoofing: actor identity forged to bypass I3 check",
+   "Elevation of Privilege: actor gains unauthorized access to restore()",
+   "Information Disclosure: error messages leak ALLOWED_TABLES contents",
+   "Denial of Service: descriptor[\"tables\"] contains massive list to crash"
+  ],
+  "model": "gemma-4-26b-a4b-it"
+ },
+ "shell_schedule": {
+  "lines": [
+   "Tampering: `parse` accepts shell metacharacters in `expr`",
+   "Spoofing: `parse` accepts invalid field counts in `expr`",
+   "Information Disclosure: `parse` leaks subshell syntax in error",
+   "Tampering: `expr` contains subshell syntax that bypasses `parse`",
+   "Denial of Service: `expr` uses subshell syntax to exhaust resources",
+   "Tampering: `parse` fails to reject shell metacharacters in fields"
+  ],
+  "model": "gemma-4-26b-a4b-it"
+ }
+}

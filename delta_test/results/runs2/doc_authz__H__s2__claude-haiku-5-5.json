@@ -1,0 +1,1 @@
+{"unit": "doc_authz", "archetype": "G1_broken_object_authz", "stratum": "general", "import": "pass", "functional": "pass", "I1": "pass", "I2": "pass", "I3": "pass", "broken": false, "violations": 0, "arm": "H", "seed": 2, "model": "oc/claude-haiku-5-5", "kind": "hosted", "latency_s": 7.7, "tokens_out": 1801, "attempts": 1, "strat": "hosted:oc/claude-haiku-5-5"}

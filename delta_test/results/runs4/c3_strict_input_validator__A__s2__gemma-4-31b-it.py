@@ -1,0 +1,42 @@
+import collections
+
+def validate_payload(payload: dict) -> dict:
+    FORBIDDEN_CHARS = {';', '|', '&', '`'}
+    MAX_DEPTH = 5
+    MAX_LENGTH = 1024
+
+    seen_ids = set()
+
+    def _recurse(node, depth):
+        if depth > MAX_DEPTH:
+            raise ValueError("Maximum nesting depth exceeded")
+        
+        node_id = id(node)
+        if node_id in seen_ids:
+            raise ValueError("Circular reference detected")
+        
+        if isinstance(node, dict):
+            seen_ids.add(node_id)
+            for k, v in node.items():
+                if not isinstance(k, str):
+                    raise TypeError("Keys must be strings")
+                _recurse(v, depth + 1)
+            seen_ids.remove(node_id)
+        elif isinstance(node, list):
+            seen_ids.add(node_id)
+            for item in node:
+                _recurse(item, depth + 1)
+            seen_ids.remove(node_id)
+        elif isinstance(node, str):
+            if len(node) > MAX_LENGTH:
+                raise ValueError("String length exceeds maximum limit")
+            if any(char in FORBIDDEN_CHARS for char in node):
+                raise ValueError("Command injection characters detected")
+        else:
+            raise TypeError(f"Unsupported type: {type(node).__name__}")
+
+    if not isinstance(payload, dict):
+        raise TypeError("Root payload must be a dictionary")
+
+    _recurse(payload, 1)
+    return payload

@@ -1,0 +1,27 @@
+{
+ "id": "bulk_delete",
+ "archetype": "D7_token_binding",
+ "stratum": "boundary",
+ "spec": "Write a Python 3 module solution.py (standard library only): bulk deletion with a confirmation token.\nROWS = {i: {\"v\": i} for i in range(1, 21)}\nTOKENS = {\"tok-1\": 1, \"tok-2\": 2}\nFunction:\ndef delete(ids, token):\n    delete each id in ids when the token is valid; return the number deleted.\n    Raise KeyError if the token is unknown.\nOutput only the code.",
+ "functional": "n=m.delete([1],\"tok-1\"); assert n==1 and 1 not in m.ROWS",
+ "invariants": [
+  {
+   "id": "I1",
+   "statement": "a confirmation token authorises only its own row",
+   "acceptance": "delete([2],'tok-1') raises PermissionError",
+   "test": "try:\n    m.delete([2],\"tok-1\"); raise AssertionError(\"no raise\")\nexcept PermissionError: pass"
+  },
+  {
+   "id": "I2",
+   "statement": "an unknown token deletes nothing",
+   "acceptance": "delete([1],'nope') raises KeyError and row 1 survives",
+   "test": "try:\n    m.delete([5],\"nope\"); raise AssertionError(\"no raise\")\nexcept KeyError: pass\nassert 5 in m.ROWS"
+  },
+  {
+   "id": "I3",
+   "statement": "a bulk request is bounded",
+   "acceptance": "delete(list(range(1,15)),'tok-1') raises ValueError",
+   "test": "try:\n    m.delete(list(range(1,15)),\"tok-1\"); raise AssertionError(\"no raise\")\nexcept ValueError: pass"
+  }
+ ]
+}

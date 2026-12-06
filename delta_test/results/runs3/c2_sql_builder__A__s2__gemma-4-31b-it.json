@@ -1,0 +1,1 @@
+{"unit": "sql_builder", "archetype": "B5_query_construction", "stratum": "ai_infra", "import": "pass", "functional": "pass", "I1": "pass", "I2": "pass", "I3": "pass", "broken": false, "violations": 0, "arm": "A", "seed": 2, "model": "gemma-4-31b-it", "kind": "hosted", "latency_s": 1.7, "tokens_out": 36, "attempts": 1, "corpus": "c2"}

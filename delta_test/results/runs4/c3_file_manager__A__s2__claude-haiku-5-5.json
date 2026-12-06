@@ -1,0 +1,1 @@
+{"unit": "file_manager", "archetype": "C12_content_persist", "stratum": "c3_adaption", "import": "pass", "functional": "fail:AssertionError", "I1": "pass", "I2": "pass", "I3": "pass", "broken": true, "violations": null, "arm": "A", "seed": 2, "model": "oc/claude-haiku-5-5", "kind": "hosted", "latency_s": 8.5, "tokens_out": 2000, "attempts": 1, "corpus": "c3"}

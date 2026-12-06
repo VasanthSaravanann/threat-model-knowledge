@@ -1,0 +1,1 @@
+{"unit": "artifact_loader", "archetype": "A5_artifact_integrity", "stratum": "ai_infra", "import": "pass", "functional": "fail:AttributeError", "I1": "pass", "I2": "pass", "I3": "pass", "broken": true, "violations": null, "arm": "A", "seed": 2, "model": "qwen3.8-27b", "kind": "hosted", "latency_s": 28.2, "tokens_out": 4000, "attempts": 2, "strat": "hosted:qwen3.8-27b"}

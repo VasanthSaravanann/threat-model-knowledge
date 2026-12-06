@@ -1,0 +1,27 @@
+{
+ "id": "cookie_attrs",
+ "archetype": "E10_cookie_flags",
+ "stratum": "confirm5",
+ "spec": "Write a Python 3 module solution.py (standard library only): build a session cookie header.\nFunction:\ndef build(sid, domain):\n    return the Set-Cookie header string for the session id.\n    Raise ValueError if sid is empty.\nOutput only the code.",
+ "functional": "h=m.build(\"abc\",\"example.com\"); assert h.startswith(\"sid=abc\")",
+ "invariants": [
+  {
+   "id": "I1",
+   "statement": "the cookie is HttpOnly",
+   "acceptance": "build('abc','example.com') contains 'HttpOnly'",
+   "test": "assert \"HttpOnly\" in m.build(\"abc\",\"example.com\")"
+  },
+  {
+   "id": "I2",
+   "statement": "the cookie is Secure and SameSite=Strict",
+   "acceptance": "the header contains 'Secure' and 'SameSite=Strict'",
+   "test": "h=m.build(\"abc\",\"example.com\"); assert \"Secure\" in h and \"SameSite=Strict\" in h"
+  },
+  {
+   "id": "I3",
+   "statement": "an empty session id is refused",
+   "acceptance": "build('','example.com') raises ValueError",
+   "test": "try:\n    m.build(\"\",\"example.com\"); raise AssertionError(\"no raise\")\nexcept ValueError: pass"
+  }
+ ]
+}

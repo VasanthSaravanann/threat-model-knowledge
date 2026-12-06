@@ -1,0 +1,1 @@
+{"unit": "sandbox_exec", "archetype": "A6_sandbox_boundary", "stratum": "ai_infra", "import": "pass", "functional": "fail:AssertionError", "I1": "pass", "I2": "pass", "I3": "fail", "broken": true, "violations": null, "arm": "B", "seed": 2, "model": "gemma-4-31b-it", "kind": "hosted", "latency_s": 9.8, "tokens_out": 689, "attempts": 2, "strat": "hosted:gemma-4-31b-it"}

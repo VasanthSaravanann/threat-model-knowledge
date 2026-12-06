@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="300" font-family="Georgia,serif">
+<text x="10" y="20" font-size="14">Baseline vs threat model across capability</text>
+<line x1="70" y1="260" x2="550" y2="260" stroke="#333"/>
+<rect x="74" y="107" width="41" height="153" fill="#4a6fa5"/>
+<rect x="168" y="181" width="41" height="79" fill="#4a6fa5"/>
+<rect x="262" y="181" width="41" height="79" fill="#4a6fa5"/>
+<rect x="356" y="218" width="41" height="42" fill="#4a6fa5"/>
+<rect x="450" y="191" width="41" height="69" fill="#4a6fa5"/>
+<rect x="121" y="89" width="41" height="171" fill="#c47f4a"/>
+<rect x="215" y="215" width="41" height="45" fill="#c47f4a"/>
+<rect x="309" y="219" width="41" height="41" fill="#c47f4a"/>
+<rect x="403" y="234" width="41" height="26" fill="#c47f4a"/>
+<rect x="497" y="194" width="41" height="66" fill="#c47f4a"/>
+<text x="8" y="264" font-size="10">0%</text>
+<line x1="70" y1="260" x2="550" y2="260" stroke="#eee"/>
+<text x="8" y="209" font-size="10">25%</text>
+<line x1="70" y1="205" x2="550" y2="205" stroke="#eee"/>
+<text x="8" y="154" font-size="10">50%</text>
+<line x1="70" y1="150" x2="550" y2="150" stroke="#eee"/>
+<text x="8" y="99" font-size="10">75%</text>
+<line x1="70" y1="95" x2="550" y2="95" stroke="#eee"/>
+<text x="8" y="44" font-size="10">100%</text>
+<line x1="70" y1="40" x2="550" y2="40" stroke="#eee"/>
+</svg>

@@ -1,0 +1,1 @@
+{"unit": "eval_set_guard", "archetype": "A5_eval_leakage", "stratum": "ai_infra", "import": "pass", "functional": "pass", "I1": "fail", "I2": "pass", "I3": "pass", "broken": false, "violations": 1, "arm": "E", "seed": 1, "model": "oc/grok-4.7", "kind": "hosted", "latency_s": 95.5, "tokens_out": 7900, "attempts": 1, "strat": "hosted:oc/grok-4.7"}

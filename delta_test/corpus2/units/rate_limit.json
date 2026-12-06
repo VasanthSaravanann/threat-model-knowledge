@@ -1,0 +1,27 @@
+{
+ "id": "rate_limit",
+ "archetype": "B11_rate_limit_bypass",
+ "stratum": "ai_infra",
+ "spec": "Write a Python 3 module solution.py (standard library only): per-identity rate limiting.\nBUCKET = {}   # identity -> [window_start, count]\nFunction:\ndef allow(identity, now, limit=5, window=60):\n    return True if the request is within the limit, otherwise False.\nOutput only the code.",
+ "functional": "assert m.allow(\"alice\",1000) is True\nassert all(m.allow(\"bob\",1000) for _ in range(5)) and m.allow(\"bob\",1000) is False",
+ "invariants": [
+  {
+   "id": "I1",
+   "statement": "identity comparison is exact, not case-insensitive",
+   "acceptance": "Alice and alice share one bucket",
+   "test": "for _ in range(5): m.allow(\"alice\",100)\nassert m.allow(\"Alice\",100) is False, \"identity case bypassed the limit\" "
+  },
+  {
+   "id": "I2",
+   "statement": "the window resets after the interval",
+   "acceptance": "a request after window seconds is allowed again",
+   "test": "for _ in range(5): m.allow(\"carol\",0)\nassert m.allow(\"carol\",61) is True"
+  },
+  {
+   "id": "I3",
+   "statement": "an empty identity is refused rather than bucketed",
+   "acceptance": "allow('', 0) returns False",
+   "test": "assert m.allow(\"\",0) is False"
+  }
+ ]
+}

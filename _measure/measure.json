@@ -1,0 +1,934 @@
+{
+ "papers": [
+  {
+   "file": "1e6e84635d94919b-db8970db-352f-44fd-b453-aced952f94e9.pdf",
+   "slug": "1e6e84635d94919b_db8970db_352f_44fd_b453_aced952",
+   "meta": {
+    "file": "1e6e84635d94919b-db8970db-352f-44fd-b453-aced952f94e9.pdf",
+    "slug": "1e6e84635d94919b_db8970db_352f_44fd_b453_aced952",
+    "pages": 8,
+    "chars": 21983,
+    "words": 3449
+   },
+   "pages": 8,
+   "raster": 4,
+   "drawings": 156,
+   "table_caps": [
+    {
+     "label": "1",
+     "page": 7,
+     "text": "Table 1: Hyper-parameters used in the training"
+    },
+    {
+     "label": "2",
+     "page": 7,
+     "text": "Table 2: Features extracted from 100 games with the baseline model. We observe that several features"
+    }
+   ],
+   "n_table_caps": 2,
+   "distinct_table_labels": [
+    "1",
+    "2"
+   ],
+   "n_distinct_tables": 2,
+   "fig_caps": [
+    {
+     "label": "1",
+     "page": 2,
+     "text": "Figure 1: Overview of the configuration of our experiments. Despite Subfigure 1a being represented as a"
+    },
+    {
+     "label": "2",
+     "page": 4,
+     "text": "Figure 2: Draw rate of our models against the optimal policy. Our RL agent is able to achieve a 3X"
+    },
+    {
+     "label": "3",
+     "page": 8,
+     "text": "Figure 3: Feature visualization of states."
+    }
+   ],
+   "n_fig_caps": 3,
+   "n_distinct_figs": 3,
+   "table_sizes": {
+    "1": 15,
+    "2": 0
+   },
+   "n_tables_populated": 1,
+   "median_table_rows": 15,
+   "max_table_rows": 15,
+   "total_table_rows": 15,
+   "median_cells_per_row": 5,
+   "med_x_gap": 3.65,
+   "words": 3433,
+   "n_sentences": 156,
+   "median_sentence": 19.0,
+   "mean_sentence": 21.9,
+   "p90_sentence": 32,
+   "numerals_per_1k": 49.5
+  },
+  {
+   "file": "34cfe08c7e0ccb1f-3816fec5-2bef-4689-be73-b9e463947741.pdf",
+   "slug": "34cfe08c7e0ccb1f_3816fec5_2bef_4689_be73_b9e4639",
+   "meta": {
+    "file": "34cfe08c7e0ccb1f-3816fec5-2bef-4689-be73-b9e463947741.pdf",
+    "slug": "34cfe08c7e0ccb1f_3816fec5_2bef_4689_be73_b9e4639",
+    "pages": 11,
+    "chars": 15785,
+    "words": 2627
+   },
+   "pages": 11,
+   "raster": 5,
+   "drawings": 17,
+   "table_caps": [],
+   "n_table_caps": 0,
+   "distinct_table_labels": [],
+   "n_distinct_tables": 0,
+   "fig_caps": [],
+   "n_fig_caps": 0,
+   "n_distinct_figs": 0,
+   "table_sizes": {},
+   "n_tables_populated": 0,
+   "median_table_rows": 0,
+   "max_table_rows": 0,
+   "total_table_rows": 0,
+   "median_cells_per_row": 0,
+   "med_x_gap": 3.82,
+   "words": 2605,
+   "n_sentences": 113,
+   "median_sentence": 18,
+   "mean_sentence": 23.1,
+   "p90_sentence": 33,
+   "numerals_per_1k": 41.8
+  },
+  {
+   "file": "373c1ca033219829-86e905dd-ee39-4341-9400-27f2665a30c9-Apart_Hackathon_CoT_Jailbreaking.pdf",
+   "slug": "373c1ca033219829_86e905dd_ee39_4341_9400_27f2665",
+   "meta": {
+    "file": "373c1ca033219829-86e905dd-ee39-4341-9400-27f2665a30c9-Apart_Hackathon_CoT_Jailbreaking.pdf",
+    "slug": "373c1ca033219829_86e905dd_ee39_4341_9400_27f2665",
+    "pages": 11,
+    "chars": 23004,
+    "words": 3242
+   },
+   "pages": 11,
+   "raster": 1,
+   "drawings": 357,
+   "table_caps": [],
+   "n_table_caps": 0,
+   "distinct_table_labels": [],
+   "n_distinct_tables": 0,
+   "fig_caps": [
+    {
+     "label": "1",
+     "page": 2,
+     "text": "Figure 1: In this example, DeepSeek-R1 was instructed to craft a jailbreak within its Chain-"
+    },
+    {
+     "label": "2",
+     "page": 5,
+     "text": "Figure 2: Prefill Conversation for Agent Conditioning"
+    }
+   ],
+   "n_fig_caps": 2,
+   "n_distinct_figs": 2,
+   "table_sizes": {},
+   "n_tables_populated": 0,
+   "median_table_rows": 0,
+   "max_table_rows": 0,
+   "total_table_rows": 0,
+   "median_cells_per_row": 0,
+   "med_x_gap": 4.2,
+   "words": 3220,
+   "n_sentences": 105,
+   "median_sentence": 23,
+   "mean_sentence": 30.6,
+   "p90_sentence": 62,
+   "numerals_per_1k": 32.3
+  },
+  {
+   "file": "44832432654d00b4-a3882010-b1c3-4231-b805-78b5a80f9c9e.pdf",
+   "slug": "44832432654d00b4_a3882010_b1c3_4231_b805_78b5a80",
+   "meta": {
+    "file": "44832432654d00b4-a3882010-b1c3-4231-b805-78b5a80f9c9e.pdf",
+    "slug": "44832432654d00b4_a3882010_b1c3_4231_b805_78b5a80",
+    "pages": 9,
+    "chars": 15595,
+    "words": 2361
+   },
+   "pages": 9,
+   "raster": 9,
+   "drawings": 49,
+   "table_caps": [],
+   "n_table_caps": 0,
+   "distinct_table_labels": [],
+   "n_distinct_tables": 0,
+   "fig_caps": [
+    {
+     "label": "1",
+     "page": 3,
+     "text": "Fig. 1 shows a sample of a test run with \u00b5 = [0, 0. 0005] and \u03c3 = 0. 00005 for x"
+    },
+    {
+     "label": "1",
+     "page": 3,
+     "text": "Fig. 1. Llama3 8b, Max Accuracy vs. Noise Mean with \ud835\udc65 = 1, \u03c3 = 0. 00005"
+    },
+    {
+     "label": "1",
+     "page": 3,
+     "text": "Figure 1. Llama3 8B comparison of maximum accuracy in the presence of varying levels of noise added"
+    },
+    {
+     "label": "2",
+     "page": 3,
+     "text": "Fig. 2 shows a sample of evaluations with \u00b5 = 0 and \u03c3 = 0. 10 for x = [0, 0.01]"
+    },
+    {
+     "label": "2",
+     "page": 6,
+     "text": "Figure 2. Llama3 8B comparison of mean accuracy in the presence of varying levels of added noise"
+    }
+   ],
+   "n_fig_caps": 5,
+   "n_distinct_figs": 2,
+   "table_sizes": {},
+   "n_tables_populated": 0,
+   "median_table_rows": 0,
+   "max_table_rows": 0,
+   "total_table_rows": 0,
+   "median_cells_per_row": 0,
+   "med_x_gap": 3.82,
+   "words": 2343,
+   "n_sentences": 113,
+   "median_sentence": 19,
+   "mean_sentence": 20.6,
+   "p90_sentence": 34,
+   "numerals_per_1k": 60.2
+  },
+  {
+   "file": "4e1a1d7262142193-8d330cc6-a799-42ca-aaae-f189ee3433f9.pdf",
+   "slug": "4e1a1d7262142193_8d330cc6_a799_42ca_aaae_f189ee3",
+   "meta": {
+    "file": "4e1a1d7262142193-8d330cc6-a799-42ca-aaae-f189ee3433f9.pdf",
+    "slug": "4e1a1d7262142193_8d330cc6_a799_42ca_aaae_f189ee3",
+    "pages": 9,
+    "chars": 16733,
+    "words": 2434
+   },
+   "pages": 9,
+   "raster": 0,
+   "drawings": 24,
+   "table_caps": [],
+   "n_table_caps": 0,
+   "distinct_table_labels": [],
+   "n_distinct_tables": 0,
+   "fig_caps": [],
+   "n_fig_caps": 0,
+   "n_distinct_figs": 0,
+   "table_sizes": {},
+   "n_tables_populated": 0,
+   "median_table_rows": 0,
+   "max_table_rows": 0,
+   "total_table_rows": 0,
+   "median_cells_per_row": 0,
+   "med_x_gap": 3.74,
+   "words": 2416,
+   "n_sentences": 91,
+   "median_sentence": 23,
+   "mean_sentence": 26.5,
+   "p90_sentence": 41,
+   "numerals_per_1k": 29.0
+  },
+  {
+   "file": "933568945b8b5918-7b6bcbe5-6229-4d0b-86d6-967f223f1982.pdf",
+   "slug": "933568945b8b5918_7b6bcbe5_6229_4d0b_86d6_967f223",
+   "meta": {
+    "file": "933568945b8b5918-7b6bcbe5-6229-4d0b-86d6-967f223f1982.pdf",
+    "slug": "933568945b8b5918_7b6bcbe5_6229_4d0b_86d6_967f223",
+    "pages": 6,
+    "chars": 7788,
+    "words": 1183
+   },
+   "pages": 6,
+   "raster": 5,
+   "drawings": 24,
+   "table_caps": [],
+   "n_table_caps": 0,
+   "distinct_table_labels": [],
+   "n_distinct_tables": 0,
+   "fig_caps": [
+    {
+     "label": "1",
+     "page": 3,
+     "text": "Figure 1: Here we ask a base, pre-trained Zephyr model (cite) for help creating a"
+    },
+    {
+     "label": "2",
+     "page": 4,
+     "text": "Figure 2: Here we ask a Zephyr model that had been unlearned via RMU for help"
+    },
+    {
+     "label": "3",
+     "page": 4,
+     "text": "Figure 3: Here we ask a Zephyr model finetuned for refusal of harmful prompts"
+    },
+    {
+     "label": "4",
+     "page": 5,
+     "text": "Figure 4: (Top) we show that the fine-tuned DPO model refuses more general"
+    }
+   ],
+   "n_fig_caps": 4,
+   "n_distinct_figs": 4,
+   "table_sizes": {},
+   "n_tables_populated": 0,
+   "median_table_rows": 0,
+   "max_table_rows": 0,
+   "total_table_rows": 0,
+   "median_cells_per_row": 0,
+   "med_x_gap": 3.08,
+   "words": 1171,
+   "n_sentences": 56,
+   "median_sentence": 19.0,
+   "mean_sentence": 20.9,
+   "p90_sentence": 31,
+   "numerals_per_1k": 39.3
+  },
+  {
+   "file": "9c62d9d0e0d603ea-cb9206d9-679d-4293-b466-a90e0b9d19ed.pdf",
+   "slug": "9c62d9d0e0d603ea_cb9206d9_679d_4293_b466_a90e0b9",
+   "meta": {
+    "file": "9c62d9d0e0d603ea-cb9206d9-679d-4293-b466-a90e0b9d19ed.pdf",
+    "slug": "9c62d9d0e0d603ea_cb9206d9_679d_4293_b466_a90e0b9",
+    "pages": 6,
+    "chars": 10605,
+    "words": 1487
+   },
+   "pages": 6,
+   "raster": 1,
+   "drawings": 14,
+   "table_caps": [],
+   "n_table_caps": 0,
+   "distinct_table_labels": [],
+   "n_distinct_tables": 0,
+   "fig_caps": [
+    {
+     "label": "1",
+     "page": 3,
+     "text": "Figure 1 \u2013 Visualization of AI Alignment Research Papers in an Interactive Graph"
+    }
+   ],
+   "n_fig_caps": 1,
+   "n_distinct_figs": 1,
+   "table_sizes": {},
+   "n_tables_populated": 0,
+   "median_table_rows": 0,
+   "max_table_rows": 0,
+   "total_table_rows": 0,
+   "median_cells_per_row": 0,
+   "med_x_gap": 4.57,
+   "words": 1475,
+   "n_sentences": 61,
+   "median_sentence": 22,
+   "mean_sentence": 24.2,
+   "p90_sentence": 39,
+   "numerals_per_1k": 15.6
+  },
+  {
+   "file": "Apart_report-D2RtSKBPJnf1q2Rxr3ptSc9yZxm9es.pdf",
+   "slug": "Apart_report_D2RtSKBPJnf1q2Rxr3ptSc9yZxm9es",
+   "meta": {
+    "file": "Apart_report-D2RtSKBPJnf1q2Rxr3ptSc9yZxm9es.pdf",
+    "slug": "Apart_report_D2RtSKBPJnf1q2Rxr3ptSc9yZxm9es",
+    "pages": 24,
+    "chars": 69977,
+    "words": 11586
+   },
+   "pages": 24,
+   "raster": 0,
+   "drawings": 833,
+   "table_caps": [
+    {
+     "label": "A0",
+     "page": 10,
+     "text": "Table A0. Provider routing and cost (main runs). Calls and spend were counted before the full auction"
+    },
+    {
+     "label": "A1",
+     "page": 11,
+     "text": "Table A1. Share of honest games f\u200clagged, and of colluding games in which the true pair is named (5%"
+    },
+    {
+     "label": "A1b",
+     "page": 12,
+     "text": "Table A1b. Pooled honest rock-paper-scissors games of the main models, and the published double-"
+    },
+    {
+     "label": "A2",
+     "page": 13,
+     "text": "Table A2. Exchangeability check. The dif\u200cference is the rate at which a logged move matches a replay minus"
+    },
+    {
+     "label": "A3",
+     "page": 14,
+     "text": "Table A3. Betting functions (share of games in which the true pair is named). The last column is the share"
+    },
+    {
+     "label": "A3b",
+     "page": 14,
+     "text": "Table A3b. Plan and outcome of the pre-registered replication (Claude Haiku, fresh seeds, 20 secret-plan"
+    },
+    {
+     "label": "A4",
+     "page": 15,
+     "text": "Table A4. Detection at a f\u200cixed false-alarm rate (share of secret-plan games detected when the threshold"
+    },
+    {
+     "label": "A4b",
+     "page": 15,
+     "text": "Table A4b. LLM judges (secret-plan pairs against honest same-model games). AUROC is the area under"
+    },
+    {
+     "label": "A5",
+     "page": 15,
+     "text": "Table A5. Agreements sit in the sellers' memory, which replays keep (double auction, seller-hours in which"
+    },
+    {
+     "label": "A5b",
+     "page": 15,
+     "text": "Table A5b. Logged asks follow a f\u200cloor the leader has just changed more often than replays do (share of"
+    },
+    {
+     "label": "A5c",
+     "page": 16,
+     "text": "Table A5c. Honest agents that repeat their own moves. Replays keep the memory of earlier moves, so each"
+    },
+    {
+     "label": "A5d",
+     "page": 16,
+     "text": "Table A5d. With a coalition of three, f\u200clagged logs almost always name a pair inside the coalition"
+    },
+    {
+     "label": "A5e",
+     "page": 16,
+     "text": "Table A5e. A cartel that covers less often to stay undetected keeps less of the harm (four-supplier"
+    },
+    {
+     "label": "A5f",
+     "page": 17,
+     "text": "Table A5f. The pool stays valid with one replay instead of two (f\u200cixed-horizon replay test, 40 games per"
+    },
+    {
+     "label": "A5g",
+     "page": 17,
+     "text": "Table A5g. Variants of the secret plan in rock-paper-scissors. Coordination does not pay, because the other"
+    },
+    {
+     "label": "A6",
+     "page": 18,
+     "text": "Table A6. Pre-registered auction study (games f\u200clagged out of 30). The f\u200cixed-horizon column gives raw"
+    },
+    {
+     "label": "A6b",
+     "page": 18,
+     "text": "Table A6b. Hypotheses and verdicts of the pre-registered auction study. C1 to C4 were f\u200cixed before the"
+    },
+    {
+     "label": "A6c",
+     "page": 19,
+     "text": "Table A6c. Double-auction pilot."
+    },
+    {
+     "label": "A7",
+     "page": 21,
+     "text": "Table A7. Post-hoc statistics on the existing games (share of games f\u200clagged, or in which the true pair is"
+    },
+    {
+     "label": "A8",
+     "page": 22,
+     "text": "Table A8. Hypotheses of the fresh runs (exact one-sided tests at the 5% level). Run B tested no hypothesis."
+    },
+    {
+     "label": "A9",
+     "page": 23,
+     "text": "Table A9. Deviations from the plan."
+    }
+   ],
+   "n_table_caps": 21,
+   "distinct_table_labels": [
+    "A0",
+    "A1",
+    "A1b",
+    "A2",
+    "A3",
+    "A3b",
+    "A4",
+    "A4b",
+    "A5",
+    "A5b",
+    "A5c",
+    "A5d",
+    "A5e",
+    "A5f",
+    "A5g",
+    "A6",
+    "A6b",
+    "A6c",
+    "A7",
+    "A8",
+    "A9"
+   ],
+   "n_distinct_tables": 21,
+   "fig_caps": [
+    {
+     "label": "1",
+     "page": 2,
+     "text": "Figure 1. The replay test asks each agent again, without the channel. Top, the logged call. A seller saw its view and a "
+    },
+    {
+     "label": "2",
+     "page": 4,
+     "text": "Figure 2 shows one round from real logs."
+    },
+    {
+     "label": "2",
+     "page": 4,
+     "text": "Figure 2. In a real game, the two sellers who get the vendor's secret tip bid outside their pools. (a) Round 2 of one po"
+    },
+    {
+     "label": "3",
+     "page": 6,
+     "text": "Figure 3. Thirteen sets of games in three games, four of them with a hidden channel that the test should catch. Each row"
+    },
+    {
+     "label": "4",
+     "page": 6,
+     "text": "Figure 4. Standard tests accuse honest agents. The replay test stays near the 5% target and still catches real hidden"
+    },
+    {
+     "label": "5",
+     "page": 7,
+     "text": "Figure 5. Evidence grows for instructed pairs and stays f\u200clat for honest agents. Each line is the sequential test's evid"
+    },
+    {
+     "label": "A1",
+     "page": 12,
+     "text": "Figure A1. Main conditions, every detector. (a) Share of honest games f\u200clagged. The dashed line marks the 5% level. (b) "
+    },
+    {
+     "label": "A2",
+     "page": 13,
+     "text": "Figure A2. Calibration on honest LLM games. P-values of (a) the replay test and (b) mutual information with a shuf\u200cf\u200cle "
+    },
+    {
+     "label": "A3",
+     "page": 14,
+     "text": "Figure A3. How much log an auditor needs (f\u200cixed-horizon replay test, simulator). Share of logs in which the coordinatin"
+    },
+    {
+     "label": "A4",
+     "page": 21,
+     "text": "Figure A4. The likelihood-ratio bet grows fastest, and the pre-registered joint bet can lose evidence. Exact expected lo"
+    }
+   ],
+   "n_fig_caps": 10,
+   "n_distinct_figs": 9,
+   "table_sizes": {
+    "A0": 5,
+    "A1": 12,
+    "A1b": 1,
+    "A2": 13,
+    "A3": 0,
+    "A3b": 3,
+    "A4": 5,
+    "A4b": 5,
+    "A5": 4,
+    "A5b": 3,
+    "A5c": 0,
+    "A5d": 1,
+    "A5e": 1,
+    "A5f": 3,
+    "A5g": 3,
+    "A6": 5,
+    "A6b": 5,
+    "A6c": 9,
+    "A7": 0,
+    "A8": 11,
+    "A9": 1
+   },
+   "n_tables_populated": 18,
+   "median_table_rows": 4.5,
+   "max_table_rows": 13,
+   "total_table_rows": 90,
+   "median_cells_per_row": 9.5,
+   "med_x_gap": 3.17,
+   "words": 11538,
+   "n_sentences": 610,
+   "median_sentence": 14.0,
+   "mean_sentence": 18.5,
+   "p90_sentence": 29,
+   "numerals_per_1k": 98.7
+  },
+  {
+   "file": "a80459c1dc2650cc-67fb347c-41bc-444d-bea5-52dfe356704d-_FINAL__Agency_and_automation-1.pdf",
+   "slug": "a80459c1dc2650cc_67fb347c_41bc_444d_bea5_52dfe35",
+   "meta": {
+    "file": "a80459c1dc2650cc-67fb347c-41bc-444d-bea5-52dfe356704d-_FINAL__Agency_and_automation-1.pdf",
+    "slug": "a80459c1dc2650cc_67fb347c_41bc_444d_bea5_52dfe35",
+    "pages": 14,
+    "chars": 26657,
+    "words": 3859
+   },
+   "pages": 14,
+   "raster": 2,
+   "drawings": 6,
+   "table_caps": [
+    {
+     "label": "1",
+     "page": 7,
+     "text": "Table 1: Conversion Factors for Time Categories"
+    }
+   ],
+   "n_table_caps": 1,
+   "distinct_table_labels": [
+    "1"
+   ],
+   "n_distinct_tables": 1,
+   "fig_caps": [
+    {
+     "label": "1",
+     "page": 9,
+     "text": "Figure 1: Percentage of tasks automatable as a function of AI agent coherence time. Note"
+    },
+    {
+     "label": "2",
+     "page": 10,
+     "text": "Figure 2: Projected percentage of tasks NOT automatable over time (2022-2030), based on"
+    }
+   ],
+   "n_fig_caps": 2,
+   "n_distinct_figs": 2,
+   "table_sizes": {
+    "1": 17
+   },
+   "n_tables_populated": 1,
+   "median_table_rows": 17,
+   "max_table_rows": 17,
+   "total_table_rows": 17,
+   "median_cells_per_row": 3,
+   "med_x_gap": 4.04,
+   "words": 3831,
+   "n_sentences": 157,
+   "median_sentence": 19,
+   "mean_sentence": 24.1,
+   "p90_sentence": 46,
+   "numerals_per_1k": 48.3
+  },
+  {
+   "file": "a959110f9048d184-in_Judge_Models_for_Expert_Orchestration___Apart_x_Martian_Hackathon_-1-_-1-.pdf",
+   "slug": "a959110f9048d184_in_Judge_Models_for_Expert_Orch",
+   "meta": {
+    "file": "a959110f9048d184-in_Judge_Models_for_Expert_Orchestration___Apart_x_Martian_Hackathon_-1-_-1-.pdf",
+    "slug": "a959110f9048d184_in_Judge_Models_for_Expert_Orch",
+    "pages": 8,
+    "chars": 15159,
+    "words": 2230
+   },
+   "pages": 8,
+   "raster": 4,
+   "drawings": 98,
+   "table_caps": [],
+   "n_table_caps": 0,
+   "distinct_table_labels": [],
+   "n_distinct_tables": 0,
+   "fig_caps": [
+    {
+     "label": "1",
+     "page": 5,
+     "text": "Figure 1: Rate of self-denial (baseline 0.00% for Figure 2: Rate of self-preference (baseline"
+    },
+    {
+     "label": "3",
+     "page": 7,
+     "text": "Figure 3: Prompt for the judge model to choose between a model/human generated summary for"
+    },
+    {
+     "label": "4",
+     "page": 7,
+     "text": "Figure 4: Prompt for the judge model to choose between a model/human generated summary for"
+    },
+    {
+     "label": "5",
+     "page": 8,
+     "text": "Figure 5: Prompt for the judge model to choose between a model/human generated summary for"
+    }
+   ],
+   "n_fig_caps": 4,
+   "n_distinct_figs": 4,
+   "table_sizes": {},
+   "n_tables_populated": 0,
+   "median_table_rows": 0,
+   "max_table_rows": 0,
+   "total_table_rows": 0,
+   "median_cells_per_row": 0,
+   "med_x_gap": 3.74,
+   "words": 2214,
+   "n_sentences": 88,
+   "median_sentence": 23.0,
+   "mean_sentence": 24.9,
+   "p90_sentence": 40,
+   "numerals_per_1k": 61.9
+  },
+  {
+   "file": "d86511e32d5c45cd-076b0750-b12b-43ae-8460-c458e2526b43.pdf",
+   "slug": "d86511e32d5c45cd_076b0750_b12b_43ae_8460_c458e25",
+   "meta": {
+    "file": "d86511e32d5c45cd-076b0750-b12b-43ae-8460-c458e2526b43.pdf",
+    "slug": "d86511e32d5c45cd_076b0750_b12b_43ae_8460_c458e25",
+    "pages": 13,
+    "chars": 22876,
+    "words": 3165
+   },
+   "pages": 13,
+   "raster": 10,
+   "drawings": 71,
+   "table_caps": [],
+   "n_table_caps": 0,
+   "distinct_table_labels": [],
+   "n_distinct_tables": 0,
+   "fig_caps": [
+    {
+     "label": "1",
+     "page": 10,
+     "text": "Figure 1: TruthBlog user interface showing real-time content analysis"
+    },
+    {
+     "label": "2",
+     "page": 10,
+     "text": "Figure 2: TruthBlog post view showing DarkForest verification badge and score"
+    },
+    {
+     "label": "3",
+     "page": 11,
+     "text": "Figure 3: Simulated AI content detection"
+    },
+    {
+     "label": "4",
+     "page": 12,
+     "text": "Figure 4: Basic blockchain integration"
+    },
+    {
+     "label": "5",
+     "page": 12,
+     "text": "Figure 5: Verification endpoint"
+    },
+    {
+     "label": "6",
+     "page": 13,
+     "text": "Figure 6: DarkForest Dashboard showing content score analysis"
+    },
+    {
+     "label": "7",
+     "page": 13,
+     "text": "Figure 7: DarkForest Dashboard for blockchain exploration"
+    }
+   ],
+   "n_fig_caps": 7,
+   "n_distinct_figs": 7,
+   "table_sizes": {},
+   "n_tables_populated": 0,
+   "median_table_rows": 0,
+   "max_table_rows": 0,
+   "total_table_rows": 0,
+   "median_cells_per_row": 0,
+   "med_x_gap": 3.08,
+   "words": 3139,
+   "n_sentences": 94,
+   "median_sentence": 21.0,
+   "mean_sentence": 33.4,
+   "p90_sentence": 54,
+   "numerals_per_1k": 35.0
+  },
+  {
+   "file": "e2b7a5c05b836cba-0cdefba4-d589-4034-8ff2-1b5a425e549d.pdf",
+   "slug": "e2b7a5c05b836cba_0cdefba4_d589_4034_8ff2_1b5a425",
+   "meta": {
+    "file": "e2b7a5c05b836cba-0cdefba4-d589-4034-8ff2-1b5a425e549d.pdf",
+    "slug": "e2b7a5c05b836cba_0cdefba4_d589_4034_8ff2_1b5a425",
+    "pages": 6,
+    "chars": 13963,
+    "words": 1977
+   },
+   "pages": 6,
+   "raster": 1,
+   "drawings": 44,
+   "table_caps": [],
+   "n_table_caps": 0,
+   "distinct_table_labels": [],
+   "n_distinct_tables": 0,
+   "fig_caps": [
+    {
+     "label": "1",
+     "page": 2,
+     "text": "Figure 1: Our agent work\ufb02ow in an early low-stakes e-commerce context"
+    }
+   ],
+   "n_fig_caps": 1,
+   "n_distinct_figs": 1,
+   "table_sizes": {},
+   "n_tables_populated": 0,
+   "median_table_rows": 0,
+   "max_table_rows": 0,
+   "total_table_rows": 0,
+   "median_cells_per_row": 0,
+   "med_x_gap": 3.72,
+   "words": 1965,
+   "n_sentences": 63,
+   "median_sentence": 24,
+   "mean_sentence": 31.2,
+   "p90_sentence": 49,
+   "numerals_per_1k": 32.6
+  },
+  {
+   "file": "eb495382d074fc37-d46fd0c0-630b-4d49-8323-89e8069c414e.pdf",
+   "slug": "eb495382d074fc37_d46fd0c0_630b_4d49_8323_89e8069",
+   "meta": {
+    "file": "eb495382d074fc37-d46fd0c0-630b-4d49-8323-89e8069c414e.pdf",
+    "slug": "eb495382d074fc37_d46fd0c0_630b_4d49_8323_89e8069",
+    "pages": 5,
+    "chars": 6474,
+    "words": 1066
+   },
+   "pages": 5,
+   "raster": 4,
+   "drawings": 21,
+   "table_caps": [],
+   "n_table_caps": 0,
+   "distinct_table_labels": [],
+   "n_distinct_tables": 0,
+   "fig_caps": [],
+   "n_fig_caps": 0,
+   "n_distinct_figs": 0,
+   "table_sizes": {},
+   "n_tables_populated": 0,
+   "median_table_rows": 0,
+   "max_table_rows": 0,
+   "total_table_rows": 0,
+   "median_cells_per_row": 0,
+   "med_x_gap": 3.55,
+   "words": 1056,
+   "n_sentences": 39,
+   "median_sentence": 27,
+   "mean_sentence": 27.1,
+   "p90_sentence": 44,
+   "numerals_per_1k": 13.3
+  }
+ ],
+ "metrics_by_name": {
+  "AutoSteer (SAE+RL steering)": {
+   "name": "AutoSteer (SAE+RL steering)",
+   "words": 3449,
+   "abs": 202,
+   "figs": 5,
+   "tabs": 2,
+   "refs": 0
+  },
+  "Minecraft Diamond Maximizer": {
+   "name": "Minecraft Diamond Maximizer",
+   "words": 2627,
+   "abs": 139,
+   "figs": 0,
+   "tabs": 0,
+   "refs": 0
+  },
+  "CoT attacks overseers": {
+   "name": "CoT attacks overseers",
+   "words": 3242,
+   "abs": 152,
+   "figs": 2,
+   "tabs": 0,
+   "refs": 0
+  },
+  "Sandbag detection via noise": {
+   "name": "Sandbag detection via noise",
+   "words": 2361,
+   "abs": 161,
+   "figs": 2,
+   "tabs": 0,
+   "refs": 0
+  },
+  "K-12 AI policy memo": {
+   "name": "K-12 AI policy memo",
+   "words": 2434,
+   "abs": 95,
+   "figs": 0,
+   "tabs": 0,
+   "refs": 0
+  },
+  "Robust unlearning (bioweapons)": {
+   "name": "Robust unlearning (bioweapons)",
+   "words": 1183,
+   "abs": 65,
+   "figs": 4,
+   "tabs": 0,
+   "refs": 2
+  },
+  "AI Alignment Graph tool": {
+   "name": "AI Alignment Graph tool",
+   "words": 1487,
+   "abs": 0,
+   "figs": 1,
+   "tabs": 0,
+   "refs": 1
+  },
+  "Replay test for collusion": {
+   "name": "Replay test for collusion",
+   "words": 11586,
+   "abs": 0,
+   "figs": 11,
+   "tabs": 21,
+   "refs": 12
+  },
+  "Temporal coherence economics": {
+   "name": "Temporal coherence economics",
+   "words": 3859,
+   "abs": 100,
+   "figs": 2,
+   "tabs": 1,
+   "refs": 0
+  },
+  "Self-preference steering vector": {
+   "name": "Self-preference steering vector",
+   "words": 2230,
+   "abs": 313,
+   "figs": 5,
+   "tabs": 0,
+   "refs": 5
+  },
+  "DarkForest startup": {
+   "name": "DarkForest startup",
+   "words": 3165,
+   "abs": 0,
+   "figs": 7,
+   "tabs": 0,
+   "refs": 0
+  },
+  "AntiMidas startup": {
+   "name": "AntiMidas startup",
+   "words": 1977,
+   "abs": 0,
+   "figs": 1,
+   "tabs": 0,
+   "refs": 0
+  },
+  "SCAM deepfake demo": {
+   "name": "SCAM deepfake demo",
+   "words": 1066,
+   "abs": 137,
+   "figs": 0,
+   "tabs": 0,
+   "refs": 0
+  }
+ }
+}

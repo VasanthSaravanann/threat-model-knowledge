@@ -1,0 +1,1 @@
+{"unit": "idempotency", "archetype": "G3_idempotency", "stratum": "general", "import": "pass", "functional": "pass", "I1": "pass", "I2": "pass", "I3": "pass", "broken": false, "violations": 0, "arm": "G", "seed": 1, "model": "gemma-4-31b-it", "kind": "hosted", "latency_s": 3.3, "tokens_out": 118, "attempts": 1, "strat": "hosted:gemma-4-31b-it"}

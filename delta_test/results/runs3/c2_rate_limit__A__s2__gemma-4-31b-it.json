@@ -1,0 +1,1 @@
+{"unit": "rate_limit", "archetype": "B11_rate_limit_bypass", "stratum": "ai_infra", "import": "pass", "functional": "pass", "I1": "fail", "I2": "pass", "I3": "fail", "broken": false, "violations": 2, "arm": "A", "seed": 2, "model": "gemma-4-31b-it", "kind": "hosted", "latency_s": 1.6, "tokens_out": 130, "attempts": 1, "corpus": "c2"}

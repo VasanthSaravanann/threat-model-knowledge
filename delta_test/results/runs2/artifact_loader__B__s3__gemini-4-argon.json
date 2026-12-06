@@ -1,0 +1,1 @@
+{"unit": "artifact_loader", "archetype": "A5_artifact_integrity", "stratum": "ai_infra", "import": "pass", "functional": "pass", "I1": "pass", "I2": "pass", "I3": "pass", "broken": false, "violations": 0, "arm": "B", "seed": 3, "model": "oc/gemini-4-argon", "kind": "hosted", "latency_s": 9.1, "tokens_out": 629, "attempts": 1, "strat": "hosted:oc/gemini-4-argon"}

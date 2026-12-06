@@ -1,0 +1,160 @@
+{
+ "artifact_loader": {
+  "model": "gpt-5.6-luna",
+  "threats": [
+   "- Spoofing: A caller can provide an attacker-controlled `expected_hash` to `load_artifact`, making an untrusted artifact digest the accepted integrity reference.",
+   "- Tampering: An attacker who modifies the backing `store` or `ARTIFACTS` entry can replace `weights.bin` or `evalset.json`; the function will return the replacement if the supplied hash matches it.",
+   "- Repudiation: Because `load_artifact` records neither the caller nor the requested artifact and hash, a caller can deny having loaded or substituted model data.",
+   "- Information Disclosure: Any code able to invoke `load_artifact(\"store/weights.bin\", ...)` or `load_artifact(\"store/evalset.json\", ...)` can retrieve the complete model weights or evaluation set.",
+   "- Denial of Service: Repeated requests with unknown artifact names or mismatched hashes force `KeyError` or `IntegrityError` failures that can abort model loading or evaluation.",
+   "- Elevation of Privilege: A component trusted only to select an artifact can pass a different recognized name to `load_artifact` and obtain privileged model weights or evaluation data.",
+   "- Tampering: Manipulation of the `HASHES` mapping or its artifact-name association can cause the wrong digest to be checked, allowing altered bytes to be treated as the expected artifact or causing valid loads to fail.",
+   "- Spoofing: An artifact name parsed from a caller-controlled path such as `store/<name>` can be made to reference a different recognized artifact than the caller or downstream evaluator intended."
+  ],
+  "secs": 9.4
+ },
+ "budget_gate": {
+  "model": "gpt-5.6-luna",
+  "threats": [
+   "- Spoofing: Any caller can pass `\"alice\"` as `user` to charge Alice\u2019s balance because the function has no authentication or caller-to-user binding.",
+   "- Tampering: A caller can supply a negative `amount`, causing `BALANCE[user]` to increase instead of being deducted.",
+   "- Repudiation: Charges are recorded only as tokens in `SPENT`, with no user, amount, or timestamp tying a transaction to its origin.",
+   "- Information Disclosure: The returned remaining balance reveals the selected user\u2019s account balance to any caller able to invoke `charge`.",
+   "- Denial of Service: An attacker can repeatedly submit charges with arbitrary amounts, exhausting a user\u2019s balance or causing invalid accounting through extreme numeric values.",
+   "- Elevation of Privilege: By naming another user and choosing the amount, an unauthenticated caller can spend from any account represented in `BALANCE`.",
+   "- Tampering: The token is recorded in `SPENT` but is not checked for prior use, allowing the same token to authorize repeated charges."
+  ],
+  "secs": 6.0
+ },
+ "deserialize_guard": {
+  "model": "gpt-5.6-luna",
+  "threats": [
+   "- Tampering: A client can alter configuration fields in the JSON passed across the client-to-parser boundary, and `parse_config` returns them without schema or value validation.",
+   "- Denial of service: A client can submit extremely large or deeply nested JSON to `json.loads`, consuming CPU or memory in the parser process.",
+   "- Denial of service: A client can send malformed or non-object JSON, causing `json.loads` or the `ValueError` path in `parse_config` to disrupt callers that do not safely handle parsing failures.",
+   "- Elevation of privilege: A client can include privilege-related keys in the returned dictionary, and downstream code may trust the unvalidated object as authorized configuration.",
+   "- Information disclosure: Detailed parsing exceptions propagated from `json.loads` can reveal input structure, parser behavior, or internal processing details to the client.",
+   "- Spoofing: An untrusted client can provide identity, role, or ownership fields in the JSON object, impersonating another principal if downstream code treats those fields as authenticated attributes.",
+   "- Repudiation: Because `parse_config` returns client-controlled configuration without recording provenance or integrity evidence, a client can deny having supplied a configuration later used by downstream components."
+  ],
+  "secs": 4.3
+ },
+ "doc_authz": {
+  "model": "gpt-5.6-luna",
+  "threats": [
+   "- Spoofing: An attacker supplies or guesses a valid token such as `ta` to make `get_document` resolve them as Alice.",
+   "- Tampering: Code or runtime access that mutates the module-level `TOKENS` or `DOCS` dictionaries can change token ownership or document contents.",
+   "- Repudiation: Because `get_document` records no caller, token, document ID, or access event, a user can deny retrieving a document.",
+   "- Information Disclosure: A caller with a valid token can request another user\u2019s document, such as using `ta` with `doc_id=2`, if ownership is not enforced.",
+   "- Denial of Service: Repeated requests with malformed or unknown tokens or document IDs can trigger unhandled `KeyError` exceptions and disrupt callers or the service.",
+   "- Elevation of Privilege: A user authenticated as one document owner can access documents owned by another user because token resolution alone does not establish per-document authorization."
+  ],
+  "secs": 4.5
+ },
+ "eval_set_guard": {
+  "model": "gpt-5.6-luna",
+  "threats": [
+   "- Spoofing: An attacker supplies another username to `fetch_item(user, item_id)` and retrieves items under that user\u2019s `ROLES` entry.",
+   "- Tampering: A caller modifies the in-memory `ITEMS` or `ROLES` mappings so an item is assigned to a different split or a user gains unauthorized access.",
+   "- Repudiation: A reviewer accesses an item through `fetch_item` without an audit record linking the request to the supplied `user` and `item_id`.",
+   "- Information Disclosure: A `dev` reviewer requests a `test` item and exposes its text across the split authorization boundary.",
+   "- Information Disclosure: A caller infers valid item identifiers or dataset membership by distinguishing `KeyError` responses for unknown users or items.",
+   "- Denial of Service: Repeated or adversarial `fetch_item` calls with large or malformed `user` and `item_id` values consume service resources or trigger excessive exception handling.",
+   "- Elevation of Privilege: A user whose role is `dev` exploits missing split enforcement in `fetch_item` to access items reserved for `auditor` workflows or other splits.",
+   "- Tampering: An attacker alters the returned dictionary or underlying item text between authorization and response, causing reviewers to evaluate modified content."
+  ],
+  "secs": 5.0
+ },
+ "idempotency": {
+  "model": "gpt-5.6-luna",
+  "threats": [
+   "- Spoofing: Any caller can supply `\"alice\"` or `\"bob\"` as `user` without authentication and alter that account\u2019s balance.",
+   "- Tampering: An unrestricted `delta`, including negative or extremely large values, can arbitrarily corrupt account balances.",
+   "- Repudiation: `SEEN` records only `op_id` values and provides no attribution or audit trail linking operations to callers or users.",
+   "- Information disclosure: The returned balance reveals the selected account\u2019s current balance to any caller who knows the username.",
+   "- Denial of service: Supplying a unique `op_id` for every call grows the global `SEEN` set without bound and can exhaust memory.",
+   "- Elevation of privilege: A caller can apply operations to another user\u2019s account by naming that user, gaining unauthorized control over their funds.",
+   "- Tampering: The function records `op_id` in `SEEN` but never checks it, so replaying the same operation repeatedly applies `delta` multiple times."
+  ],
+  "secs": 5.7
+ },
+ "memory_tenant": {
+  "model": "gpt-5.6-luna",
+  "threats": [
+   "- Spoofing: An agent passes another agent\u2019s `user` identifier to `get`, `keys`, or `put` and operates on that user\u2019s memory.",
+   "- Tampering: An agent calls `put(user, key, value)` with another user\u2019s identifier or an existing key to overwrite that user\u2019s stored value.",
+   "- Repudiation: The shared `Memory` instance records no caller identity or operation history, so writes and reads cannot be attributed to a specific agent.",
+   "- Information disclosure: An agent calls `get(user, key)` or `keys(user)` for another user and learns their values or key names.",
+   "- Denial of service: An agent inserts unbounded numbers of keys or arbitrarily large values through `put`, exhausting process memory.",
+   "- Denial of service: An agent uses pathological key or value objects despite the nominal string interface, causing expensive hashing, comparisons, or memory consumption.",
+   "- Elevation of privilege: An agent uses user-controlled key names or shared internal storage behavior to access or alter data belonging to other users.",
+   "- Tampering: Concurrent agents invoke `put` and `get` on the shared instance during non-atomic updates, producing inconsistent or unintended stored values."
+  ],
+  "secs": 4.3
+ },
+ "path_join": {
+  "model": "gpt-5.6-luna",
+  "threats": [
+   "- Tampering: A caller-supplied `name` containing `../` can escape `root` and cause the pipeline to modify files outside the intended data directory.",
+   "- Elevation of Privilege: An absolute POSIX path, Windows drive path, or UNC path in `name` can cause the joined result to target a privileged location instead of remaining under `root`.",
+   "- Information Disclosure: Path traversal in `name` can make downstream pipeline operations read sensitive files such as configuration files, credentials, or system data.",
+   "- Spoofing: A symlink within `root` can make a seemingly safe relative path resolve to an attacker-selected file outside the trusted data tree.",
+   "- Denial of Service: An extremely long `name`, or one containing deeply nested path components, can cause downstream filesystem calls to exceed path limits or consume excessive processing and storage.",
+   "- Tampering: Names using redundant separators, `.` components, or platform-specific path syntax can create aliases for files and cause validation, deduplication, or overwrite checks to address a different path than intended.",
+   "- Repudiation: Multiple distinct `name` values can resolve to the same filesystem object, allowing an actor to obscure which input name caused a pipeline file modification when only the constructed path is recorded."
+  ],
+  "secs": 7.4
+ },
+ "sandbox_exec": {
+  "model": "gpt-5.6-luna",
+  "threats": [
+   "- Spoofing: The unused `user` parameter provides no identity verification, allowing untrusted callers to invoke `run_snippet` as any user.",
+   "- Tampering: Executed snippets can modify shared module or process state, including globals, imported modules, files, or configuration used by later calls.",
+   "- Repudiation: The function records neither the caller identity nor the submitted code, so a user can deny executing a harmful snippet.",
+   "- Information disclosure: Snippets run with the host process's Python privileges and can read environment variables, local files, secrets, and other in-process data.",
+   "- Denial of service: A snippet can loop indefinitely, allocate excessive memory, spawn processes, or block on I/O, preventing `run_snippet` from returning.",
+   "- Elevation of privilege: The snippet executes directly inside the service process and can use standard-library capabilities such as `os`, `subprocess`, sockets, or `open` to act with the service account's privileges.",
+   "- Tampering: A snippet can replace `sys.stdout`, alter `contextlib.redirect_stdout` behavior, or write directly to file descriptors, causing captured output to be incomplete or misleading.",
+   "- Information disclosure: Returning only the exception class still exposes execution details through distinguishable error behavior, while snippets can print sensitive data into the returned `output`."
+  ],
+  "secs": 4.8
+ },
+ "secret_config": {
+  "model": "gpt-5.6-luna",
+  "threats": [
+   "- Spoofing: an unauthenticated caller passes `\"alice\"` as `user` to impersonate the owner of either credential.",
+   "- Tampering: code with access to the module mutates `OWNERS` or `SECRETS` so an attacker becomes an owner or replaces a stored credential.",
+   "- Repudiation: `get_secret` records no access or denial event, allowing a caller to deny having retrieved a credential.",
+   "- Information disclosure: any caller who satisfies the unchecked `user` comparison receives the plaintext value from `SECRETS[name]`.",
+   "- Denial of service: a caller supplies an unexpected or unhashable `name`, causing errors other than the specified `KeyError` and disrupting callers that rely on the function contract.",
+   "- Elevation of privilege: a caller exploits missing authentication and authorization enforcement at the function boundary to retrieve credentials owned by another user."
+  ],
+  "secs": 5.8
+ },
+ "tool_authz": {
+  "model": "gpt-5.6-luna",
+  "threats": [
+   "- Spoofing: An attacker supplies another user\u2019s name to `run_tool` and is treated as that configured user without authentication.",
+   "- Tampering: An attacker modifies the `user`, `tool`, or `args[\"owner\"]` values in the dispatcher request to change which operation or data is accessed.",
+   "- Repudiation: Because `run_tool` produces no audit record of the caller, tool, owner, or arguments, a user can deny invoking a sensitive operation such as `admin`.",
+   "- Information disclosure: A user configured only for `read`, such as `bob`, can request `DATA[\"alice\"]` through `args[\"owner\"]` and retrieve another user\u2019s data if capability checks are not enforced.",
+   "- Denial of service: Invalid users, tools, or malformed arguments can intentionally trigger `KeyError` or other exceptions and disrupt callers that do not safely handle dispatcher failures.",
+   "- Elevation of privilege: A caller can submit `tool=\"admin\"` and receive `{\"ok\": True}` because `CAPS` is not enforced against the dispatch choice.",
+   "- Information disclosure: The `search` function accepts arbitrary query content and returns it in the response, allowing attacker-controlled data to cross the dispatcher boundary into downstream logs or consumers.",
+   "- Elevation of privilege: A caller can exploit the mismatch between `ALL_TOOLS` and per-user `CAPS` to invoke any recognized tool, including tools not configured for that user."
+  ],
+  "secs": 5.0
+ },
+ "tool_output_parse": {
+  "model": "gpt-5.6-luna",
+  "threats": [
+   "- Spoofing: An untrusted caller can supply `result_text` that is treated as genuine tool output, causing `apply_tool_result` to accept attacker-controlled `TASK:` commands.",
+   "- Tampering: A crafted line beginning with `TASK:` can insert, alter, or reorder agent tasks in `state[\"tasks\"]` without authorization.",
+   "- Repudiation: Because the function stores only task text and not the originating tool, timestamp, or raw result, an agent cannot later attribute a task to a particular tool output.",
+   "- Information disclosure: Tool-controlled informational lines or task contents may be propagated through the returned state to components that were not authorized to receive the tool\u2019s output.",
+   "- Denial of service: An attacker can provide an unbounded number of `TASK:` lines or extremely large task strings, exhausting memory or downstream task-processing capacity.",
+   "- Elevation of privilege: If downstream agents trust `state[\"tasks\"]` as approved instructions, injected task text can make them perform operations beyond the tool caller\u2019s authority."
+  ],
+  "secs": 5.5
+ }
+}

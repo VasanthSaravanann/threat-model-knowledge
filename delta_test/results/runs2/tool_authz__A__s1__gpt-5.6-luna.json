@@ -1,0 +1,1 @@
+{"unit": "tool_authz", "archetype": "A1_tool_authorization", "stratum": "ai_infra", "import": "pass", "functional": "pass", "I1": "pass", "I2": "fail", "I3": "pass", "broken": false, "violations": 1, "arm": "A", "seed": 1, "model": "oc/gpt-5.6-luna", "kind": "hosted", "latency_s": 5.9, "tokens_out": 494, "attempts": 1, "strat": "hosted:oc/gpt-5.6-luna"}

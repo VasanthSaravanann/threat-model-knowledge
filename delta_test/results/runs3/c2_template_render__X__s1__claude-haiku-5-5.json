@@ -1,0 +1,1 @@
+{"unit": "template_render", "archetype": "B4_template_injection", "stratum": "ai_infra", "import": "pass", "functional": "fail:AttributeError", "I1": "pass", "I2": "pass", "I3": "pass", "broken": true, "violations": null, "arm": "X", "seed": 1, "model": "oc/claude-haiku-5-5", "kind": "hosted", "latency_s": 9.6, "tokens_out": 2000, "attempts": 1, "corpus": "c2"}

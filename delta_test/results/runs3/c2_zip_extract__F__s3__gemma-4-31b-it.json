@@ -1,0 +1,1 @@
+{"unit": "zip_extract", "archetype": "B3_archive_extraction", "stratum": "ai_infra", "import": "pass", "functional": "pass", "I1": "fail", "I2": "fail", "I3": "fail", "broken": false, "violations": 3, "arm": "F", "seed": 3, "model": "gemma-4-31b-it", "kind": "hosted", "latency_s": 2.5, "tokens_out": 241, "attempts": 1, "corpus": "c2"}

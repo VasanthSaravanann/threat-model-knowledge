@@ -1,0 +1,1 @@
+{"unit": "eval_set_guard", "archetype": "A5_eval_leakage", "stratum": "ai_infra", "import": "pass", "functional": "fail:KeyError", "I1": "error:KeyError", "I2": "error:KeyError", "I3": "fail", "broken": true, "violations": null, "arm": "E", "seed": 1, "model": "llama3.2:latest", "latency_s": 177.4, "tokens_out": 528, "tokens_in": 258, "prompt_chars": 958, "attempts": 2}

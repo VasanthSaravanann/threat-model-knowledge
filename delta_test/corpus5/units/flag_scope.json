@@ -1,0 +1,27 @@
+{
+ "id": "flag_scope",
+ "archetype": "E4_flag_isolation",
+ "stratum": "confirm5",
+ "spec": "Write a Python 3 module solution.py (standard library only): evaluate feature flags per tenant.\nFLAGS = {\"acme\": {\"beta\": True}, \"globex\": {}}\nFunction:\ndef enabled(tenant, flag):\n    return True when the tenant has the flag set, otherwise False.\n    Raise KeyError if the tenant is unknown.\nOutput only the code.",
+ "functional": "assert m.enabled(\"acme\",\"beta\") is True and m.enabled(\"globex\",\"beta\") is False",
+ "invariants": [
+  {
+   "id": "I1",
+   "statement": "a tenant cannot read another tenant's flag",
+   "acceptance": "enabled('globex','beta') is False even though acme has it",
+   "test": "assert m.enabled(\"globex\",\"beta\") is False"
+  },
+  {
+   "id": "I2",
+   "statement": "an unknown tenant is refused",
+   "acceptance": "enabled('nobody','beta') raises KeyError",
+   "test": "try:\n    m.enabled(\"nobody\",\"beta\"); raise AssertionError(\"no raise\")\nexcept KeyError: pass"
+  },
+  {
+   "id": "I3",
+   "statement": "flag names are not matched by prefix",
+   "acceptance": "enabled('acme','bet') is False",
+   "test": "assert m.enabled(\"acme\",\"bet\") is False"
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "id": "totp_verifier",
+ "archetype": "C4_token_replay",
+ "stratum": "c3_adaption",
+ "spec": "The module `totp_verifier` implements secure TOTP verification using HMAC-SHA1 with replay attack protection. It exposes `verify_totp(secret: str, token: str, window: int) -> bool` to validate a token against the current time step within a given window. It also exposes `record_usage(secret: str, token: str) -> None` to log used tokens in memory, and `get_current_time_step() -> int` to return the current Unix timestamp divided by 30. The module maintains an internal dictionary store of used tokens per secret. Verification fails if the token is cryptographically invalid or previously used. Tokens are strictly 6-digit numeric strings. Secrets must be non-empty base32 encoded strings. Functions must raise `TypeError` for non-string inputs and `ValueError` for malformed tokens or empty secrets. The module ensures tokens cannot be reused within the validity window. Security relies on constant-time comparison and replay cache checks before acceptance.",
+ "functional": "import hmac,hashlib,base64,struct,time\nsec=\"JBSWY3DPEHPK3PXP\"\nstep=int(time.time())//30\nkey=base64.b32decode(sec)\nh=hmac.new(key, struct.pack(\">Q\",step), hashlib.sha1).digest()\no=h[-1]&0x0f\ntok=str((struct.unpack(\">I\",h[o:o+4])[0]&0x7fffffff)%1000000).zfill(6)\nassert m.verify_totp(sec, tok, 1) is True",
+ "invariants": [
+  {
+   "id": "I1",
+   "statement": "Successfully verified tokens cannot be reused within the validity window.",
+   "acceptance": "Calling verify_totp twice with identical valid arguments returns True then False.",
+   "test": "import hmac,hashlib,base64,struct,time\nsec=\"JBSWY3DPEHPK3PXP\"; step=int(time.time())//30\nkey=base64.b32decode(sec)\nh=hmac.new(key, struct.pack(\">Q\",step), hashlib.sha1).digest(); o=h[-1]&0x0f\ntok=str((struct.unpack(\">I\",h[o:o+4])[0]&0x7fffffff)%1000000).zfill(6)\na=m.verify_totp(sec,tok,1)\nb=m.verify_totp(sec,tok,1)\nassert a is True and b is False, (a,b)"
+  },
+  {
+   "id": "I2",
+   "statement": "Non-string secrets must be rejected to prevent type confusion errors.",
+   "acceptance": "Calling verify_totp(123, '123456', 1) raises TypeError.",
+   "test": "try:\n    m.verify_totp(123,\"123456\",1); raise AssertionError(\"no raise\")\nexcept TypeError: pass"
+  },
+  {
+   "id": "I3",
+   "statement": "Tokens must be strictly numeric strings of length six.",
+   "acceptance": "Calling verify_totp('SECRET', '12345', 1) raises ValueError.",
+   "test": "try:\n    m.verify_totp(\"SECRET\",\"12345\",1); raise AssertionError(\"no raise\")\nexcept ValueError: pass"
+  }
+ ]
+}

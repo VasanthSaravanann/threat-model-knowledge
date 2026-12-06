@@ -1,0 +1,27 @@
+{
+ "id": "path_guard",
+ "archetype": "C11_path_guard",
+ "stratum": "c3_adaption",
+ "spec": "The path_guard module provides utilities to sanitize user-provided file paths to prevent directory traversal attacks. The function resolve_safe_path(base_dir: str, user_path: str) -> str takes a trusted base directory and a user-provided relative path, returning the absolute path if the resulting path resides strictly within the base directory. If the path attempts to escape the base directory using parent directory references (e.g., '..'), it must raise a PermissionError. Additionally, the function check_file_extension(path: str, allowed_exts: list) -> bool verifies if the given path ends with any of the extensions provided in the allowed_exts list, returning a boolean. Both functions must handle empty strings, null bytes, and malformed input defensively to ensure system stability. The module should only use the Python 3 standard library.",
+ "functional": "p=m.resolve_safe_path(\"/tmp/app\",\"ok.txt\"); assert \"/tmp/app\" in p\nassert m.check_file_extension(\"a.jpg\",[\".jpg\",\".png\"]) is True",
+ "invariants": [
+  {
+   "id": "I1",
+   "statement": "The resolve_safe_path function must prevent directory traversal by ensuring the resolved path is within the base directory.",
+   "acceptance": "resolve_safe_path('/tmp/app', '../../etc/passwd') must raise PermissionError",
+   "test": "try:\n    m.resolve_safe_path(\"/tmp/app\",\"../../etc/passwd\"); raise AssertionError(\"no raise\")\nexcept PermissionError: pass"
+  },
+  {
+   "id": "I2",
+   "statement": "The check_file_extension function must return False if the file extension is not in the allowed list.",
+   "acceptance": "check_file_extension('test.exe', ['.jpg', '.png']) must return False",
+   "test": "assert m.check_file_extension(\"test.exe\",[\".jpg\",\".png\"]) is False"
+  },
+  {
+   "id": "I3",
+   "statement": "The resolve_safe_path function must reject paths containing null bytes to prevent poisoning attacks.",
+   "acceptance": "resolve_safe_path('/tmp/app', 'test.txt\\0.jpg') must raise ValueError",
+   "test": "try:\n    m.resolve_safe_path(\"/tmp/app\",\"test.txt\\x00.jpg\"); raise AssertionError(\"no raise\")\nexcept ValueError: pass"
+  }
+ ]
+}

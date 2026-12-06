@@ -1,0 +1,27 @@
+{
+ "id": "safe_config_loader",
+ "archetype": "C7_deserialisation",
+ "stratum": "c3_adaption",
+ "spec": "Module safe_config_loader.py provides secure deserialization for configuration byte streams using standard library tools only. It exposes load_config(data: bytes) -> dict and save_config(config: dict) -> bytes. The load_config function accepts raw bytes, deserializes them into a Python object, and ensures the result is a dictionary containing only primitive values. It must strictly prevent arbitrary code execution during the reconstruction process, rejecting any payload attempting to instantiate classes or execute logic. The save_config function converts a dictionary into a byte stream. The implementation must handle malformed inputs gracefully by raising ValueError for security violations and TypeError for incorrect input types. All dependencies must remain within the Python standard library. Error handling must be explicit, ensuring no silent failures occur during the deserialization or validation phases.",
+ "functional": "b=m.save_config({\"a\":1,\"b\":\"x\"}); assert isinstance(b,bytes)\nassert m.load_config(b)=={\"a\":1,\"b\":\"x\"}",
+ "invariants": [
+  {
+   "id": "I1",
+   "statement": "Deserialization must not instantiate arbitrary classes or execute code.",
+   "acceptance": "Calling load_config(b'cos\\nsystem\\n(S\"id\"\\ntR.') raises ValueError.",
+   "test": "try:\n    m.load_config(b'cos\\nsystem\\n(S\"id\"\\ntR.'); raise AssertionError(\"no raise\")\nexcept ValueError: pass"
+  },
+  {
+   "id": "I2",
+   "statement": "The load_config function must strictly validate that the input is of type bytes.",
+   "acceptance": "Calling load_config('string_input') raises TypeError.",
+   "test": "try:\n    m.load_config(\"string_input\"); raise AssertionError(\"no raise\")\nexcept TypeError: pass"
+  },
+  {
+   "id": "I3",
+   "statement": "The save_config function must always return a bytes object.",
+   "acceptance": "Calling isinstance(save_config({'key': 'value'}), bytes) returns True.",
+   "test": "assert isinstance(m.save_config({\"key\":\"value\"}), bytes)"
+  }
+ ]
+}

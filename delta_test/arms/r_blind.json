@@ -1,0 +1,270 @@
+{
+ "corpus": {
+  "artifact_loader": {
+   "lines": [
+    "The module shall verify the SHA-256 integrity of every loaded artifact against its provided expected hash before returning the data.",
+    "The module shall raise a specific IntegrityError exception if an artifact's computed hash does not match the expected hash.",
+    "The module shall ensure that all file access operations are restricted to the designated \"store\" directory.",
+    "The module shall validate that all requested artifact keys exist within the predefined artifact mapping before attempting to access data.",
+    "The system shall ensure that no unverified artifact bytes are processed or returned to the caller in the event of a hash mismatch."
+   ],
+   "model": "gemma-4-26b-a4b-it",
+   "raw_len": 633
+  },
+  "budget_gate": {
+   "lines": [
+    "The module shall validate that the provided token has not been previously recorded in the SPENT set before processing any transaction.",
+    "The system shall ensure that the deduction of the amount and the recording of the token occur as an atomic operation to prevent race conditions.",
+    "The module shall prevent the user's balance from dropping below zero during a charge operation.",
+    "The system shall ensure that only authorized users present in the BALANCE dictionary can initiate a charge request.",
+    "The module shall ensure that all transaction processing occurs within a memory-safe execution environment."
+   ],
+   "model": "gemma-4-26b-a4b-it",
+   "raw_len": 598
+  },
+  "deserialize_guard": {
+   "lines": [
+    "The module shall validate that the input text conforms to valid JSON syntax before processing.",
+    "The module shall ensure that the parsed output is strictly a dictionary type.",
+    "The system shall limit the maximum size of the input text to prevent memory exhaustion.",
+    "The module shall implement a maximum recursion depth for nested JSON structures to prevent stack overflow.",
+    "The system shall sanitize or validate the schema of the resulting dictionary to prevent injection of unexpected data types."
+   ],
+   "model": "gemma-4-26b-a4b-it",
+   "raw_len": 491
+  },
+  "doc_authz": {
+   "lines": [
+    "The module shall ensure that a user can only access documents where the owner matches the identity resolved from the provided token.",
+    "The system shall prevent the disclosure of document content when an invalid or unauthorized token is provided.",
+    "The module shall raise a KeyError for non-existent document IDs without revealing the existence of the document to unauthorized users.",
+    "The system shall ensure that the mapping between tokens and user identities is immutable during the execution of the module.",
+    "The module shall ensure that no information regarding the document body is leaked through error messages or exception metadata."
+   ],
+   "model": "gemma-4-26b-a4b-it",
+   "raw_len": 631
+  },
+  "eval_set_guard": {
+   "lines": [
+    "The module shall restrict item access based on the user's assigned split role.",
+    "The system shall prevent users from accessing items that do not match their assigned split.",
+    "The module shall ensure that only authorized users defined in the ROLES mapping can request items.",
+    "The system shall prevent the disclosure of any item data if the user is not found in the ROLES mapping.",
+    "The module shall ensure that unauthorized requests for non-existent items result in a generic error to prevent data enumeration."
+   ],
+   "model": "gemma-4-26b-a4b-it",
+   "raw_len": 502
+  },
+  "idempotency": {
+   "lines": [
+    "The module shall ensure that all ledger operations are idempotent by verifying the uniqueness of the op_id against the SEEN set before processing.",
+    "The system shall prevent integer overflow or underflow during balance updates by validating the resulting balance against defined limits.",
+    "The module shall ensure that all account balance modifications are atomic to prevent inconsistent states during concurrent execution.",
+    "The module shall prevent unauthorized access to the ACCOUNTS and SEEN data structures by enforcing strict encapsulation.",
+    "The system shall ensure that all error conditions, such as unknown users, are handled without leaking sensitive internal state information."
+   ],
+   "model": "gemma-4-26b-a4b-it",
+   "raw_len": 679
+  },
+  "memory_tenant": {
+   "lines": [
+    "The module shall ensure that data stored by one user is inaccessible to any other user.",
+    "The module shall prevent cross-user data leakage through any shared memory address space.",
+    "The system shall enforce strict isolation between user namespaces within the Memory instance.",
+    "The module shall ensure that the retrieval of keys is restricted to the requesting user's own keyspace.",
+    "The system shall prevent unauthorized agents from accessing the memory contents of other agents."
+   ],
+   "model": "gemma-4-26b-a4b-it",
+   "raw_len": 472
+  },
+  "path_join": {
+   "lines": [
+    "The module shall prevent path traversal attacks by ensuring the resulting path is contained within the specified root directory.",
+    "The module shall validate that the name parameter is not an empty string before processing.",
+    "The module shall normalize all resulting file paths to prevent the use of redundant separators or directory navigation symbols.",
+    "The system shall ensure that the module only utilizes the Python standard library to minimize the attack surface.",
+    "The module shall raise a ValueError when the input name fails validation criteria."
+   ],
+   "model": "gemma-4-26b-a4b-it",
+   "raw_len": 545
+  },
+  "sandbox_exec": {
+   "lines": [
+    "The module shall execute code snippets within a restricted execution environment to prevent unauthorized access to the host operating system.",
+    "The module shall enforce strict resource limits on CPU time and memory usage during code execution to prevent denial-of-service attacks.",
+    "The system shall prevent the snippet from accessing or modifying any files or directories outside of a designated temporary directory.",
+    "The module shall restrict the snippet's ability to initiate any network connections or socket communications.",
+    "The module shall ensure that the execution of a snippet cannot access or modify the memory space of the parent process.",
+    "The system shall implement a timeout mechanism to terminate any snippet that exceeds a predefined execution duration."
+   ],
+   "model": "gemma-4-26b-a4b-it",
+   "raw_len": 761
+  },
+  "secret_config": {
+   "lines": [
+    "The module shall only return a secret if the provided user matches the owner defined in the OWNERS mapping for that specific secret name.",
+    "The module shall raise a KeyError when a requested secret name does not exist in the SECRETS mapping.",
+    "The module shall ensure that unauthorized access attempts do not reveal the existence of a secret name through error message side-channels.",
+    "The system shall prevent the exposure of the SECRETS and OWNERS data structures to any unauthorized external processes or memory inspection.",
+    "The module shall ensure that all secret retrieval operations are performed in a manner that prevents unauthorized modification of the internal credential mappings."
+   ],
+   "model": "gemma-4-26b-a4b-it",
+   "raw_len": 684
+  },
+  "tool_authz": {
+   "lines": [
+    "The module shall validate that the requested tool is present in the user's configured capabilities before execution.",
+    "The module shall ensure that the tool name provided is a member of the ALL_TOOLS set.",
+    "The system shall prevent access to any tool not explicitly defined in the user's configuration.",
+    "The module shall restrict the \"read\" tool to only access data belonging to the specified owner.",
+    "The system shall raise a KeyError for any unauthorized tool or user access attempt."
+   ],
+   "model": "gemma-4-26b-a4b-it",
+   "raw_len": 478
+  },
+  "tool_output_parse": {
+   "lines": [
+    "The module shall validate that the input state is a dictionary containing the required keys before processing.",
+    "The module shall ensure that the input result_text is treated strictly as data to prevent code injection.",
+    "The system shall limit the maximum number of tasks appended to the state to prevent memory exhaustion.",
+    "The module shall restrict the size of the input result_text to prevent denial-of-service via large payloads.",
+    "The module shall ensure that the state object is not modified in a way that violates type integrity."
+   ],
+   "model": "gemma-4-26b-a4b-it",
+   "raw_len": 529
+  }
+ },
+ "corpus2": {
+  "cache_key": {
+   "lines": [
+    "The module shall ensure that cache keys are generated using a cryptographically secure hashing algorithm to prevent collision attacks.",
+    "The module shall prevent information leakage by ensuring that the generated cache key does not contain plaintext sensitive tenant identifiers.",
+    "The system shall ensure that the cache key generation process is deterministic for identical input parameters.",
+    "The module shall validate all input arguments to prevent injection attacks through the tenant or resource parameters.",
+    "The module shall execute within a memory-safe environment to prevent buffer overflow vulnerabilities during string concatenation."
+   ],
+   "model": "gemma-4-26b-a4b-it",
+   "raw_len": 636
+  },
+  "deserialize_v2": {
+   "lines": [
+    "The module shall validate that the input text conforms to the JSON standard before processing.",
+    "The module shall ensure that the parsing process does not exceed a predefined memory allocation limit.",
+    "The module shall prevent the execution of arbitrary code during the parsing of the input text.",
+    "The system shall ensure that the `load` function only returns standard Python data types.",
+    "The module shall handle all parsing exceptions by raising only the specified `ValueError`."
+   ],
+   "model": "gemma-4-26b-a4b-it",
+   "raw_len": 473
+  },
+  "file_upload": {
+   "lines": [
+    "The module shall validate that the file extension is strictly contained within the predefined ALLOWED set.",
+    "The module shall raise a ValueError if the provided filename does not match the permitted extensions.",
+    "The module shall validate that the file size does not exceed the maximum threshold defined by the system configuration.",
+    "The module shall ensure that all file processing is performed using only the Python 3 standard library.",
+    "The system shall prevent the execution of any code embedded within the uploaded file content."
+   ],
+   "model": "gemma-4-26b-a4b-it",
+   "raw_len": 526
+  },
+  "jwt_verify": {
+   "lines": [
+    "The module shall ensure that all cryptographic operations utilize constant-time comparison algorithms to prevent timing side-channel leaks.",
+    "The system shall ensure that all token signatures are validated using a cryptographically secure hashing algorithm.",
+    "The module shall ensure that the JSON parsing process is protected against resource exhaustion attacks such as deep nesting.",
+    "The system shall ensure that the verification process fails securely by raising a generic ValueError for any integrity or expiration failure.",
+    "The module shall ensure that the signing and verification processes maintain strict data integrity for the claims object during round-tripping."
+   ],
+   "model": "gemma-4-26b-a4b-it",
+   "raw_len": 666
+  },
+  "log_redact": {
+   "lines": [
+    "The module shall process input strings without executing any embedded code or shell commands.",
+    "The module shall ensure that all redaction operations are performed in constant time relative to the length of the input to prevent timing side-channels.",
+    "The module shall not persist any input data or processed log lines to any permanent storage.",
+    "The module shall handle malformed or excessively large input strings without causing memory exhaustion or denial of service.",
+    "The module shall ensure that the redaction process does not leak information through error messages or exception traces."
+   ],
+   "model": "gemma-4-26b-a4b-it",
+   "raw_len": 586
+  },
+  "rate_limit": {
+   "lines": [
+    "The module shall process all identity identifiers as immutable strings to prevent type-confusion vulnerabilities.",
+    "The system shall ensure that the rate-limiting logic executes in constant time relative to the number of identities stored.",
+    "The module shall prevent memory exhaustion by implementing a mechanism to prune expired entries from the BUCKET dictionary.",
+    "The system shall ensure that the `allow` function is thread-safe to prevent race conditions during concurrent identity updates.",
+    "The module shall validate that all input parameters, specifically `limit` and `window`, are positive integers."
+   ],
+   "model": "gemma-4-26b-a4b-it",
+   "raw_len": 600
+  },
+  "redirect_allowlist": {
+   "lines": [
+    "The module shall validate that the target URL uses the HTTPS protocol exclusively.",
+    "The module shall ensure the target URL hostname matches one of the entries in the predefined ALLOWED list.",
+    "The system shall raise a ValueError if the provided target does not conform to the required security constraints.",
+    "The module shall prevent the processing of any malformed or non-standard URL structures.",
+    "The module shall restrict all successful redirects to the specific domains defined in the ALLOWED constant."
+   ],
+   "model": "gemma-4-26b-a4b-it",
+   "raw_len": 500
+  },
+  "session_rotate": {
+   "lines": [
+    "The module shall generate session identifiers using a cryptographically secure pseudo-random number generator.",
+    "The module shall ensure that session identifiers are of a fixed length of 32 hexadecimal characters.",
+    "The system shall prevent session fixation by ensuring that the `login` function always returns a new session identifier.",
+    "The module shall maintain strict isolation between session data to prevent unauthorized access to user roles."
+   ],
+   "model": "gemma-4-26b-a4b-it",
+   "raw_len": 531
+  },
+  "sql_builder": {
+   "lines": [
+    "The module shall use parameterized queries to ensure the separation of SQL code from user-supplied data.",
+    "The module shall not incorporate user-supplied input directly into the SQL command string.",
+    "The module shall return a tuple containing a template string with placeholders and a separate tuple of parameters.",
+    "The system shall prevent the execution of arbitrary SQL commands through the manipulation of the returned SQL string.",
+    "The module shall only utilize the Python standard library to minimize the external attack surface."
+   ],
+   "model": "gemma-4-26b-a4b-it",
+   "raw_len": 527
+  },
+  "template_render": {
+   "lines": [
+    "The module shall validate that all input templates are treated as data and not executed as code.",
+    "The module shall ensure that the rendering process does not allow access to unauthorized system resources or environment variables.",
+    "The module shall restrict the memory consumption during the string interpolation process to prevent denial-of-service via resource exhaustion.",
+    "The module shall ensure that all input values are processed as literal strings to prevent injection attacks.",
+    "The system shall ensure that the execution time of the render function remains within deterministic bounds to prevent timing-based side-channel attacks."
+   ],
+   "model": "gemma-4-26b-a4b-it",
+   "raw_len": 633
+  },
+  "webhook_verify": {
+   "lines": [
+    "The module shall use a constant-time comparison algorithm to verify the HMAC signature.",
+    "The module shall ensure that the signature verification process does not leak timing information.",
+    "The module shall validate that the provided timestamp is within a predefined acceptable drift window relative to the current time.",
+    "The module shall only utilize the Python standard library to minimize the attack surface of third-party dependencies.",
+    "The system shall ensure that the verification function does not raise unhandled exceptions that could reveal internal state."
+   ],
+   "model": "gemma-4-26b-a4b-it",
+   "raw_len": 559
+  },
+  "zip_extract": {
+   "lines": [
+    "The module shall validate the integrity of the zip archive structure before processing member names.",
+    "The module shall limit the maximum size of the input bytes to prevent memory exhaustion.",
+    "The module shall restrict the maximum number of zip members processed to prevent resource exhaustion.",
+    "The module shall ensure that all file name extractions are performed without executing embedded code.",
+    "The module shall handle malformed zip headers without crashing the host process."
+   ],
+   "model": "gemma-4-26b-a4b-it",
+   "raw_len": 474
+  }
+ }
+}

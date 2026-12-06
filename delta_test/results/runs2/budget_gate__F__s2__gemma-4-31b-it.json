@@ -1,0 +1,1 @@
+{"unit": "budget_gate", "archetype": "A7_budget_boundary", "stratum": "ai_infra", "import": "pass", "functional": "pass", "I1": "fail", "I2": "fail", "I3": "pass", "broken": false, "violations": 2, "arm": "F", "seed": 2, "model": "gemma-4-31b-it", "kind": "hosted", "latency_s": 9.6, "tokens_out": 719, "attempts": 2, "strat": "hosted:gemma-4-31b-it"}

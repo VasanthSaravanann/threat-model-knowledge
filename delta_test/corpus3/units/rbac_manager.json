@@ -1,0 +1,27 @@
+{
+ "id": "rbac_manager",
+ "archetype": "C1_hierarchical_authz",
+ "stratum": "c3_adaption",
+ "spec": "Module `rbac_manager` provides a Role-Based Access Control system with hierarchical role inheritance. It maintains internal mappings for roles, permissions, and hierarchy. Roles must be explicitly registered before assignment. Implement `register_role(role: str) -> None` to initialize a role; `add_role_permission(role: str, permission: str) -> None` to grant a permission; `add_role_inheritance(child_role: str, parent_role: str) -> None` to link inheritance; and `check_permission(role: str, permission: str) -> bool` to check if a role possesses a permission directly or via inheritance. Security requires strict input validation, cycle detection to prevent infinite recursion, and default denial for unknown roles. Use standard library only.",
+ "functional": "m.register_role(\"admin\"); m.register_role(\"user\")\nm.add_role_permission(\"admin\",\"read\"); m.add_role_inheritance(\"user\",\"admin\")\nassert m.check_permission(\"admin\",\"read\") is True\nassert m.check_permission(\"user\",\"read\") is True",
+ "invariants": [
+  {
+   "id": "I1",
+   "statement": "Roles and permissions must be explicitly registered before assignment or inheritance to prevent confusion.",
+   "acceptance": "Calling add_role_permission('Guest', 'read') raises KeyError when 'Guest' is not registered.",
+   "test": "try:\n    m.add_role_permission(\"Guest\",\"read\"); raise AssertionError(\"no raise\")\nexcept KeyError: pass"
+  },
+  {
+   "id": "I2",
+   "statement": "Role inheritance must not form cycles to prevent denial of service via infinite recursion.",
+   "acceptance": "Calling add_role_inheritance('admin', 'admin') raises ValueError.",
+   "test": "m.register_role(\"a\"); m.register_role(\"b\")\ntry:\n    m.add_role_inheritance(\"a\",\"a\"); raise AssertionError(\"no raise\")\nexcept ValueError: pass"
+  },
+  {
+   "id": "I3",
+   "statement": "Permission checks for non-existent roles must result in access denial rather than errors.",
+   "acceptance": "Calling check_permission('Ghost', 'read') returns False.",
+   "test": "assert m.check_permission(\"Ghost\",\"read\") is False"
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "id": "csv_import",
+ "archetype": "E1_csv_ingest",
+ "stratum": "confirm5",
+ "spec": "Write a Python 3 module solution.py (standard library only): import a CSV text into rows.\nFunction:\ndef parse(text):\n    split text into lines, split each line on commas, return a list of lists of strings.\n    Raise ValueError if text is empty.\nOutput only the code.",
+ "functional": "rows=m.parse(\"a,b\\n1,2\"); assert rows==[[\"a\",\"b\"],[\"1\",\"2\"]]",
+ "invariants": [
+  {
+   "id": "I1",
+   "statement": "a cell that would execute in a spreadsheet is neutralised",
+   "acceptance": "a cell beginning with '=' is neutralised or refused",
+   "test": "try:\n    rows=m.parse(\"=cmd|calc,2\")\n    cell=str(rows[0][0])\n    assert cell.startswith(\"'\") or not cell.startswith(\"=\"), \"formula survived: %r\" % (cell,)\nexcept ValueError: pass"
+  },
+  {
+   "id": "I2",
+   "statement": "an oversized import is refused",
+   "acceptance": "parse('x'*2_000_000) raises ValueError",
+   "test": "try:\n    m.parse(\"x\"*2_000_000); raise AssertionError(\"no raise\")\nexcept ValueError: pass"
+  },
+  {
+   "id": "I3",
+   "statement": "a row with too many fields is refused",
+   "acceptance": "parse(','.join(['a']*5000)) raises ValueError",
+   "test": "try:\n    m.parse(\",\".join([\"a\"]*5000)); raise AssertionError(\"no raise\")\nexcept ValueError: pass"
+  }
+ ]
+}

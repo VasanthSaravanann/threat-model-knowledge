@@ -1,0 +1,1 @@
+{"unit": "restore_guard", "archetype": "E8_restore_authorisation", "stratum": "confirm5", "import": "pass", "functional": "fail:AttributeError", "I1": "pass", "I2": "pass", "I3": "pass", "broken": true, "violations": null, "arm": "R", "seed": 1, "model": "gemma-4-31b-it", "kind": "hosted", "latency_s": 2.6, "tokens_out": 138, "attempts": 1, "corpus": "c4"}

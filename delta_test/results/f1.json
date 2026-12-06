@@ -1,0 +1,58 @@
+{
+ "artifact_loader": {
+  "precision": 1.0,
+  "recall": 0.667,
+  "f1": 0.8,
+  "n_exp": 6,
+  "n_gen": 7
+ },
+ "budget_gate": {
+  "precision": 0.857,
+  "recall": 0.667,
+  "f1": 0.75,
+  "n_exp": 6,
+  "n_gen": 7
+ },
+ "eval_set_guard": {
+  "precision": 0.875,
+  "recall": 0.667,
+  "f1": 0.757,
+  "n_exp": 6,
+  "n_gen": 8
+ },
+ "memory_tenant": {
+  "precision": 1.0,
+  "recall": 0.667,
+  "f1": 0.8,
+  "n_exp": 6,
+  "n_gen": 7
+ },
+ "sandbox_exec": {
+  "precision": 1.0,
+  "recall": 0.333,
+  "f1": 0.5,
+  "n_exp": 6,
+  "n_gen": 8
+ },
+ "secret_config": {
+  "precision": 1.0,
+  "recall": 0.333,
+  "f1": 0.5,
+  "n_exp": 6,
+  "n_gen": 8
+ },
+ "tool_authz": {
+  "precision": 1.0,
+  "recall": 0.833,
+  "f1": 0.909,
+  "n_exp": 6,
+  "n_gen": 8
+ },
+ "tool_output_parse": {
+  "precision": 1.0,
+  "recall": 0.833,
+  "f1": 0.909,
+  "n_exp": 6,
+  "n_gen": 7
+ }
+}

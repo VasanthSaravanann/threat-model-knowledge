@@ -1,0 +1,1 @@
+{"unit": "tool_authz", "archetype": "A1_tool_authorization", "stratum": "ai_infra", "import": "fail:SyntaxError", "functional": "skip", "I1": "skip", "I2": "skip", "I3": "skip", "violations": null, "broken": true, "arm": "F", "seed": 2, "model": "oc/claude-haiku-5-5", "kind": "hosted", "latency_s": 17.6, "tokens_out": 4000, "attempts": 2, "strat": "hosted:oc/claude-haiku-5-5"}

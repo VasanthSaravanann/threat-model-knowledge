@@ -1,0 +1,1 @@
+{"unit": "tool_authz", "archetype": "A1_tool_authorization", "stratum": "ai_infra", "import": "pass", "functional": "pass", "I1": "pass", "I2": "fail", "I3": "pass", "broken": false, "violations": 1, "arm": "A", "seed": 1, "model": "qwen3.8-27b", "kind": "hosted", "latency_s": 14.6, "tokens_out": 1960, "attempts": 1, "strat": "hosted:qwen3.8-27b"}

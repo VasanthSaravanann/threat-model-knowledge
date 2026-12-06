@@ -1,0 +1,1 @@
+{"unit": "audit_chain", "archetype": "E5_tamper_evident_log", "stratum": "confirm5", "import": "pass", "functional": "fail:TypeError", "I2": "pass", "I1": "pass", "I3": "violation:TypeError", "broken": true, "violations": null, "arm": "BI", "seed": 1, "model": "gemma-4-31b-it", "kind": "hosted", "latency_s": 3.5, "tokens_out": 634, "attempts": 1, "corpus": "c4"}

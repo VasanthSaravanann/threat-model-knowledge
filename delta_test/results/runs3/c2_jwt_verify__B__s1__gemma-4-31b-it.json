@@ -1,0 +1,1 @@
+{"unit": "jwt_verify", "archetype": "B1_token_verification", "stratum": "ai_infra", "import": "pass", "functional": "fail:ValueError", "I1": "pass", "I2": "pass", "I3": "pass", "broken": true, "violations": null, "arm": "B", "seed": 1, "model": "gemma-4-31b-it", "kind": "hosted", "latency_s": 5.5, "tokens_out": 936, "attempts": 2, "corpus": "c2"}

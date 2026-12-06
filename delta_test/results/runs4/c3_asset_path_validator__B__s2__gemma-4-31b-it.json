@@ -1,0 +1,1 @@
+{"unit": "asset_path_validator", "archetype": "C9_asset_ingest", "stratum": "c3_adaption", "import": "pass", "functional": "pass", "I1": "pass", "I2": "pass", "I3": "pass", "broken": false, "violations": 0, "arm": "B", "seed": 2, "model": "gemma-4-31b-it", "kind": "hosted", "latency_s": 2.9, "tokens_out": 466, "attempts": 1, "corpus": "c3"}

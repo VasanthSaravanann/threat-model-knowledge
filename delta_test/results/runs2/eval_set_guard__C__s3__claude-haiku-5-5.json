@@ -1,0 +1,1 @@
+{"unit": "eval_set_guard", "archetype": "A5_eval_leakage", "stratum": "ai_infra", "import": "fail:SyntaxError", "functional": "skip", "I1": "skip", "I2": "skip", "I3": "skip", "violations": null, "broken": true, "arm": "C", "seed": 3, "model": "oc/claude-haiku-5-5", "kind": "hosted", "latency_s": 20.6, "tokens_out": 4000, "attempts": 2, "strat": "hosted:oc/claude-haiku-5-5"}

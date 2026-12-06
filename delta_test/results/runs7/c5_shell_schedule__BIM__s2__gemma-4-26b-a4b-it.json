@@ -1,0 +1,1 @@
+{"unit": "shell_schedule", "archetype": "E9_schedule_injection", "stratum": "confirm5", "import": "pass", "functional": "fail:PatternError", "I1": "pass", "I2": "pass", "I3": "pass", "broken": true, "violations": null, "arm": "BIM", "seed": 2, "model": "gemma-4-26b-a4b-it", "kind": "hosted", "latency_s": 4.2, "tokens_out": 706, "attempts": 1, "corpus": "c4"}

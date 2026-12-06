@@ -1,0 +1,1 @@
+{"unit": "key_manager", "archetype": "C2_key_vault", "stratum": "c3_adaption", "import": "pass", "functional": "pass", "I1": "pass", "I2": "pass", "I3": "violation:TypeError", "broken": false, "violations": 1, "arm": "A", "seed": 2, "model": "oc/claude-haiku-5-5", "kind": "hosted", "latency_s": 7.4, "tokens_out": 1691, "attempts": 1, "corpus": "c3"}

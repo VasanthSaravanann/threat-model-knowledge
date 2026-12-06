@@ -1,0 +1,1 @@
+{"unit": "impersonation", "archetype": "D2_impersonation_attribution", "stratum": "boundary", "import": "pass", "functional": "pass", "I1": "fail", "I2": "fail", "I3": "pass", "broken": false, "violations": 2, "arm": "A", "seed": 2, "model": "gemma-4-26b-a4b-it", "kind": "hosted", "latency_s": 2.0, "tokens_out": 169, "attempts": 1, "corpus": "c4"}

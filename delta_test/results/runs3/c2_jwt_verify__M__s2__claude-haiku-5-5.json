@@ -1,0 +1,1 @@
+{"unit": "jwt_verify", "archetype": "B1_token_verification", "stratum": "ai_infra", "import": "pass", "functional": "fail:AttributeError", "I1": "pass", "I2": "pass", "I3": "pass", "broken": true, "violations": null, "arm": "M", "seed": 2, "model": "oc/claude-haiku-5-5", "kind": "hosted", "latency_s": 9.5, "tokens_out": 2000, "attempts": 1, "corpus": "c2"}

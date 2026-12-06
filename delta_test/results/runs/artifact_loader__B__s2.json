@@ -1,0 +1,1 @@
+{"unit": "artifact_loader", "archetype": "A5_artifact_integrity", "stratum": "ai_infra", "import": "pass", "functional": "pass", "I1": "pass", "I2": "error:IntegrityError", "I3": "error:KeyError", "broken": false, "violations": 2, "arm": "B", "seed": 2, "model": "llama3.2:latest", "latency_s": 19.4, "tokens_out": 263, "tokens_in": 401, "prompt_chars": 1494, "attempts": 1}

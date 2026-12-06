@@ -1,0 +1,1 @@
+{"unit": "flag_scope", "archetype": "E4_flag_isolation", "stratum": "confirm5", "import": "pass", "functional": "pass", "I1": "pass", "I2": "pass", "I3": "pass", "broken": false, "violations": 0, "arm": "B", "seed": 1, "model": "gemma-4-26b-a4b-it", "kind": "hosted", "latency_s": 3.3, "tokens_out": 465, "attempts": 1, "corpus": "c4"}

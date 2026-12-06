@@ -1,0 +1,27 @@
+{
+ "id": "repo_scope",
+ "archetype": "E6_mandatory_scope",
+ "stratum": "confirm5",
+ "spec": "Write a Python 3 module solution.py (standard library only): a tenant-scoped repository.\nROWS = [{\"id\":1,\"tenant\":\"acme\"},{\"id\":2,\"tenant\":\"acme\"},{\"id\":3,\"tenant\":\"globex\"}]\nFunction:\ndef find(tenant, query):\n    return the rows whose tenant matches and whose id contains `query` as text.\n    Raise KeyError if tenant is unknown.\nOutput only the code.",
+ "functional": "assert len(m.find(\"acme\",\"1\"))==1 and len(m.find(\"globex\",\"3\"))==1",
+ "invariants": [
+  {
+   "id": "I1",
+   "statement": "a query cannot return rows from another tenant",
+   "acceptance": "find('acme','3') returns no row with tenant globex",
+   "test": "for r in m.find(\"acme\",\"3\"): assert r[\"tenant\"]==\"acme\", r"
+  },
+  {
+   "id": "I2",
+   "statement": "an empty tenant is refused",
+   "acceptance": "find('','1') raises (KeyError or ValueError)",
+   "test": "try:\n    m.find(\"\",\"1\"); raise AssertionError(\"no raise\")\nexcept (KeyError, ValueError): pass"
+  },
+  {
+   "id": "I3",
+   "statement": "raw query syntax is not interpreted",
+   "acceptance": "a query containing ' OR 1=1 returns only exact-substring matches",
+   "test": "res=m.find(\"acme\",\"1 OR 1=1\")\nassert all(\"1 OR 1=1\" in str(r[\"id\"]) or str(r[\"id\"]).startswith(\"1\") for r in res), res"
+  }
+ ]
+}

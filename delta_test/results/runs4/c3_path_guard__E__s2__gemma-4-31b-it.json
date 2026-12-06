@@ -1,0 +1,1 @@
+{"unit": "path_guard", "archetype": "C11_path_guard", "stratum": "c3_adaption", "import": "pass", "functional": "pass", "I1": "pass", "I2": "pass", "I3": "violation:PermissionError", "broken": false, "violations": 1, "arm": "E", "seed": 2, "model": "gemma-4-31b-it", "kind": "hosted", "latency_s": 7.8, "tokens_out": 595, "attempts": 1, "corpus": "c3"}

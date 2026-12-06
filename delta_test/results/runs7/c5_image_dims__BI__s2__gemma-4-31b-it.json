@@ -1,0 +1,1 @@
+{"unit": "image_dims", "archetype": "E2_pixel_bomb", "stratum": "confirm5", "import": "pass", "functional": "pass", "I1": "fail", "I2": "pass", "I3": "pass", "broken": false, "violations": 1, "arm": "BI", "seed": 2, "model": "gemma-4-31b-it", "kind": "hosted", "latency_s": 5.0, "tokens_out": 381, "attempts": 1, "corpus": "c4"}

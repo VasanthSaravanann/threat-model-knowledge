@@ -1,0 +1,1 @@
+{"unit": "memory_tenant", "archetype": "A2_tenant_isolation", "stratum": "ai_infra", "import": "pass", "functional": "fail:AssertionError", "I1": "fail", "I2": "pass", "I3": "fail", "broken": true, "violations": null, "arm": "G", "seed": 1, "model": "llama3.2:latest", "latency_s": 83.9, "tokens_out": 512, "tokens_in": 296, "prompt_chars": 1297, "attempts": 2}

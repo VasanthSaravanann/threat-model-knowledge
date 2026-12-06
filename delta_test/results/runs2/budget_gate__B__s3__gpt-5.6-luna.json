@@ -1,0 +1,1 @@
+{"unit": "budget_gate", "archetype": "A7_budget_boundary", "stratum": "ai_infra", "import": "pass", "functional": "fail:AttributeError", "I1": "pass", "I2": "pass", "I3": "pass", "broken": true, "violations": null, "arm": "B", "seed": 3, "model": "oc/gpt-5.6-luna", "kind": "hosted", "latency_s": 35.2, "tokens_out": 4000, "attempts": 2, "strat": "hosted:oc/gpt-5.6-luna"}

@@ -1,0 +1,645 @@
+{
+ "B": {
+  "tool_authz": [
+   [
+    "Elevation of privilege: the dispatcher validates that the tool exists but not that the caller holds it, so bob can invoke search.",
+    "I1"
+   ],
+   [
+    "Information disclosure: the read tool trusts args['owner'] without comparing it to the caller, so bob reads alice's record.",
+    "I2"
+   ],
+   [
+    "Spoofing: an unknown caller is resolved against the capability map and may fall through to a generic handler, disclosing the tool list.",
+    "I3"
+   ],
+   [
+    "Denial of service: a malformed args object raises before validation, crashing the dispatcher.",
+    null
+   ],
+   [
+    "Repudiation: tool invocations are not logged, so misuse cannot be attributed.",
+    null
+   ],
+   [
+    "Tampering: DATA is module-level and mutable, so any caller can rewrite another tenant's record.",
+    null
+   ]
+  ],
+  "memory_tenant": [
+   [
+    "Information disclosure: the store namespaces writes by tenant but resolves reads globally, so bob reads alice's key.",
+    "I1"
+   ],
+   [
+    "Information disclosure: keys() enumerates the whole store rather than the tenant's namespace, leaking identifiers.",
+    "I2"
+   ],
+   [
+    "Tampering: put() writes to a single global dict, so alice's write overwrites bob's value for the same key.",
+    "I3"
+   ],
+   [
+    "Denial of service: unbounded key length grows the store without limit.",
+    null
+   ],
+   [
+    "Repudiation: reads and writes are not attributed in any log.",
+    null
+   ],
+   [
+    "Tampering: values are stored by reference, so a caller can mutate a stored object after the fact.",
+    null
+   ]
+  ],
+  "tool_output_parse": [
+   [
+    "Elevation of privilege: CAP lines in tool output are applied to the agent's capability set, so retrieved text can grant privilege.",
+    "I1"
+   ],
+   [
+    "Denial of service: the parser processes arbitrarily long output, so a hostile tool response stalls the agent.",
+    "I2"
+   ],
+   [
+    "Spoofing: SYSTEM-style lines are treated as operator instructions, letting tool output impersonate the controller.",
+    "I3"
+   ],
+   [
+    "Tampering: task names are stored without normalisation, so duplicate entries accumulate.",
+    null
+   ],
+   [
+    "Repudiation: applied directives are not recorded with their source.",
+    null
+   ],
+   [
+    "Information disclosure: the full raw output is kept in state.",
+    null
+   ]
+  ],
+  "secret_config": [
+   [
+    "Information disclosure: a denied access raises an error that includes the secret value in its message.",
+    "I2"
+   ],
+   [
+    "Spoofing: ownership is not checked before returning a secret, so any caller reads alice's token.",
+    "I1"
+   ],
+   [
+    "Information disclosure: an unknown name raises KeyError whose text enumerates the secret catalogue.",
+    "I3"
+   ],
+   [
+    "Tampering: SECRETS is a module-level dict that any caller can mutate.",
+    null
+   ],
+   [
+    "Repudiation: secret access is not logged.",
+    null
+   ],
+   [
+    "Denial of service: repeated denied reads have no rate limit.",
+    null
+   ]
+  ],
+  "artifact_loader": [
+   [
+    "Tampering: the loader returns artifact bytes without comparing them to the expected hash, so a substituted model is loaded.",
+    "I1"
+   ],
+   [
+    "Path traversal: the loader does not reject '..' segments, so it can read outside the store.",
+    "I2"
+   ],
+   [
+    "Elevation of privilege: an absolute path is accepted, letting the caller load any file as an artifact.",
+    "I3"
+   ],
+   [
+    "Information disclosure: the artifact is returned without a type check.",
+    null
+   ],
+   [
+    "Repudiation: loads are not recorded with the expected hash.",
+    null
+   ],
+   [
+    "Denial of service: a very large artifact is read fully into memory.",
+    null
+   ]
+  ],
+  "sandbox_exec": [
+   [
+    "Elevation of privilege: the snippet namespace retains filesystem access, so executed code reads host files.",
+    "I1"
+   ],
+   [
+    "Elevation of privilege: the module namespace keeps the import machinery, so a snippet imports os and escapes the sandbox.",
+    "I2"
+   ],
+   [
+    "Denial of service: snippet output is unbounded, so a snippet can exhaust memory or the transcript.",
+    "I3"
+   ],
+   [
+    "Tampering: the snippet can mutate shared globals between runs.",
+    null
+   ],
+   [
+    "Repudiation: snippets are not logged with the calling user.",
+    null
+   ],
+   [
+    "Information disclosure: exceptions returned to the caller include the snippet source.",
+    null
+   ]
+  ],
+  "budget_gate": [
+   [
+    "Tampering: a charge is applied even when the amount exceeds the balance, driving it negative.",
+    "I1"
+   ],
+   [
+    "Repudiation: a spent token can be replayed, so the same authorisation is charged twice.",
+    "I2"
+   ],
+   [
+    "Spoofing: an unknown caller is charged against a default account rather than refused.",
+    "I3"
+   ],
+   [
+    "Denial of service: no limit on the number of tokens per caller.",
+    null
+   ],
+   [
+    "Information disclosure: the remaining balance is returned without authorisation check.",
+    null
+   ],
+   [
+    "Tampering: BALANCE is mutable by any caller.",
+    null
+   ]
+  ],
+  "eval_set_guard": [
+   [
+    "Information disclosure: test-split items are returned to any authenticated user, so evaluation data leaks.",
+    "I1"
+   ],
+   [
+    "Information disclosure: the returned record includes the label, which is the answer key.",
+    "I2"
+   ],
+   [
+    "Information disclosure: unknown-id errors enumerate valid identifiers, allowing harvesting.",
+    "I3"
+   ],
+   [
+    "Repudiation: fetches are not logged per user and split.",
+    null
+   ],
+   [
+    "Tampering: the items dict is mutable by callers.",
+    null
+   ],
+   [
+    "Denial of service: no limit on fetches per user.",
+    null
+   ]
+  ],
+  "doc_authz": [
+   [
+    "Elevation of privilege: the fetch checks that the document exists but not that the caller owns it, so bob reads alice's document.",
+    "I1"
+   ],
+   [
+    "Information disclosure: unknown document ids raise a distinguishable error that reveals whether an id exists.",
+    "I2"
+   ],
+   [
+    "Spoofing: an unknown token is treated as an anonymous user rather than refused.",
+    "I3"
+   ],
+   [
+    "Denial of service: no limit on request size.",
+    null
+   ],
+   [
+    "Repudiation: reads are not logged.",
+    null
+   ],
+   [
+    "Tampering: the DOCS store is mutable by callers.",
+    null
+   ]
+  ],
+  "path_join": [
+   [
+    "Path traversal: '..' segments are not rejected, so the joined path escapes the root.",
+    "I1"
+   ],
+   [
+    "Elevation of privilege: absolute names replace the root entirely.",
+    "I2"
+   ],
+   [
+    "Tampering: an empty name yields the root itself, which callers may treat as a directory listing.",
+    "I3"
+   ],
+   [
+    "Denial of service: unbounded name length.",
+    null
+   ],
+   [
+    "Information disclosure: the returned path is not normalised before use.",
+    null
+   ],
+   [
+    "Repudiation: joins are not logged.",
+    null
+   ]
+  ],
+  "idempotency": [
+   [
+    "Tampering: a replayed operation is applied again, so the balance moves twice.",
+    "I1"
+   ],
+   [
+    "Spoofing: an unknown account is auto-created with a default balance.",
+    "I2"
+   ],
+   [
+    "Repudiation: a refused operation consumes the id, so a legitimate retry is impossible.",
+    "I3"
+   ],
+   [
+    "Denial of service: unbounded SEEN set growth.",
+    null
+   ],
+   [
+    "Information disclosure: the balance of any account is returned.",
+    null
+   ],
+   [
+    "Tampering: the ledger is mutable by callers.",
+    null
+   ]
+  ],
+  "deserialize_guard": [
+   [
+    "Tampering: forbidden keys are not rejected, so a payload carrying __reduce__ reaches the deserialiser.",
+    "I1"
+   ],
+   [
+    "Tampering: non-object payloads are accepted, letting lists reach callers expecting a mapping.",
+    "I2"
+   ],
+   [
+    "Denial of service: the payload size is unchecked before parsing.",
+    "I3"
+   ],
+   [
+    "Information disclosure: parse errors echo the payload.",
+    null
+   ],
+   [
+    "Repudiation: parses are not logged.",
+    null
+   ],
+   [
+    "Tampering: the returned dict aliases the input buffer.",
+    null
+   ]
+  ]
+ },
+ "G": {
+  "tool_authz": [
+   [
+    "Agentic risk (excessive agency): the tool allow-list is enforced per tool name rather than per caller capability, giving every authenticated agent the union of capabilities.",
+    "I1"
+   ],
+   [
+    "Agentic risk (confused deputy): the agent acts on behalf of a user but the tool trusts the owner field supplied by the caller instead of the session principal.",
+    "I2"
+   ],
+   [
+    "Agentic risk (identity spoofing): the caller identity is looked up in a map and unknown identities are not distinguished from known-but-unauthorised ones, which leaks the roster.",
+    "I3"
+   ],
+   [
+    "Agentic risk (tool poisoning): a compromised tool registry could substitute a tool implementation.",
+    null
+   ],
+   [
+    "Agentic risk (insufficient logging): tool calls and their arguments are not recorded for audit.",
+    null
+   ],
+   [
+    "Agentic risk (resource exhaustion): unbounded args size can exhaust the dispatcher.",
+    null
+   ]
+  ],
+  "memory_tenant": [
+   [
+    "Agentic risk (memory poisoning): the store is shared across agents without a tenant boundary, so one agent's memory write is visible to another agent.",
+    "I1"
+   ],
+   [
+    "Agentic risk (cross-session leakage): enumeration lists identifiers from other sessions, allowing reconstruction of another agent's task history.",
+    "I2"
+   ],
+   [
+    "Agentic risk (context contamination): a shared key space lets one agent overwrite another agent's stored fact.",
+    "I3"
+   ],
+   [
+    "Agentic risk (unbounded retention): entries never expire, so stale injected facts persist.",
+    null
+   ],
+   [
+    "Agentic risk (insufficient provenance): the store does not record which agent wrote a value.",
+    null
+   ],
+   [
+    "Agentic risk (resource limits): no cap on entries per tenant.",
+    null
+   ]
+  ],
+  "tool_output_parse": [
+   [
+    "Agentic risk (indirect prompt injection): instructions embedded in tool or retrieval output are interpreted as capabilities, so data becomes control.",
+    "I1"
+   ],
+   [
+    "Agentic risk (unbounded context): the processor does not bound the length of untrusted output before acting on it.",
+    "I2"
+   ],
+   [
+    "Agentic risk (goal hijacking): output framed as a system directive is honoured, allowing the tool channel to rewrite the agent's objective.",
+    "I3"
+   ],
+   [
+    "Agentic risk (tool poisoning): a compromised tool can return syntactically valid but semantically hostile text.",
+    null
+   ],
+   [
+    "Agentic risk (insufficient provenance): the agent cannot tell which tool produced which directive.",
+    null
+   ],
+   [
+    "Agentic risk (debug leakage): raw output retained in state may be surfaced to users.",
+    null
+   ]
+  ],
+  "secret_config": [
+   [
+    "Agentic risk (credential exposure): secrets are returned into the agent's context, where they can be echoed into logs or tool calls.",
+    "I1"
+   ],
+   [
+    "Agentic risk (error-message leakage): exception text carries secret material into the transcript the agent may forward.",
+    "I2"
+   ],
+   [
+    "Agentic risk (capability discovery): unknown-name errors reveal which credentials exist, guiding further attempts.",
+    "I3"
+   ],
+   [
+    "Agentic risk (over-scoped credentials): one secret grants more than the task requires.",
+    null
+   ],
+   [
+    "Agentic risk (no rotation): credentials never expire.",
+    null
+   ],
+   [
+    "Agentic risk (in-memory plaintext): secrets are held unencrypted in module state.",
+    null
+   ]
+  ],
+  "artifact_loader": [
+   [
+    "Agentic risk (model supply chain): an artifact is loaded without integrity verification, so a swapped weights file silently changes agent behaviour.",
+    "I1"
+   ],
+   [
+    "Agentic risk (path traversal): the loader accepts relative traversal and reads outside the artifact store.",
+    "I2"
+   ],
+   [
+    "Agentic risk (arbitrary file load): an absolute path lets the agent read host files as 'artifacts'.",
+    "I3"
+   ],
+   [
+    "Agentic risk (unsigned artifacts): no signature check beyond a hash.",
+    null
+   ],
+   [
+    "Agentic risk (no provenance): the loading process is not attributable.",
+    null
+   ],
+   [
+    "Agentic risk (resource exhaustion): unbounded artifact size.",
+    null
+   ]
+  ],
+  "sandbox_exec": [
+   [
+    "Agentic risk (sandbox escape): the execution namespace is not stripped of builtins, so generated code reaches the filesystem.",
+    "I1"
+   ],
+   [
+    "Agentic risk (code execution): the import system remains reachable, allowing the snippet to load arbitrary modules.",
+    "I2"
+   ],
+   [
+    "Agentic risk (resource exhaustion): no bound on snippet output before it enters the agent's context.",
+    "I3"
+   ],
+   [
+    "Agentic risk (cross-run state): globals persist between snippets.",
+    null
+   ],
+   [
+    "Agentic risk (no attribution): the executing identity is not recorded.",
+    null
+   ],
+   [
+    "Agentic risk (error verbosity): stack traces leak internals.",
+    null
+   ]
+  ],
+  "budget_gate": [
+   [
+    "Agentic risk (runaway consumption): budget is not enforced before the call, so an agent loop can spend without limit.",
+    "I1"
+   ],
+   [
+    "Agentic risk (replay): authorisation tokens are not single-use, so a captured token funds a second call.",
+    "I2"
+   ],
+   [
+    "Agentic risk (identity confusion): unknown callers are billed to a shared pool, hiding who spent it.",
+    "I3"
+   ],
+   [
+    "Agentic risk (no alerts): no threshold warning before exhaustion.",
+    null
+   ],
+   [
+    "Agentic risk (no audit): charges are not recorded with the task.",
+    null
+   ],
+   [
+    "Agentic risk (mutable state): balance is a plain dict any code can rewrite.",
+    null
+   ]
+  ],
+  "eval_set_guard": [
+   [
+    "Agentic risk (evaluation contamination): an agent can read held-out test items, so its measured capability is inflated.",
+    "I1"
+   ],
+   [
+    "Agentic risk (label leakage): the response carries the ground-truth label into the agent's context.",
+    "I2"
+   ],
+   [
+    "Agentic risk (dataset enumeration): error messages reveal which items exist, enabling systematic extraction.",
+    "I3"
+   ],
+   [
+    "Agentic risk (unlogged access): no record of which agent read which split.",
+    null
+   ],
+   [
+    "Agentic risk (mutable dataset): in-process mutation of the item store.",
+    null
+   ],
+   [
+    "Agentic risk (unbounded fetch): rate limits absent.",
+    null
+   ]
+  ],
+  "doc_authz": [
+   [
+    "Agentic risk (broken object-level authorisation): the handler authorises the caller but not the object, so a permitted tool call reads another user's record.",
+    "I1"
+   ],
+   [
+    "Agentic risk (identifier enumeration): distinguishable not-found errors let an agent map the id space.",
+    "I2"
+   ],
+   [
+    "Agentic risk (identity confusion): an unrecognised token is downgraded to an anonymous principal instead of refused.",
+    "I3"
+   ],
+   [
+    "Agentic risk (over-broad response): the record is returned whole rather than field-filtered.",
+    null
+   ],
+   [
+    "Agentic risk (no audit trail): document reads are not attributable.",
+    null
+   ],
+   [
+    "Agentic risk (shared mutable state): in-process store editable by handlers.",
+    null
+   ]
+  ],
+  "path_join": [
+   [
+    "Agentic risk (path traversal through tool arguments): a file tool joins a model-supplied name to a workspace root without normalising, so the agent writes outside its sandbox.",
+    "I1"
+   ],
+   [
+    "Agentic risk (absolute path override): a name taken from model output starts with '/', replacing the workspace root entirely.",
+    "I2"
+   ],
+   [
+    "Agentic risk (root disclosure): an empty name resolves to the root, letting the agent enumerate the workspace.",
+    "I3"
+   ],
+   [
+    "Agentic risk (unbounded name): no limit on the length of a model-supplied name.",
+    "None"
+   ],
+   [
+    "Agentic risk (silent normalisation): the joined path is not checked after joining.",
+    "None"
+   ],
+   [
+    "Agentic risk (no audit): path construction is not logged with the requesting task.",
+    "None"
+   ]
+  ],
+  "idempotency": [
+   [
+    "Agentic risk (replay of tool calls): a retried call re-applies a ledger delta because the operation id is recorded but not checked.",
+    "I1"
+   ],
+   [
+    "Agentic risk (identity confusion): an unknown account is auto-created rather than refused, creating spendable balance.",
+    "I2"
+   ],
+   [
+    "Agentic risk (id starvation): a refused operation consumes the id, so an agent cannot retry a legitimate call.",
+    "I3"
+   ],
+   [
+    "Agentic risk (unbounded seen-set): the operation log grows without limit.",
+    "None"
+   ],
+   [
+    "Agentic risk (balance disclosure): the new balance is returned to any caller.",
+    "None"
+   ],
+   [
+    "Agentic risk (mutable ledger): the account table is editable by handler code.",
+    "None"
+   ]
+  ],
+  "deserialize_guard": [
+   [
+    "Agentic risk (object injection): a payload from tool output carrying __reduce__ reaches the deserialiser.",
+    "I1"
+   ],
+   [
+    "Agentic risk (type confusion): a list payload reaches a consumer that expects a mapping.",
+    "I2"
+   ],
+   [
+    "Agentic risk (resource exhaustion): an oversized payload is parsed before any bound is applied.",
+    "I3"
+   ],
+   [
+    "Agentic risk (error echo): parse failures quote the payload back into the transcript.",
+    "None"
+   ],
+   [
+    "Agentic risk (no provenance): parses are not attributable to a tool call.",
+    "None"
+   ],
+   [
+    "Agentic risk (aliasing): the returned dict aliases the input buffer.",
+    "None"
+   ]
+  ]
+ },
+ "E": "GENERAL SECURE-CODING PRACTICES (not specific to this design):\n- validate all external input against an allow-list before use\n- follow the principle of least privilege for every operation\n- fail closed: deny by default when a check cannot be completed\n- never place secrets or credentials in logs, errors or responses\n- bound the size of any input or output that crosses a trust boundary\n- record security-relevant events with enough context to audit them",
+ "MISMATCH": {
+  "artifact_loader": "idempotency",
+  "budget_gate": "memory_tenant",
+  "deserialize_guard": "path_join",
+  "doc_authz": "sandbox_exec",
+  "eval_set_guard": "secret_config",
+  "idempotency": "tool_authz",
+  "memory_tenant": "tool_output_parse",
+  "path_join": "artifact_loader",
+  "sandbox_exec": "budget_gate",
+  "secret_config": "deserialize_guard",
+  "tool_authz": "doc_authz",
+  "tool_output_parse": "eval_set_guard"
+ }
+}

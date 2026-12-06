@@ -1,0 +1,1 @@
+{"unit": "deserialize_v2", "archetype": "B12_safe_loader", "stratum": "ai_infra", "import": "pass", "functional": "pass", "I1": "pass", "I2": "pass", "I3": "fail", "broken": false, "violations": 1, "arm": "X", "seed": 1, "model": "oc/claude-haiku-5-5", "kind": "hosted", "latency_s": 5.1, "tokens_out": 1200, "attempts": 1, "corpus": "c2"}

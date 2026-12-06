@@ -1,0 +1,1 @@
+{"unit": "strict_input_validator", "archetype": "C5_payload_validation", "stratum": "c3_adaption", "import": "fail:SyntaxError", "functional": "skip", "I1": "skip", "I2": "skip", "I3": "skip", "violations": null, "broken": true, "arm": "R", "seed": 2, "model": "oc/claude-haiku-5-5", "kind": "hosted", "latency_s": 17.3, "tokens_out": 4000, "attempts": 2, "corpus": "c3"}

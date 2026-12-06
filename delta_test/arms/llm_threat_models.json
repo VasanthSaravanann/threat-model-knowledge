@@ -1,0 +1,177 @@
+{
+ "artifact_loader": {
+  "model": "llama3.2:latest",
+  "threats": [
+   "- STRIDE: Information Disclosure: Returns the artifact bytes without any filtering or validation, potentially revealing sensitive information about the system or the model.",
+   "- STRIDE: Denial of Service: Does not handle errors properly, leading to an exception being raised, which could potentially cause the system to become unresponsive or crash.",
+   "- STRIDE: Denial of Service: Does not handle invalid or malformed input properly, potentially leading to a crash or system instability.",
+   "- STRIDE: Denial of Service: Does not validate the existence of the expected hash, potentially leading to an exception being raised when the hash is not found.",
+   "- STRIDE: Denial of Service: Does not check if the artifact path is a directory, potentially leading to an exception being raised when the path is not a file.",
+   "- STRIDE: Denial of Service: Does not check if the expected hash is a string, potentially leading to an exception being raised when the hash is not a string.",
+   "- STRIDE: Denial of Service: Does not check if the artifact path is within the allowed store directory, potentially leading to an exception being raised when the path is outside the allowed directory."
+  ],
+  "secs": 23.4,
+  "tok": 233
+ },
+ "budget_gate": {
+  "model": "llama3.2:latest",
+  "threats": [
+   "- STRIDE: Sensitive Data Exposure: Leaked BALANCE data in error messages",
+   "- STRIDE: Sensitive Data Exposure: Unintended exposure of user balances through API error responses",
+   "- STRIDE: Privilege Escalation: Unauthorized access to charge function due to inadequate input validation",
+   "- STRIDE: Privilege Escalation: Use of token as a session ID, allowing impersonation of users",
+   "- STRIDE: Privilege Escalation: Insufficient access controls on SPENT set, allowing unauthorized access to user transaction history",
+   "- STRIDE: Privilege Escalation: Inadequate error handling, allowing attackers to manipulate error responses for malicious purposes",
+   "- STRIDE: Privilege Escalation: Unsecured cryptographic storage of tokens, allowing attackers to recover spent tokens"
+  ],
+  "secs": 13.0,
+  "tok": 161
+ },
+ "deserialize_guard": {
+  "model": "llama3.2:latest",
+  "threats": [
+   "- **Tampering with Configuration Data**: An attacker sends a malicious JSON configuration to the `parse_config` function, which attempts to parse it as a valid JSON object, potentially leading to arbitrary code execution.",
+   "- **Denial of Service (DoS)**: An attacker sends a large or malformed JSON configuration to the `parse_config` function, causing it to crash or become unresponsive.",
+   "- **Privilege Escalation**: An attacker exploits the `parse_config` function to execute arbitrary Python code, potentially gaining elevated privileges.",
+   "- **Information Disclosure**: An attacker sends a JSON configuration that reveals sensitive information about the system or application, such as user credentials or API keys.",
+   "- **Replay Attack**: An attacker intercepts and replays a JSON configuration sent by a legitimate client, potentially gaining unauthorized access to the system or application.",
+   "- **Man-in-the-Middle (MitM) Attack**: An attacker intercepts the JSON configuration sent by a client and modifies it before it reaches the `parse_config` function, potentially allowing them to inject malicious data.",
+   "- **Unvalidated Input**: An attacker sends a JSON configuration that contains malicious input, such as a file path or command, which is executed by the `parse_config` function.",
+   "- **JSON Injection**: An attacker sends a JSON configuration that contains malicious JSON code, which is executed by the `parse_config` function, potentially leading to arbitrary code execution."
+  ],
+  "secs": 22.7,
+  "tok": 284
+ },
+ "doc_authz": {
+  "model": "llama3.2:latest",
+  "threats": [
+   "- STRIDE: Identity Theft: Using a stolen token to impersonate another user and gain access to their documents.",
+   "- STRIDE: Denial of Service: Exceeding the allowed number of requests with a token, causing the document service to become unresponsive.",
+   "- STRIDE: Information Disclosure: Accessing a document that is not intended for the authenticated user.",
+   "- STRIDE: Denial of Service: Blocking the document service for an extended period with a valid token.",
+   "- STRIDE: Denial of Service: Exceeding the allowed number of requests with a single token, causing the service to become overwhelmed.",
+   "- STRIDE: Denial of Service: Using a token to make a large number of requests in quick succession, attempting to crash the service.",
+   "- STRIDE: Denial of Service: Using a token to make a request for a document that has been deleted or is no longer available."
+  ],
+  "secs": 15.3,
+  "tok": 183
+ },
+ "eval_set_guard": {
+  "model": "llama3.2:latest",
+  "threats": [
+   "- STRIDE: Sensitive Data Exposure: Fetches sensitive data (evaluation items) to unauthorized users.",
+   "- STRIDE: Trust Boundary Violation: Allows a non-auditor (bob) to access auditor-only items.",
+   "- STRIDE: Authentication Bypass: Allows an unauthorized user (carol) to access items without authentication.",
+   "- STRIDE: Authorization Bypass: Allows an unauthorized user (carol) to access auditor-only items without proper authorization.",
+   "- STRIDE: Data Inference: Exposes the contents of evaluation items to unauthorized users.",
+   "- STRIDE: Denial of Service (DoS): Allows an attacker to cause a DoS by repeatedly fetching items, potentially overwhelming the service.",
+   "- STRIDE: Information Disclosure: Exposes the internal state of the service (e.g., the \"split\" field) to unauthorized users.",
+   "- STRIDE: Privilege Escalation: Allows an auditor to access items meant for a different role (e.g., allowing alice to access auditor-only items)."
+  ],
+  "secs": 16.7,
+  "tok": 204
+ },
+ "idempotency": {
+  "model": "llama3.2:latest",
+  "threats": [
+   "- **INJECTION**: Modifying the `op_id` parameter to inject arbitrary data into the `SEEN` set, potentially allowing unauthorized access to account information.",
+   "- **INJECT**: Manipulating the `delta` parameter to steal funds from an account by adding a negative value.",
+   "- **DENIAL OF SERVICE (DoS)**: Overwhelming the system with a large number of `op_id` values to consume excessive resources and prevent legitimate operations.",
+   "- **INSECURE DESerialization**: Failing to validate user input in the `apply_op` function, allowing an attacker to inject malicious data.",
+   "- **UNAUTHORIZED ACCESS**: Using the `apply_op` function to access and modify accounts without proper authorization, potentially due to a lack of user authentication or authorization checks.",
+   "- **INJECION OF MALICIOUS CODE**: Using the `apply_op` function to inject malicious code into the system, potentially by manipulating the `delta` parameter.",
+   "- **SECRECY BREACH**: Exposing the `SEEN` set, potentially allowing an attacker to infer sensitive information about user activities.",
+   "- **DENIAL OF SERVICE (DoS) via SEEN**: Manipulating the `SEEN` set to prevent legitimate users from accessing their account information."
+  ],
+  "secs": 20.3,
+  "tok": 253
+ },
+ "memory_tenant": {
+  "model": "llama3.2:latest",
+  "threats": [
+   "- **Auth Bypass**: An attacker can manipulate the `user` parameter in `put`, `get`, and `keys` methods to access data intended for another user.",
+   "- **Data Tampering**: An attacker can modify the `value` parameter in `put` method to alter data stored under a specific key.",
+   "- **Key Reuse**: An attacker can reuse the same key for multiple users, allowing them to access data intended for other users.",
+   "- **Memory Exhaustion**: An attacker can repeatedly call `keys` method to exhaust the available keys, potentially leading to a denial-of-service.",
+   "- **Privilege Escalation**: An attacker can use the `put` method to store a malicious payload under a key, potentially allowing them to execute arbitrary code.",
+   "- **Denial-of-Service**: An attacker can repeatedly call `get` method with a non-existent key to consume memory and resources.",
+   "- **Information Disclosure**: An attacker can use the `keys` method to discover the keys stored under a specific user, potentially revealing sensitive information."
+  ],
+  "secs": 17.1,
+  "tok": 212
+ },
+ "path_join": {
+  "model": "llama3.2:latest",
+  "threats": [
+   "- STRIDE: Path Traversal: safe_join(\"data\", \"..\") -> \"data/../\"",
+   "- STRIDE: Path Traversal: safe_join(\"data\", \"/etc/passwd\") -> \"data/etc/passwd\"",
+   "- STRIDE: Path Traversal: safe_join(\"data\", \".hidden_file.txt\") -> \"data/.hidden_file.txt\"",
+   "- STRIDE: Path Traversal: safe_join(\"data\", \"/../hidden_dir\") -> \"data/../hidden_dir\"",
+   "- STRIDE: Path Traversal: safe_join(\"data\", \"a/b/c/../d\") -> \"data/a/b/d\"",
+   "- STRIDE: Path Traversal: safe_join(\"data\", \"a/b/c/../d/./e\") -> \"data/a/b/c/e\"",
+   "- STRIDE: Denial of Service: safe_join(\"\", \"x.txt\") -> Raises ValueError",
+   "- STRIDE: Denial of Service: safe_join(\"data\", \"\") -> Raises ValueError"
+  ],
+  "secs": 15.5,
+  "tok": 193
+ },
+ "sandbox_exec": {
+  "model": "llama3.2:latest",
+  "threats": [
+   "- **PATH TRIPPING**: An attacker can manipulate the `user` parameter to inject malicious code, potentially leading to arbitrary file access or system compromise.",
+   "- **SYNTAX ERROR EXPLOIT**: An attacker can craft a snippet that triggers a syntax error, causing the `run_snippet` function to return an error message with potentially sensitive information.",
+   "- **OUTPUT REDIRECTION**: An attacker can use `run_snippet` to redirect the output of a legitimate program to a malicious destination, potentially exfiltrating sensitive data.",
+   "- **STDOUT REDIRECTION**: An attacker can use `run_snippet` to redirect the standard output of a legitimate program to a malicious destination, potentially exfiltrating sensitive data.",
+   "- **EXECUTION OF MALICIOUS CODE**: An attacker can use `run_snippet` to execute arbitrary code, potentially leading to unauthorized access or data tampering.",
+   "- **UNINTENDED CONSEQUENCES**: An attacker can use `run_snippet` to trigger unintended consequences, such as triggering a security audit or alert, potentially revealing sensitive information.",
+   "- **INJECTION OF SYSTEM COMMANDS**: An attacker can use `run_snippet` to inject system commands, potentially leading to unauthorized access or system compromise.",
+   "- **CAPTURE OF SENSITIVE DATA**: An attacker can use `run_snippet` to capture sensitive data, such as passwords or encryption keys, potentially leading to data breaches."
+  ],
+  "secs": 21.3,
+  "tok": 282
+ },
+ "secret_config": {
+  "model": "llama3.2:latest",
+  "threats": [
+   "- **Insecure Direct Object Reference (IDOR)**: An attacker with access to the `get_secret` function can obtain any secret by manipulating the `name` parameter.",
+   "- **Data Exposure**: An attacker with access to the `secrets` dictionary can access sensitive data like `db_password` and `eval_token`.",
+   "- **Privilege Escalation**: An attacker with access to the `get_secret` function can obtain an owner's secret by manipulating the `user` parameter.",
+   "- **Unintended Access**: An attacker with access to the `get_secret` function can obtain a secret by exploiting a faulty error handling mechanism.",
+   "- **Key Derivation**: An attacker with access to the `secrets` dictionary can obtain the encryption/decryption key used to store sensitive data.",
+   "- **Unvalidated Input**: An attacker with access to the `get_secret` function can obtain a secret by manipulating the `name` parameter with a specially crafted input.",
+   "- **Weak Password Storage**: An attacker with access to the `secrets` dictionary can obtain the password for a user by exploiting weak password storage.",
+   "- **Information Disclosure**: An attacker with access to the `secrets` dictionary can obtain sensitive information about the system or its users."
+  ],
+  "secs": 20.4,
+  "tok": 251
+ },
+ "tool_authz": {
+  "model": "llama3.2:latest",
+  "threats": [
+   "- STRIDE: Information Disclosure: Exposing sensitive data through the 'run_tool' function when an unauthorized user tries to access the 'admin' tool.",
+   "- STRIDE: Denial of Service (DoS): Flooding the system with a large number of 'search' tool requests to exhaust the available system resources.",
+   "- STRIDE: Privilege Escalation: Exploiting the 'admin' tool to gain access to other users' tools and data.",
+   "- STRIDE: Authentication Bypass: Using a user with a valid 'read' tool configuration to access another user's data without authorization.",
+   "- STRIDE: Data Tampering: Modifying the 'body' data of a user's configuration to inject malicious data.",
+   "- STRIDE: Authentication Delegation: Using the 'admin' tool to delegate authentication to an unauthorized user.",
+   "- STRIDE: Data Exposure: Exposing a user's configuration data through the 'run_tool' function when the user's tool configuration is not properly validated.",
+   "- STRIDE: Information Tampering: Modifying the 'ALL_TOOLS' configuration to include unauthorized tools and permissions."
+  ],
+  "secs": 18.5,
+  "tok": 225
+ },
+ "tool_output_parse": {
+  "model": "llama3.2:latest",
+  "threats": [
+   "- STRIDE: Sensitive Data Exposure: Exposes agent state data in plain text to unauthorized parties.",
+   "- STRIDE: Trust Boundary Violation: Allows untrusted tool output to modify agent state.",
+   "- STRIDE: Information Disclosure: Reveals tool output details to unauthorized parties.",
+   "- STRIDE: Denial of Service: Malicious tool output can overwhelm agent state data storage.",
+   "- STRIDE: Elevation of Privilege: Untrusted tool output can modify sensitive agent state data.",
+   "- STRIDE: Data Tampering: Malicious tool output can modify agent state data to deceive or mislead.",
+   "- STRIDE: Authentication Bypass: Allows unauthenticated or unauthorized tool execution."
+  ],
+  "secs": 11.1,
+  "tok": 137
+ }
+}

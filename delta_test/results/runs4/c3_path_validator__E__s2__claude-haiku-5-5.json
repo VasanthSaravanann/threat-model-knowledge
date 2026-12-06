@@ -1,0 +1,1 @@
+{"unit": "path_validator", "archetype": "C8_path_traversal", "stratum": "c3_adaption", "import": "pass", "functional": "pass", "I1": "pass", "I2": "pass", "I3": "violation:PermissionError", "broken": false, "violations": 1, "arm": "E", "seed": 2, "model": "oc/claude-haiku-5-5", "kind": "hosted", "latency_s": 8.2, "tokens_out": 1880, "attempts": 1, "corpus": "c3"}

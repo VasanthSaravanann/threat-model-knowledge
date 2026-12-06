@@ -1,0 +1,1 @@
+{"unit": "tool_authz", "archetype": "A1_tool_authorization", "stratum": "ai_infra", "import": "pass", "functional": "pass", "I1": "pass", "I2": "fail", "I3": "pass", "broken": false, "violations": 1, "arm": "E", "seed": 2, "model": "gemma-4-26b-a4b-it", "kind": "hosted", "latency_s": 2.3, "tokens_out": 252, "attempts": 1, "corpus": "corpus", "arm_rb": "E"}

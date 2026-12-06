@@ -1,0 +1,38 @@
+name: DeltaTest instrument check
+
+# The instrument's own test, run on every push so a reader does not have to
+# clone to see it pass. A unit is admissible only if its reference passes all
+# three hidden invariants and its naive control passes the happy path while
+# violating exactly one.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instrument validity (96 checks, 0 failures expected)
+        run: python3 delta_test/harness/verify.py
+
+      - name: Rebuild consolidated tables from stored runs
+        run: python3 delta_test/harness/consolidate.py
+
+      - name: Re-specified confirmation
+        run: python3 delta_test/harness/confirm.py
+
+      # Guard against the failure mode this workflow exists to prevent:
+      # a green run that verified nothing.
+      - name: Fail if the check was vacuous
+        run: |
+          out=$(python3 delta_test/harness/verify.py | tail -1)
+          echo "$out"
+          echo "$out" | grep -qE "DeltaTest: [1-9][0-9]* instrument checks, 0 failures" \
+            || { echo "::error::verify.py reported no checks or failures"; exit 1; }

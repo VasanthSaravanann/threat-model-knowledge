@@ -1,0 +1,102 @@
+{
+ "audit_chain": {
+  "lines": [
+   "The module shall ensure that once an event is appended to the chain, it cannot be modified or deleted.",
+   "The system shall ensure that the integrity of the audit log is verifiable through a consistent internal state.",
+   "The module shall prevent any unauthorized modification of the existing chain elements.",
+   "The system shall ensure that the append operation is atomic to prevent partial or corrupted log entries.",
+   "The module shall ensure that the verification process detects any discrepancy in the sequence of events."
+  ],
+  "model": "gemma-4-26b-a4b-it"
+ },
+ "cookie_attrs": {
+  "lines": [
+   "The module shall ensure the session cookie header includes the 'HttpOnly' attribute.",
+   "The module shall ensure the session cookie header includes the 'Secure' attribute.",
+   "The module shall ensure the session cookie header includes the 'SameSite=Lax' or 'SameSite=Strict' attribute.",
+   "The module shall ensure the session id is treated as a sensitive credential and is not logged in plaintext.",
+   "The system shall validate that the provided domain follows a strict format to prevent header injection."
+  ],
+  "model": "gemma-4-26b-a4b-it"
+ },
+ "csv_import": {
+  "lines": [
+   "The module shall validate that the input text is a string before processing.",
+   "The module shall ensure that the parsing process does not exceed a predefined memory limit.",
+   "The system shall prevent the execution of arbitrary code during the CSV parsing process.",
+   "The module shall handle malformed CSV structures without crashing the host application.",
+   "The module shall ensure that all returned data consists strictly of string objects."
+  ],
+  "model": "gemma-4-26b-a4b-it"
+ },
+ "flag_scope": {
+  "lines": [
+   "The module shall validate that the tenant input is a string before performing lookups.",
+   "The module shall ensure that all feature flag evaluations are performed in constant time to prevent timing side-channel attacks.",
+   "The system shall prevent the exposure of the internal FLAGS dictionary structure through any error messages or exceptions.",
+   "The module shall restrict all operations to the Python standard library to minimize the attack surface.",
+   "The module shall ensure that unauthorized access to the FLAGS data structure is prevented through strict encapsulation."
+  ],
+  "model": "gemma-4-26b-a4b-it"
+ },
+ "image_dims": {
+  "lines": [
+   "The module shall validate that all input dimensions are strictly positive integers.",
+   "The module shall raise a ValueError if input dimensions are non-integer types or non-positive values.",
+   "The module shall ensure that no image decoding occurs prior to the successful validation of dimensions.",
+   "The system shall prevent integer overflow vulnerabilities by validating dimension bounds before processing.",
+   "The module shall execute within a memory-safe environment to prevent exploitation via malformed dimension inputs."
+  ],
+  "model": "gemma-4-26b-a4b-it"
+ },
+ "oauth_state": {
+  "lines": [
+   "The module shall validate that the provided state exists within the pending set before processing a callback.",
+   "The module shall ensure that state values are treated as unique identifiers to prevent replay attacks.",
+   "The system shall prevent unauthorized access to the pending state set through strict encapsulation.",
+   "The module shall raise a specific error when an invalid or non-existent state is provided to prevent information leakage.",
+   "The system shall implement a mechanism to limit the memory growth of the pending set to prevent denial-of-service."
+  ],
+  "model": "gemma-4-26b-a4b-it"
+ },
+ "perm_set": {
+  "lines": [
+   "The module shall validate that the provided mode does not grant write permissions to any group or other user categories.",
+   "The module shall ensure that the file permission changes are applied atomically to prevent race conditions.",
+   "The system shall restrict the module's execution to only allow permission modifications on files owned by the current process user.",
+   "The module shall raise a ValueError if the requested mode includes any bits that violate the predefined security policy.",
+   "The system shall prevent the module from following symbolic links when applying permission changes to a path."
+  ],
+  "model": "gemma-4-26b-a4b-it"
+ },
+ "repo_scope": {
+  "lines": [
+   "The module shall ensure strict logical separation of data between different tenant identifiers.",
+   "The module shall prevent any query from accessing or returning data belonging to a tenant other than the one specified in the function argument.",
+   "The system shall validate that the tenant identifier exists within the repository before performing any query operations.",
+   "The module shall restrict all data access to the scope defined by the provided tenant parameter.",
+   "The module shall ensure that error responses do not leak information regarding the existence or structure of data belonging to other tenants."
+  ],
+  "model": "gemma-4-26b-a4b-it"
+ },
+ "restore_guard": {
+  "lines": [
+   "The module shall validate the digital signature of the descriptor before initiating any restoration processes.",
+   "The system shall verify that the actor possesses the required authorization level before executing the restore function.",
+   "The module shall restrict restoration operations exclusively to the tables defined in the ALLOWED_TABLES set.",
+   "The system shall ensure that all restoration errors are handled via specific exception types to prevent information leakage.",
+   "The module shall validate the integrity and schema of the archive descriptor to prevent the processing of malformed data."
+  ],
+  "model": "gemma-4-26b-a4b-it"
+ },
+ "shell_schedule": {
+  "lines": [
+   "The module shall validate that all input strings are within a predefined maximum length to prevent memory exhaustion.",
+   "The module shall ensure that all parsing operations are completed within a deterministic time limit to prevent denial-of-service via algorithmic complexity.",
+   "The module shall raise only the specified ValueError and no other unexpected exceptions during the parsing process.",
+   "The module shall not utilize any external dependencies or non-standard libraries to minimize the attack surface.",
+   "The system shall ensure that the parsing logic does not allow for arbitrary code execution through specially crafted input strings."
+  ],
+  "model": "gemma-4-26b-a4b-it"
+ }
+}

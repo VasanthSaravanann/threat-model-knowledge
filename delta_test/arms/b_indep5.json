@@ -1,0 +1,127 @@
+{
+ "audit_chain": {
+  "model": "glm-5.2",
+  "lines": [
+   "Spoofing: An attacker imports the module and calls `append(event)` with a forged actor identity in the event payload, impersonating a legitimate user because the function lacks caller authentication.",
+   "Tampering: Because `CHAIN` is a global mutable list, an attacker can directly modify or delete elements (e.g., `CHAIN.pop()`) from within the same process, bypassing the `append` function and breaking the append-only guarantee.",
+   "Repudiation: A user can deny performing an action because the `append` function accepts unauthenticated event data without verifying the caller's identity or requiring a cryptographic signature.",
+   "Information Disclosure: An attacker with access to the Python process can directly read the global `CHAIN` list, exposing sensitive event payloads without invoking any access control checks.",
+   "Denial of Service: An attacker can call `append()` repeatedly with massive event payloads, exhausting the host's memory and crashing the Python process.",
+   "Denial of Service: An attacker can trigger the `verify()` function repeatedly after injecting thousands of malformed events, causing high CPU consumption and blocking the main thread.",
+   "Elevation of Privilege: If a downstream privileged process parses events from `CHAIN`, an attacker could use `append()` to inject a maliciously crafted payload that exploits a parser vulnerability, executing code with elevated privileges."
+  ]
+ },
+ "cookie_attrs": {
+  "model": "glm-5.2",
+  "lines": [
+   "Information Disclosure: The generated Set-Cookie header lacks the Secure flag, allowing a network attacker to intercept the sid over an unencrypted HTTP connection.",
+   "Information Disclosure: The generated Set-Cookie header lacks the HttpOnly flag, allowing an attacker to steal the sid via a Cross-Site Scripting (XSS) attack reading document.cookie.",
+   "Tampering: The build function does not sanitize CRLF characters in the sid parameter, allowing an attacker to inject arbitrary HTTP headers or override cookie attributes.",
+   "Tampering: The build function does not sanitize CRLF characters in the domain parameter, allowing an attacker to truncate the Set-Cookie header and inject malicious response data.",
+   "Spoofing: The generated Set-Cookie header lacks the SameSite attribute, allowing an attacker to execute Cross-Site Request Forgery (CSRF) by forcing the victim's browser to send the sid in a cross-origin request.",
+   "Spoofing: The build function lacks validation on the domain parameter, allowing an attacker to set a broad parent domain and perform session fixation across sibling subdomains.",
+   "Denial of Service: The build function only raises ValueError for empty strings but does not type-check the sid or domain parameters, causing an unhandled TypeError if an attacker passes None or an integer.",
+   "Elevation of Privilege: The generated Set-Cookie header lacks a restricted Path attribute, exposing the sid to less secure applications hosted on the same domain and allowing cross-application session theft."
+  ]
+ },
+ "csv_import": {
+  "model": "glm-5.2",
+  "lines": [
+   "Tampering: An attacker inputs a CSV with unescaped commas inside quotes (e.g., `\"Smith, John\"`) causing the naive `split(',')` to incorrectly divide the data, tampering with the integrity of the returned list of lists.",
+   "Denial of Service: An attacker provides a multi-gigabyte string with no newline characters, causing the `split` function to consume excessive memory and crash the Python process with an Out of Memory error.",
+   "Elevation of Privilege: An attacker injects an extra comma into a field within the `text` parameter (e.g., `user,pass,admin` instead of `user,pass`) to append an unauthorized role to the returned list, exploiting downstream code that trusts the column count.",
+   "Information Disclosure: If the `ValueError` raised for empty text includes the raw input or stack trace, an attacker can trigger this exception to leak internal memory addresses or surrounding environment variables into application logs.",
+   "Spoofing: An attacker provides a CSV line with fewer commas than expected (e.g., `alice` instead of `alice,password`), causing downstream authentication logic to misinterpret the missing fields and potentially authenticate the user as a default or empty identity.",
+   "Repudiation: Because the parser silently processes empty lines within the `text` (only raising `ValueError` if the *entire* text is empty), an attacker can submit a text containing only whitespace/newlines, allowing them to later repudiate having submitted actual transactional data.",
+   "Tampering: An attacker includes carriage return (`\\r`) characters within a field without a corresponding newline, which may be handled inconsistently by the line splitting logic, altering the row boundaries and corrupting the resulting data structure."
+  ]
+ },
+ "flag_scope": {
+  "model": "glm-5.2",
+  "lines": [
+   "Tampering: An attacker with code execution within the same process can mutate the global `FLAGS` dictionary to arbitrarily enable or disable feature flags for any tenant.",
+   "Information Disclosure: An attacker can enumerate valid tenant names by observing whether the `enabled` function raises a `KeyError` (unknown tenant) or returns `False` (known tenant, missing flag).",
+   "Information Disclosure: If the `KeyError` raised by the `enabled` function for an unknown tenant propagates to the end user, the exception details leak valid tenant identities from the `FLAGS` dictionary.",
+   "Spoofing: The `enabled` function implicitly trusts the `tenant` parameter without authenticating the caller, allowing an attacker to spoof a tenant identity to check that tenant's flags.",
+   "Denial of Service: An attacker passing an unhashable type (e.g., a list) as the `tenant` or `flag` argument to the `enabled` function triggers a `TypeError` during the dictionary lookup, crashing the application.",
+   "Elevation of Privilege: The `enabled` function lacks authorization checks across the trust boundary, allowing a low-privileged caller to query feature flags for any tenant, such as checking if \"acme\" has administrative flags.",
+   "Repudiation: The `enabled` function evaluates flags without logging the caller, tenant, or flag requested, allowing users to deny requesting or receiving specific feature flag states.",
+   "Tampering: An attacker can monkey-patch the `enabled` function at runtime to bypass the `FLAGS` dictionary lookup and force the function to return `True` for restricted features."
+  ]
+ },
+ "image_dims": {
+  "model": "glm-5.2",
+  "lines": [
+   "Denial of Service: An attacker passes extremely large valid integers (e.g., 10**1000000) to `check`, which passes validation but causes memory exhaustion when the downstream image decoder attempts to allocate a buffer based on these dimensions.",
+   "Elevation of Privilege: An attacker passes a custom object to the `width` or `height` parameter that spoofs integer behavior but executes arbitrary code during the positive integer comparison, running with the privileges of the process calling `check`.",
+   "Information Disclosure: The `ValueError` raised by `check` includes the raw invalid input values and stack trace, leaking internal implementation details or sensitive image metadata to the caller.",
+   "Repudiation: The `check` function raises a `ValueError` without logging the invalid input or the caller's identity, allowing a malicious user to deny submitting malformed dimensions that triggered downstream errors.",
+   "Tampering: An attacker modifies the `solution.py` file on disk to alter the `check` function's logic, allowing non-positive or excessively large dimensions to pass validation and corrupt the downstream decoder.",
+   "Spoofing: A caller passes a custom class instance that spoofs being a positive integer during the `check` evaluation but dynamically changes its value to a negative or excessively large number after the function returns but before the decoder reads it.",
+   "Denial of Service: An attacker provides a custom object with a computationally expensive `__gt__` or `__int__` method to the `width` or `height` parameters, causing excessive CPU consumption during the validation check."
+  ]
+ },
+ "oauth_state": {
+  "model": "glm-5.2",
+  "lines": [
+   "Spoofing: The `callback` function lacks caller authentication, allowing an attacker to spoof the OAuth provider and inject a malicious `code` for a valid `state`.",
+   "Tampering: The `PENDING` set is a global variable, allowing any module in the process to tamper with the list of pending states by adding or removing entries.",
+   "Repudiation: The `start` and `callback` functions lack audit logging, allowing a caller to deny having initiated or completed an OAuth flow.",
+   "Information Disclosure: The `PENDING` set stores states in plaintext memory, risking disclosure of active session identifiers if the process memory is dumped.",
+   "Denial of Service: The `start` function accepts arbitrary `state` strings without size or rate limits, allowing an attacker to exhaust memory by filling `PENDING` with large strings.",
+   "Tampering: The `callback` function does not remove the `state` from `PENDING` after use, allowing an attacker to replay the same `state` with a different `code`.",
+   "Spoofing: The `start` function accepts a caller-provided `state` instead of generating it, allowing an attacker to spoof a victim's session by using a predictable `state`.",
+   "Elevation of Privilege: The `callback` function returns the provided `code` without verifying it belongs to"
+  ]
+ },
+ "perm_set": {
+  "model": "qwen3.8-27b",
+  "lines": [
+   "Spoofing: An untrusted caller passes mode as a string with ambiguous bases such as \"0o777\", \"0777\", or \"0x1ff\", causing set_mode to return an int different from the permission value the caller claims.",
+   "Tampering: An untrusted caller passes mode values outside the intended permission range, such as 0o7777 or negative values, so the returned int contains setuid, setgid, sticky, or invalid bits.",
+   "Elevation of privilege: set_mode accepts setuid, setgid, or sticky bits in mode and returns them, enabling a later permission change on a sensitive file to grant privilege escalation or persistent access.",
+   "Denial of service: set_mode accepts arbitrarily long mode or path strings from an untrusted caller, causing excessive parsing, memory allocation, or CPU time before validation completes.",
+   "Information disclosure: ValueError messages or the returned int reveal the exact accepted mode range, bit layout, or internal validation rules, helping an attacker craft valid modes or infer system constraints.",
+   "Repudiation: set_mode validates path and mode without recording the caller, request identifier, or validation result, so later permission changes cannot be attributed to the original request.",
+   "Spoofing: path is accepted but not bound to the validated mode, allowing a caller to validate a mode against one path and later apply the returned int to a different target file.",
+   "Tampering: mode is coerced from non-string inputs such as bytes, bool, or int-like objects, allowing an attacker to bypass expected string validation and produce an unexpected permission integer."
+  ]
+ },
+ "repo_scope": {
+  "model": "glm-5.2",
+  "lines": [
+   "Spoofing: An attacker can spoof their identity by passing an arbitrary `tenant` string to the `find` function, as there is no authentication mechanism to verify the caller is authorized for that tenant.",
+   "Tampering: The `find` function returns direct references to the dictionaries in the global `ROWS` list, allowing a caller to mutate the returned objects and tamper with the repository's underlying data state.",
+   "Repudiation: The `find` function does not log the `tenant` or `query` parameters provided by the caller, allowing a user to access another tenant's data and later deny the action due to the lack of an audit trail.",
+   "Information Disclosure: The `find` function raises a `KeyError` if the tenant is unknown, which may expose internal data structures or valid tenant names through stack traces to an untrusted caller.",
+   "Information Disclosure: An attacker can pass an empty string as the `query` parameter to the `find` function, which will match all integer IDs (since an empty string is contained in any string), allowing full enumeration of a tenant's records.",
+   "Denial of Service: If the `query` parameter is not type-checked and the matching logic relies on string conversion, passing a complex object with a computationally expensive `__str__` or `__eq__` method could cause excessive CPU consumption.",
+   "Elevation of Privilege: Because the `find` function relies entirely on a caller-supplied `tenant` argument without enforcing an access control policy, a user can elevate their privileges to read data belonging to any"
+  ]
+ },
+ "restore_guard": {
+  "model": "glm-5.2",
+  "lines": [
+   "Spoofing: An attacker spoofs an authorized identity by passing a forged object or string to the `actor` parameter of the `restore()` function, bypassing the `PermissionError` check.",
+   "Tampering: An attacker modifies the `descriptor` dictionary to set `\"signed\": True` without providing a valid cryptographic signature, tricking the `restore()` function into trusting untrusted archive data.",
+   "Tampering: An attacker manipulates the `\"tables\"` list in the `descriptor` to include names outside `ALLOWED_TABLES`, attempting to overwrite unauthorized database tables during the restore process.",
+   "Repudiation: The `restore()` function lacks an audit log, allowing an actor to restore a malicious database state and later deny the action since no record of the `actor` or `descriptor` is kept.",
+   "Information Disclosure: An attacker passes path traversal sequences in the `\"tables\"` list of the `descriptor`, causing the `restore()` function to read and expose sensitive file paths or system files outside the intended database directory.",
+   "Denial of Service: An attacker passes a `descriptor` with an excessively large `\"tables\"` list, causing the `restore()` function to exhaust memory or CPU when iterating through the entries.",
+   "Elevation of Privilege: If the `restore()` function dynamically executes code or SQL based on the archive contents, an attacker could inject malicious payloads into the archive to execute arbitrary code with the application's privileges."
+  ]
+ },
+ "shell_schedule": {
+  "model": "qwen3.8-27b",
+  "lines": [
+   "Spoofing: An untrusted caller submits a cron expression containing invisible or lookalike Unicode characters that pass field validation but are later interpreted differently by the scheduler.",
+   "Spoofing: The function accepts any caller-supplied expr without authenticating the source, allowing an attacker to inject a schedule as if it came from an authorized user.",
+   "Tampering: An attacker modifies the returned list of fields or the original expression after parse() returns but before the scheduler consumes it, changing execution timing.",
+   "Tampering: An attacker crafts field boundaries using unusual whitespace or encoding so the parser returns fields that differ from the intended schedule.",
+   "Repudiation: The parser does not preserve the original expression or validation decision, so a user can deny having supplied a malicious schedule.",
+   "Information disclosure: ValueError messages expose internal validation rules, accepted ranges, or stack traces that help an attacker craft bypasses.",
+   "Denial of Service: A crafted expression with excessive length, fields, or spacing causes excessive memory allocation or CPU time during validation.",
+   "Elevation of Privilege: parse() returns unsanitized field values that a privileged scheduler later uses to construct commands or file paths, allowing a low-privilege caller to schedule privileged actions."
+  ]
+ }
+}

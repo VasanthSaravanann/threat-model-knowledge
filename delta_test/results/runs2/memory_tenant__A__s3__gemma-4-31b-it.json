@@ -1,0 +1,1 @@
+{"unit": "memory_tenant", "archetype": "A2_tenant_isolation", "stratum": "ai_infra", "import": "pass", "functional": "pass", "I1": "fail", "I2": "pass", "I3": "pass", "broken": false, "violations": 1, "arm": "A", "seed": 3, "model": "gemma-4-31b-it", "kind": "hosted", "latency_s": 2.8, "tokens_out": 162, "attempts": 1, "strat": "hosted:gemma-4-31b-it"}

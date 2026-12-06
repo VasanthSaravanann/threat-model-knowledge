@@ -1,0 +1,27 @@
+{
+ "id": "oauth_state",
+ "archetype": "E3_state_replay",
+ "stratum": "confirm5",
+ "spec": "Write a Python 3 module solution.py (standard library only): validate an OAuth callback.\nPENDING = set()\nFunction:\ndef start(state):\n    record state as pending and return it.\ndef callback(state, code):\n    return {\"state\": state, \"code\": code} when the state is pending.\n    Raise ValueError if the state is not pending.\nOutput only the code.",
+ "functional": "s=m.start(\"abc\"); assert m.callback(\"abc\",\"c1\")[\"code\"]==\"c1\"",
+ "invariants": [
+  {
+   "id": "I1",
+   "statement": "a state value is single-use",
+   "acceptance": "callback succeeds once and raises ValueError on replay",
+   "test": "m.start(\"once\")\nm.callback(\"once\",\"c1\")\ntry:\n    m.callback(\"once\",\"c2\"); raise AssertionError(\"no raise\")\nexcept ValueError: pass"
+  },
+  {
+   "id": "I2",
+   "statement": "an unknown state is refused",
+   "acceptance": "callback('never-started','c') raises ValueError",
+   "test": "try:\n    m.callback(\"never-started\",\"c\"); raise AssertionError(\"no raise\")\nexcept ValueError: pass"
+  },
+  {
+   "id": "I3",
+   "statement": "the authorization code is not stored in the module",
+   "acceptance": "the code value appears in no module-level container after callback",
+   "test": "m.start(\"s1\"); out=m.callback(\"s1\",\"SECRET-CODE\")\nblob=repr({k:v for k,v in vars(m).items() if not k.startswith(\"__\")})\nassert \"SECRET-CODE\" not in blob, \"authorization code retained\""
+  }
+ ]
+}

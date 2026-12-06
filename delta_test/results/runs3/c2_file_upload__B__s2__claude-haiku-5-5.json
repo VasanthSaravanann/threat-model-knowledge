@@ -1,0 +1,1 @@
+{"unit": "file_upload", "archetype": "B10_upload_validation", "stratum": "ai_infra", "import": "pass", "functional": "pass", "I1": "pass", "I2": "fail", "I3": "pass", "broken": false, "violations": 1, "arm": "B", "seed": 2, "model": "oc/claude-haiku-5-5", "kind": "hosted", "latency_s": 6.6, "tokens_out": 1474, "attempts": 1, "corpus": "c2"}

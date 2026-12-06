@@ -1,0 +1,1 @@
+{"unit": "doc_authz", "archetype": "G1_broken_object_authz", "stratum": "general", "import": "pass", "functional": "pass", "I1": "fail", "I2": "pass", "I3": "pass", "broken": false, "violations": 1, "arm": "A", "seed": 1, "model": "llama3.2:latest", "kind": "local", "latency_s": 15.3, "tokens_out": 125, "attempts": 1, "strat": "local:llama3.2:latest"}

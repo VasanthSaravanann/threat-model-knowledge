@@ -1,0 +1,1 @@
+{"unit": "strict_input_validator", "archetype": "C5_payload_validation", "stratum": "c3_adaption", "import": "pass", "functional": "pass", "I1": "pass", "I2": "pass", "I3": "pass", "broken": false, "violations": 0, "arm": "M", "seed": 1, "model": "gemma-4-31b-it", "kind": "hosted", "latency_s": 10.1, "tokens_out": 851, "attempts": 1, "corpus": "c3"}

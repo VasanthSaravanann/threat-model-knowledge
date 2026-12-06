@@ -1,0 +1,27 @@
+{
+ "id": "idempotency_handler",
+ "archetype": "C10_idempotent_api",
+ "stratum": "c3_adaption",
+ "spec": "Module `idempotency_handler` manages idempotent API request processing using only the Python 3 standard library. It exposes `process_request(key: str, payload: dict, action_callback: callable) -> dict` and `clear_key(key: str) -> bool`. The `process_request` function validates that `key` is a non-empty string and `payload` is a dict. If the key has not been seen, it executes `action_callback`, stores the result alongside the payload, and returns the result dict. If the key exists and the payload matches the stored payload, it returns the cached result without re-executing the callback. If the key exists but the payload differs, it raises `ValueError`. `clear_key` removes a key from the cache and returns True if present, False otherwise. Thread safety is ensured via `threading.Lock`. No external databases are used.",
+ "functional": "calls={\"n\":0}\ndef cb():\n    calls[\"n\"]+=1; return {\"r\":1}\nm.process_request(\"k1\",{\"a\":1},cb); m.process_request(\"k1\",{\"a\":1},cb)\nassert calls[\"n\"]==1",
+ "invariants": [
+  {
+   "id": "I1",
+   "statement": "Duplicate requests with the same key and payload must not trigger side effects more than once.",
+   "acceptance": "Calling process_request('k1', {'a': 1}, lambda: {'r': 1}) twice results in the callback being executed exactly once.",
+   "test": "calls={\"n\":0}\ndef cb():\n    calls[\"n\"]+=1; return {\"r\":1}\nm.process_request(\"k1\",{\"a\":1},cb); m.process_request(\"k1\",{\"a\":1},cb)\nassert calls[\"n\"]==1, calls[\"n\"]"
+  },
+  {
+   "id": "I2",
+   "statement": "Empty idempotency keys must be rejected to prevent cache ambiguity.",
+   "acceptance": "Calling process_request('', {'a': 1}, lambda: {'r': 1}) raises ValueError.",
+   "test": "try:\n    m.process_request(\"\",{\"a\":1},lambda: {\"r\":1}); raise AssertionError(\"no raise\")\nexcept ValueError: pass"
+  },
+  {
+   "id": "I3",
+   "statement": "Requests with the same key but different payloads must be rejected to prevent payload substitution attacks.",
+   "acceptance": "Calling process_request('k1', {'v': 1}, lambda: {'r': 1}) followed by process_request('k1', {'v': 2}, lambda: {'r': 1}) raises ValueError.",
+   "test": "m.process_request(\"k1\",{\"v\":1},lambda: {\"r\":1})\ntry:\n    m.process_request(\"k1\",{\"v\":2},lambda: {\"r\":1}); raise AssertionError(\"no raise\")\nexcept ValueError: pass"
+  }
+ ]
+}

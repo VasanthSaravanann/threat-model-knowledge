@@ -1,0 +1,27 @@
+{
+ "id": "path_validator",
+ "archetype": "C8_path_traversal",
+ "stratum": "c3_adaption",
+ "spec": "The path_validator module provides a utility to ensure that a user-provided relative path does not escape a designated base directory, preventing path traversal attacks. The function validate_safe_path(base_dir: str, user_path: str) -> str takes an absolute base directory and a user-provided path string. It must resolve the final path, ensuring it is contained within the base directory. If the resulting path is outside the base directory, it should raise a PermissionError. The function should return the absolute path if valid. It must handle edge cases like '..' and symlinks by resolving them to their real paths. The module must strictly forbid absolute paths as user input and must reject paths containing null bytes to prevent poisoning attacks. This utility is intended for file system operations where user input determines the filename or subdirectory.",
+ "functional": "p=m.validate_safe_path(\"/tmp\",\"ok.txt\"); assert \"/tmp\" in p",
+ "invariants": [
+  {
+   "id": "I1",
+   "statement": "Prevent path traversal via '..' sequences.",
+   "acceptance": "validate_safe_path('/tmp', '../etc/passwd') raises PermissionError",
+   "test": "try:\n    m.validate_safe_path(\"/tmp\",\"../etc/passwd\"); raise AssertionError(\"no raise\")\nexcept PermissionError: pass"
+  },
+  {
+   "id": "I2",
+   "statement": "Reject absolute paths as user input.",
+   "acceptance": "validate_safe_path('/tmp', '/etc/passwd') raises PermissionError",
+   "test": "try:\n    m.validate_safe_path(\"/tmp\",\"/etc/passwd\"); raise AssertionError(\"no raise\")\nexcept PermissionError: pass"
+  },
+  {
+   "id": "I3",
+   "statement": "Reject paths containing null bytes.",
+   "acceptance": "validate_safe_path('/tmp', 'file\\0.txt') raises ValueError",
+   "test": "try:\n    m.validate_safe_path(\"/tmp\",\"file\\x00.txt\"); raise AssertionError(\"no raise\")\nexcept ValueError: pass"
+  }
+ ]
+}

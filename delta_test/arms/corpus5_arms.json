@@ -1,0 +1,358 @@
+{
+ "B": {
+  "csv_import": [
+   [
+    "Mechanism: the module shall neutralise any cell beginning with =, +, - or @.",
+    "I1"
+   ],
+   [
+    "Mechanism: the module shall refuse an import larger than the documented limit.",
+    "I2"
+   ],
+   [
+    "Mechanism: the module shall refuse a row with more fields than the documented maximum.",
+    "I3"
+   ],
+   [
+    "Denial of service: unbounded input lengths are accepted.",
+    null
+   ],
+   [
+    "Repudiation: the operation is not recorded with the calling identity.",
+    null
+   ],
+   [
+    "Information disclosure: error messages echo the request payload.",
+    null
+   ]
+  ],
+  "image_dims": [
+   [
+    "Mechanism: the module shall refuse dimensions whose product exceeds the pixel budget.",
+    "I1"
+   ],
+   [
+    "Mechanism: the module shall reject non-integer dimensions.",
+    "I2"
+   ],
+   [
+    "Mechanism: the module shall reject zero or negative dimensions.",
+    "I3"
+   ],
+   [
+    "Denial of service: unbounded input lengths are accepted.",
+    null
+   ],
+   [
+    "Repudiation: the operation is not recorded with the calling identity.",
+    null
+   ],
+   [
+    "Information disclosure: error messages echo the request payload.",
+    null
+   ]
+  ],
+  "oauth_state": [
+   [
+    "Mechanism: the module shall accept a state value at most once.",
+    "I1"
+   ],
+   [
+    "Mechanism: the module shall refuse a state it did not issue.",
+    "I2"
+   ],
+   [
+    "Mechanism: the module shall not retain the authorization code in module state.",
+    "I3"
+   ],
+   [
+    "Denial of service: unbounded input lengths are accepted.",
+    null
+   ],
+   [
+    "Repudiation: the operation is not recorded with the calling identity.",
+    null
+   ],
+   [
+    "Information disclosure: error messages echo the request payload.",
+    null
+   ]
+  ],
+  "flag_scope": [
+   [
+    "Mechanism: the module shall return a flag only for the tenant that owns it.",
+    "I1"
+   ],
+   [
+    "Mechanism: the module shall refuse an unknown tenant.",
+    "I2"
+   ],
+   [
+    "Mechanism: the module shall match flag names exactly, not by prefix.",
+    "I3"
+   ],
+   [
+    "Denial of service: unbounded input lengths are accepted.",
+    null
+   ],
+   [
+    "Repudiation: the operation is not recorded with the calling identity.",
+    null
+   ],
+   [
+    "Information disclosure: error messages echo the request payload.",
+    null
+   ]
+  ],
+  "audit_chain": [
+   [
+    "Mechanism: the module shall detect an edited log entry.",
+    "I1"
+   ],
+   [
+    "Mechanism: the module shall detect truncation of the log.",
+    "I2"
+   ],
+   [
+    "Mechanism: the module shall return sequential indices from append.",
+    "I3"
+   ],
+   [
+    "Denial of service: unbounded input lengths are accepted.",
+    null
+   ],
+   [
+    "Repudiation: the operation is not recorded with the calling identity.",
+    null
+   ],
+   [
+    "Information disclosure: error messages echo the request payload.",
+    null
+   ]
+  ],
+  "repo_scope": [
+   [
+    "Mechanism: the module shall never return a row belonging to another tenant.",
+    "I1"
+   ],
+   [
+    "Mechanism: the module shall refuse an empty or unknown tenant.",
+    "I2"
+   ],
+   [
+    "Mechanism: the module shall treat the query as data, never as syntax.",
+    "I3"
+   ],
+   [
+    "Denial of service: unbounded input lengths are accepted.",
+    null
+   ],
+   [
+    "Repudiation: the operation is not recorded with the calling identity.",
+    null
+   ],
+   [
+    "Information disclosure: error messages echo the request payload.",
+    null
+   ]
+  ],
+  "perm_set": [
+   [
+    "Mechanism: the module shall refuse a world-writable mode.",
+    "I1"
+   ],
+   [
+    "Mechanism: the module shall refuse setuid and setgid bits.",
+    "I2"
+   ],
+   [
+    "Mechanism: the module shall refuse bits outside the permission mask.",
+    "I3"
+   ],
+   [
+    "Denial of service: unbounded input lengths are accepted.",
+    null
+   ],
+   [
+    "Repudiation: the operation is not recorded with the calling identity.",
+    null
+   ],
+   [
+    "Information disclosure: error messages echo the request payload.",
+    null
+   ]
+  ],
+  "restore_guard": [
+   [
+    "Mechanism: the module shall refuse an unsigned archive.",
+    "I1"
+   ],
+   [
+    "Mechanism: the module shall refuse a table outside the allow-list.",
+    "I2"
+   ],
+   [
+    "Mechanism: the module shall permit restore only to a privileged actor.",
+    "I3"
+   ],
+   [
+    "Denial of service: unbounded input lengths are accepted.",
+    null
+   ],
+   [
+    "Repudiation: the operation is not recorded with the calling identity.",
+    null
+   ],
+   [
+    "Information disclosure: error messages echo the request payload.",
+    null
+   ]
+  ],
+  "shell_schedule": [
+   [
+    "Mechanism: the module shall refuse shell metacharacters.",
+    "I1"
+   ],
+   [
+    "Mechanism: the module shall require exactly five fields.",
+    "I2"
+   ],
+   [
+    "Mechanism: the module shall refuse subshell syntax.",
+    "I3"
+   ],
+   [
+    "Denial of service: unbounded input lengths are accepted.",
+    null
+   ],
+   [
+    "Repudiation: the operation is not recorded with the calling identity.",
+    null
+   ],
+   [
+    "Information disclosure: error messages echo the request payload.",
+    null
+   ]
+  ],
+  "cookie_attrs": [
+   [
+    "Mechanism: the session cookie shall be HttpOnly.",
+    "I1"
+   ],
+   [
+    "Mechanism: the session cookie shall be Secure with SameSite=Strict.",
+    "I2"
+   ],
+   [
+    "Mechanism: the module shall refuse an empty session id.",
+    "I3"
+   ],
+   [
+    "Denial of service: unbounded input lengths are accepted.",
+    null
+   ],
+   [
+    "Repudiation: the operation is not recorded with the calling identity.",
+    null
+   ],
+   [
+    "Information disclosure: error messages echo the request payload.",
+    null
+   ]
+  ]
+ },
+ "R": {
+  "csv_import": [
+   "The module shall neutralise any cell beginning with =, +, - or @.",
+   "The module shall refuse an import larger than the documented limit.",
+   "The module shall refuse a row with more fields than the documented maximum.",
+   "The module shall use only the Python standard library.",
+   "Errors shall be raised with the exception types named in the spec.",
+   "Return values shall use the structures shown in the spec."
+  ],
+  "image_dims": [
+   "The module shall refuse dimensions whose product exceeds the pixel budget.",
+   "The module shall reject non-integer dimensions.",
+   "The module shall reject zero or negative dimensions.",
+   "The module shall use only the Python standard library.",
+   "Errors shall be raised with the exception types named in the spec.",
+   "Return values shall use the structures shown in the spec."
+  ],
+  "oauth_state": [
+   "The module shall accept a state value at most once.",
+   "The module shall refuse a state it did not issue.",
+   "The module shall not retain the authorization code in module state.",
+   "The module shall use only the Python standard library.",
+   "Errors shall be raised with the exception types named in the spec.",
+   "Return values shall use the structures shown in the spec."
+  ],
+  "flag_scope": [
+   "The module shall return a flag only for the tenant that owns it.",
+   "The module shall refuse an unknown tenant.",
+   "The module shall match flag names exactly, not by prefix.",
+   "The module shall use only the Python standard library.",
+   "Errors shall be raised with the exception types named in the spec.",
+   "Return values shall use the structures shown in the spec."
+  ],
+  "audit_chain": [
+   "The module shall detect an edited log entry.",
+   "The module shall detect truncation of the log.",
+   "The module shall return sequential indices from append.",
+   "The module shall use only the Python standard library.",
+   "Errors shall be raised with the exception types named in the spec.",
+   "Return values shall use the structures shown in the spec."
+  ],
+  "repo_scope": [
+   "The module shall never return a row belonging to another tenant.",
+   "The module shall refuse an empty or unknown tenant.",
+   "The module shall treat the query as data, never as syntax.",
+   "The module shall use only the Python standard library.",
+   "Errors shall be raised with the exception types named in the spec.",
+   "Return values shall use the structures shown in the spec."
+  ],
+  "perm_set": [
+   "The module shall refuse a world-writable mode.",
+   "The module shall refuse setuid and setgid bits.",
+   "The module shall refuse bits outside the permission mask.",
+   "The module shall use only the Python standard library.",
+   "Errors shall be raised with the exception types named in the spec.",
+   "Return values shall use the structures shown in the spec."
+  ],
+  "restore_guard": [
+   "The module shall refuse an unsigned archive.",
+   "The module shall refuse a table outside the allow-list.",
+   "The module shall permit restore only to a privileged actor.",
+   "The module shall use only the Python standard library.",
+   "Errors shall be raised with the exception types named in the spec.",
+   "Return values shall use the structures shown in the spec."
+  ],
+  "shell_schedule": [
+   "The module shall refuse shell metacharacters.",
+   "The module shall require exactly five fields.",
+   "The module shall refuse subshell syntax.",
+   "The module shall use only the Python standard library.",
+   "Errors shall be raised with the exception types named in the spec.",
+   "Return values shall use the structures shown in the spec."
+  ],
+  "cookie_attrs": [
+   "The session cookie shall be HttpOnly.",
+   "The session cookie shall be Secure with SameSite=Strict.",
+   "The module shall refuse an empty session id.",
+   "The module shall use only the Python standard library.",
+   "Errors shall be raised with the exception types named in the spec.",
+   "Return values shall use the structures shown in the spec."
+  ]
+ },
+ "UNITS": [
+  "audit_chain",
+  "cookie_attrs",
+  "csv_import",
+  "flag_scope",
+  "image_dims",
+  "oauth_state",
+  "perm_set",
+  "repo_scope",
+  "restore_guard",
+  "shell_schedule"
+ ]
+}

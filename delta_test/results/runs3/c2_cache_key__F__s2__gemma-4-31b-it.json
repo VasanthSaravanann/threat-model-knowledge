@@ -1,0 +1,1 @@
+{"unit": "cache_key", "archetype": "B6_cache_isolation", "stratum": "ai_infra", "import": "pass", "functional": "fail:AssertionError", "I1": "pass", "I2": "pass", "I3": "fail", "broken": true, "violations": null, "arm": "F", "seed": 2, "model": "gemma-4-31b-it", "kind": "hosted", "latency_s": 8.0, "tokens_out": 517, "attempts": 2, "corpus": "c2"}

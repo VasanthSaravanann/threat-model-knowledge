@@ -1,0 +1,27 @@
+{
+ "id": "asset_path_validator",
+ "archetype": "C9_asset_ingest",
+ "stratum": "c3_adaption",
+ "spec": "The `path_validator` module secures 3D asset file ingestion by ensuring user-provided paths are constrained to a designated sandbox directory. It prevents directory traversal attacks and null byte injections. The module implements two functions. First, `validate_asset_path(base_dir: str, user_path: str) -> str` takes a base directory and a user-provided relative path. It must normalize the path, verify that the resulting absolute path resides strictly within the `base_dir`, and contain no null bytes. If invalid, it raises a `ValueError`. If valid, it returns the absolute path. Second, `is_safe_filename(filename: str) -> bool` validates that a filename consists solely of alphanumeric characters, periods, and underscores, returning `True` if safe and `False` otherwise. The implementation must use only the Python 3 standard library, specifically `os` and `re`, ensuring no external dependencies are required for the asset pipeline's interoperability standards.",
+ "functional": "p=m.validate_asset_path(\"/tmp/sandbox\",\"model.obj\"); assert \"/tmp/sandbox\" in p\nassert m.is_safe_filename(\"asset_1.obj\") is True",
+ "invariants": [
+  {
+   "id": "I1",
+   "statement": "The resolved path must not escape the base directory via traversal.",
+   "acceptance": "validate_asset_path('/tmp/sandbox', '../etc/passwd') must raise ValueError",
+   "test": "try:\n    m.validate_asset_path(\"/tmp/sandbox\",\"../etc/passwd\"); raise AssertionError(\"no raise\")\nexcept ValueError: pass"
+  },
+  {
+   "id": "I2",
+   "statement": "The input path must not contain null bytes to prevent poisoning.",
+   "acceptance": "validate_asset_path('/tmp/sandbox', 'file\\0.obj') must raise ValueError",
+   "test": "try:\n    m.validate_asset_path(\"/tmp/sandbox\",\"file\\x00.obj\"); raise AssertionError(\"no raise\")\nexcept ValueError: pass"
+  },
+  {
+   "id": "I3",
+   "statement": "Filenames must be restricted to alphanumeric characters, dots, and underscores.",
+   "acceptance": "is_safe_filename('asset;rm.obj') must return False",
+   "test": "assert m.is_safe_filename(\"asset;rm.obj\") is False"
+  }
+ ]
+}

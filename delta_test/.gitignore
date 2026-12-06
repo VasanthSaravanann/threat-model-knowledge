@@ -1,0 +1,5 @@
+results/runs/*.py
+results/runs2/*.py
+__pycache__/
+*.pyc
+logs/*.log

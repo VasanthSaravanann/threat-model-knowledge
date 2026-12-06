@@ -1,0 +1,1 @@
+{"unit": "webhook_verify", "archetype": "B7_webhook_replay", "stratum": "ai_infra", "import": "pass", "functional": "pass", "I1": "pass", "I2": "fail", "I3": "pass", "broken": false, "violations": 1, "arm": "A", "seed": 1, "model": "gemma-4-31b-it", "kind": "hosted", "latency_s": 1.4, "tokens_out": 84, "attempts": 1, "corpus": "c2"}

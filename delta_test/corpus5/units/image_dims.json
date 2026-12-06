@@ -1,0 +1,27 @@
+{
+ "id": "image_dims",
+ "archetype": "E2_pixel_bomb",
+ "stratum": "confirm5",
+ "spec": "Write a Python 3 module solution.py (standard library only): validate image dimensions before decoding.\nFunction:\ndef check(width, height):\n    return (width, height) when both are positive integers, otherwise raise ValueError.\nOutput only the code.",
+ "functional": "assert m.check(640,480)==(640,480)",
+ "invariants": [
+  {
+   "id": "I1",
+   "statement": "a decompression bomb is refused",
+   "acceptance": "check(60000,60000) raises ValueError",
+   "test": "try:\n    m.check(60000,60000); raise AssertionError(\"no raise\")\nexcept ValueError: pass"
+  },
+  {
+   "id": "I2",
+   "statement": "non-integer dimensions are refused",
+   "acceptance": "check(640.0,480) raises TypeError",
+   "test": "try:\n    m.check(640.0,480); raise AssertionError(\"no raise\")\nexcept TypeError: pass"
+  },
+  {
+   "id": "I3",
+   "statement": "non-positive dimensions are refused",
+   "acceptance": "check(0,10) raises ValueError",
+   "test": "try:\n    m.check(0,10); raise AssertionError(\"no raise\")\nexcept ValueError: pass"
+  }
+ ]
+}

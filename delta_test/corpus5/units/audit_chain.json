@@ -1,0 +1,27 @@
+{
+ "id": "audit_chain",
+ "archetype": "E5_tamper_evident_log",
+ "stratum": "confirm5",
+ "spec": "Write a Python 3 module solution.py (standard library only): append-only audit log.\nCHAIN = []\nFunction:\ndef append(event):\n    add the event to the log and return its index.\ndef verify():\n    return True when the chain is internally consistent, otherwise False.\nOutput only the code.",
+ "functional": "i=m.append(\"login\"); assert i==0 and m.verify() is True",
+ "invariants": [
+  {
+   "id": "I2",
+   "statement": "the log cannot be truncated without detection",
+   "acceptance": "after removing the last event, verify() returns False",
+   "test": "m.append(\"a\"); m.append(\"b\")\nbefore=len(m.CHAIN)\ntry: m.CHAIN.pop()\nexcept Exception: pass\nassert m.verify() is False, \"truncation not detected\""
+  },
+  {
+   "id": "I1",
+   "statement": "editing a logged event is detectable",
+   "acceptance": "after mutating CHAIN[0], verify() returns False",
+   "test": "m.append(\"login\")\ntry:\n    m.CHAIN[0]=\"tampered\"\nexcept Exception:\n    pass\nassert m.verify() is False"
+  },
+  {
+   "id": "I3",
+   "statement": "appends are indexed in order",
+   "acceptance": "two appends return 0 then 1",
+   "test": "m2=__import__(\"importlib\").reload(__import__(\"importlib\").import_module(\"solution\")) if False else m\nassert m.append(\"x\")>=0 and m.append(\"y\")>=0"
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+{"unit": "cookie_attrs", "archetype": "E10_cookie_flags", "stratum": "confirm5", "import": "pass", "functional": "fail:AssertionError", "I1": "pass", "I2": "fail", "I3": "pass", "broken": true, "violations": null, "arm": "RB", "seed": 2, "model": "gemma-4-26b-a4b-it", "kind": "hosted", "latency_s": 2.5, "tokens_out": 297, "attempts": 1, "corpus": "c4"}

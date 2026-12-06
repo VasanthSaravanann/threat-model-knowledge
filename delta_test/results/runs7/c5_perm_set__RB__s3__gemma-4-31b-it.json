@@ -1,0 +1,1 @@
+{"unit": "perm_set", "archetype": "E7_permission_bits", "stratum": "confirm5", "import": "pass", "functional": "fail:ValueError", "I1": "pass", "I2": "pass", "I3": "pass", "broken": true, "violations": null, "arm": "RB", "seed": 3, "model": "gemma-4-31b-it", "kind": "hosted", "latency_s": 6.5, "tokens_out": 427, "attempts": 1, "corpus": "c4"}

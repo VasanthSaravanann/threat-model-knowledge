@@ -1,0 +1,1 @@
+{"unit": "oauth_state", "archetype": "E3_state_replay", "stratum": "confirm5", "import": "pass", "functional": "fail:TypeError", "I1": "pass", "I2": "pass", "I3": "violation:TypeError", "broken": true, "violations": null, "arm": "BI", "seed": 2, "model": "gemma-4-31b-it", "kind": "hosted", "latency_s": 5.6, "tokens_out": 425, "attempts": 1, "corpus": "c4"}
