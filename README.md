@@ -4,10 +4,6 @@
 
 Threat models are conventionally evaluated by how much they *resemble* an expert-written list. Whether they change the security of the code written from them has not been measured causally — a 2026 review of 109 sources states that no study makes the comparison. This repository makes it.
 
-**Author:** Vasanth Saravanan · Independent Researcher, Melbourne, Australia
-**Submission:** Threat Intelligence & Threat Modelling Hackathon, Apart Research, December 2026
-**Report:** [`PAPER.pdf`](PAPER.pdf) · [`PAPER.docx`](PAPER.docx) (official template) · source [`PAPER.md`](PAPER.md)
-
 The short answer: **the effect is carried by knowledge of the property being tested.** Only artefacts that already name the property the judge tests reduce violations. A blind threat model — even a precise one, even an independently authored one — is inert; at unmatched prompt length it looked worse than nothing, and that was a length artefact, since retracted.
 
 | arm | what its text encodes | violations (31B / 26B) |
