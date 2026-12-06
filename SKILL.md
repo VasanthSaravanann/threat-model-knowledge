@@ -2642,6 +2642,21 @@ Three claims in the file were corrected by this table: §12.3 item 7 (sentence l
 - Effect: Closes the four brief failures recorded in S-019. The paper is now generated from one source (`PAPER.md`), so the docx and the PDF cannot drift, and the 8-page cap is measurable after every edit rather than estimated.
 - Next: verify the docx itself paginates ≤ 8 body pages in a real word processor, not only in the HTML render; the HTML is a faithful proxy, not the artifact.
 
+### S-027 · 2026-12-06 · Repository audited against its own evidence; six inconsistencies removed — [FIX]
+- Did: Cross-checked every number and path in the pushed repository against the run records, and read the PDF rather than the source for the figures.
+- Result: Six defects. (i) **The paper's arm and implementer counts were wrong**: it said "six language models … 13 arms"; counting identifiers in the 2,832 run JSONs gives **17 arm identifiers and 10 implementer identifiers**, now corrected in `PAPER.md`, `README.md`, `CITATION.cff`, the LLM statement and `FINAL.md`. (ii) `CITATION.cff` still titled the work "pre-registered". (iii) `LICENSE-DATA.md` and `docs/LITERATURE_REVIEW.md` pointed at the pre-reset paths (`prior winners/`, `references_Threat Modelling (Track 2)/`). (iv) `delta_test/mk3_a.py` and `mk3_b.py` hard-coded an absolute path to a CSV that is not in the repository. (v) Five stage reports (`STATUS.md`, `RESULTS.md`, `RESULTS2.md`, `FINAL_RESULTS.md`, `EXTENDED_RESULTS.md`) presented superseded numbers as current — the pilot's 62.9% → 52.4% sits beside the study's 40.0% → 20.0% with nothing to distinguish them. (vi) `FINAL.md` and `CONFIRMATORY.md` said "pre-registered".
+- Evidence: a script over `results/runs*/*.json` → `runs 2832`, `distinct arms 17`, `distinct implementers 10`, per-corpus model counts 1/9/2/2/2/2/2. `grep -rn "pre-registered"` after the fix leaves only the literature's own usage (the SoK's 16% figure).
+- Effect: Every count in the paper is now reproducible from the stored runs; the five superseded reports carry a banner naming what replaced them and which of their claims did not survive; `delta_test/results/README.md` states that `FINAL.md` governs and explains why 0-byte `.py` files exist. Nothing was deleted — a record with its retractions removed is worth less than one with them.
+- Next: none.
+
+### S-026 · 2026-12-06 · Figure 1 overlapped its own text and was 4 pt when printed — [FIX]
+- Did: Rendered page 3 of `PAPER.pdf` and looked at it. The overlap was not a layout artefact of the docx or of the PDF build: `delta_test/figures/F1_mechanism.svg` had been hand-placed, with three note lines at y=230–266 running straight through the fifth arm row (y=232–272). The same figure placed at 9.6 cm rendered 11-unit type at about 4 pt, which the brief forbids.
+- Result: Rebuilt all three figures from a generator, `delta_test/figures/make_figures.py`. Figure 1 is now a vertical chain on an 11 cm-wide canvas whose geometry is computed from the block list, with type sized in real points (10/8.5 pt); figures 2 and 3 are matplotlib bars generated at their printed width from numbers parsed out of `results/FINAL.md`, so they carry no internal title duplicating the caption. Also fixed: the caption said "four arms" over a five-arm diagram, and Figure 3's caption said "confirmation corpus" where the figure plots corpus 6.
+- Evidence: `page 3` render before (text over boxes) and after (clear); `make_figures.py` prints the parsed values — gradient A (40.0, 42.2), RB (43.3, 43.3), B (20.0, 16.7), R (20.0, 17.8); named B 3.9, R 5.4/8.3, RB 18.0/60.0.
+- Effect: The figure cannot drift from the table it illustrates, and a sixth arm or a longer note re-flows instead of colliding. Body still ends on page 8; total 11 pages.
+- Prevention: render the PDF and read the page before claiming a figure is fine. Both defects were invisible in the source and in the word count.
+- Next: none.
+
 ### S-024 · 2026-12-06 · Published as `threat-model-knowledge`, one commit, CI green — [VICTORY]
 - Did: Created the public repository and pushed `main`, then polled the workflow rather than assuming.
 - Result: 4,745 files, one commit `e6c90d8` dated 2026-12-06, visibility `PUBLIC`, default branch `main`, remote ref equal to local HEAD. `DeltaTest instrument check` concluded **success** on that commit — 96 checks, 0 failures on a clean runner.
@@ -2833,6 +2848,8 @@ Sprint papers are judged by researchers who will check one thing: whether the nu
 | `docs/Guidelines.md` | The supplied sprint guidelines and official 3×5 rubric |
 | `PAPER.md`, `PAPER.docx`, `PAPER.pdf` | The executed project of §28 (not part of the skill). `PAPER.docx` is the submission in the official template; `PAPER.pdf` is rendered from the same source |
 | `paper/build_docx.py`, `paper/build_pdf.py`, `paper/figures.py` | The build: `PAPER.md` → template docx → PDF; figure crops for page budget |
+| `delta_test/figures/make_figures.py` | Regenerates Figures 1–3; parses its numbers from `results/FINAL.md` |
+| `delta_test/results/README.md` | Which results file governs, what is evidence, and why 0-byte run files exist |
 | `AGENTS.md` | Repo mechanics only: build and check commands. No history |
 | `delta_test/` | That project's harness, corpora and results — the `DeltaTest` instrument |
 | `delta_test/PROVENANCE.md` | What the git record does and does not establish about pre-registration |

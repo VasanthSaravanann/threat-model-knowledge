@@ -1,5 +1,7 @@
 # Delta Test — execution status
 
+> **Superseded — historical record, not current state.** This is the pilot status file from 2026-11-28 (68 runs, `llama3.2`, 12 units), the first of ten stage reports. Its numbers are the pilot's, not the study's: the pilot's A→B rates (62.9% → 52.4%) are not the paper's (40.0% → 20.0%), because the pilot had a leaking-spec defect that was found and fixed in the runs that followed. The current consolidated statement is [`results/FINAL.md`](results/FINAL.md); the study's headline numbers are in [`../PAPER.md`](../PAPER.md).
+
 **Executed:** 2026-11-28, 09:23 → 10:47 UTC (83 minutes wall clock, single machine, no hosted model access).
 **Runs:** 68 completed. **Corpus:** 12 units × 3 hidden invariants. **Model:** `llama3.2:latest` (3B, local).
 

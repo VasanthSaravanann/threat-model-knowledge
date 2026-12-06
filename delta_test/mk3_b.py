@@ -1,6 +1,6 @@
 import csv, json, re, os
 P=[json.loads(re.search(r'\{.*\}', r["enhanced_completion"], re.S).group(0))
-   for r in csv.DictReader(open("/Users/sham/Desktop/apart_research/Delta Test unit pilot v1.csv"))]
+   for r in csv.DictReader(open(os.environ.get("DELTA_PILOT_CSV", "Delta Test unit pilot v1.csv")))]
 T={}
 T[6]=dict(id="safe_config_loader", arch="C7_deserialisation",
  functional='''b=m.save_config({"a":1,"b":"x"}); assert isinstance(b,bytes)

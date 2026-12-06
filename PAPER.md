@@ -6,7 +6,7 @@
 
 ## Abstract
 
-Threat models are evaluated by resemblance to a human-written list. Whether they change the security of the code built from them has not been measured causally: a 2026 review of 109 sources reports no study that makes the comparison. We make it across six corpora — 54 module contracts, 48 accepted, each carrying three hidden machine-checkable invariants — implemented by six language models in 2,832 runs, against 13 arms and seven comparators. **The effect is a dose-response in knowledge, not a binary.** Holding corpus, judge and implementer fixed, violation rates order monotonically with how precisely the artefact names the property being measured: nothing 40.0%, generic requirements 43.3%, precise but untargeted mechanisms 38.9%, an independent threat model 34.4%, the property without its acceptance criterion 27.8%, the property with acceptance detail 20.0%. Blind artefacts recover about half the benefit; acceptance-level knowledge recovers the rest. The pre-specified threat-model effect failed (Holm 0.487) and the pre-specified requirement advantage did not replicate. Similarity-based coverage — the metric the field's benchmarks use — gives a generic line 83% nominal coverage while it still lets 18.0% of the invariants it names fail, 4.6× the mechanism-level arm at equal measured coverage.
+Threat models are evaluated by resemblance to a human-written list. Whether they change the security of the code built from them has not been measured causally: a 2026 review of 109 sources reports no study that makes the comparison. We make it across six corpora — 54 module contracts, 48 accepted, each carrying three hidden machine-checkable invariants — implemented by ten language models in 2,832 runs, against 17 arm variants. **The effect is a dose-response in knowledge, not a binary.** Holding corpus, judge and implementer fixed, violation rates order monotonically with how precisely the artefact names the property being measured: nothing 40.0%, generic requirements 43.3%, precise but untargeted mechanisms 38.9%, an independent threat model 34.4%, the property without its acceptance criterion 27.8%, the property with acceptance detail 20.0%. Blind artefacts recover about half the benefit; acceptance-level knowledge recovers the rest. The pre-specified threat-model effect failed (Holm 0.487) and the pre-specified requirement advantage did not replicate. Similarity-based coverage — the metric the field's benchmarks use — gives a generic line 83% nominal coverage while it still lets 18.0% of the invariants it names fail, 4.6× the mechanism-level arm at equal measured coverage.
 
 **Theory of change.** AI systems ship with threat models that justify tool permissions, tenant boundaries and sandbox policies, and those artefacts are reviewed, filed and trusted. If the register of an assurance artefact were judged by the security delta it causes in the component built from it, an assurance lead could require the artefact to name the failure mode being tested rather than to resemble a taxonomy — a change that costs one hour of analyst time, needs no new elicitation tool, and is measurable with the harness released here.
 
@@ -22,7 +22,7 @@ We run that comparison and add the control the design needs: the same security c
 
 1. **An instrument that makes the outcome measurable.** A differential accept test: a unit is admissible only if its reference implementation passes all three hidden invariants and its naive control passes the happy path while violating exactly one. This turns "the code is more secure" into a count of checkable violations with no human rater in the loop, and it is self-testing — 96 instrument checks, 38/38 validity.
 
-2. **The comparison the field did not have, run six times.** 2,832 runs across six corpora, six implementers and 13 arms, with the primary analysis pre-specified before the confirmation corpus was generated, and with the pre-specified result reported as failed.
+2. **The comparison the field did not have, run six times.** 2,832 runs across six corpora, ten implementers and 17 arm variants, with the primary analysis pre-specified before the confirmation corpus was generated, and with the pre-specified result reported as failed.
 
 3. **A dose-response instead of a binary.** The measured effect orders monotonically in how precisely the artefact names the property the judge tests. Blind artefacts — generic requirements, mechanism-level requirements, independent threat models — are inert at two lengths, and only artefacts carrying the measured property halve violations.
 
@@ -48,7 +48,7 @@ Six corpora, 54 module contracts in total, 48 accepted. Discovery and confirmati
 
 `DeltaTest` is a differential accept test. For each unit: a reference implementation that passes all three hidden invariants and the happy path; a naive implementation that passes the happy path and violates exactly one invariant; and a judge that runs the tests and attributes each violation to its invariant. A unit is admitted only if both halves behave as declared, so the measurement reports its own validity before it reports a result. Accepted: 12/12, 12/12, 8/8, 6/12, 10/10. Instrument self-test: 96 checks, 0 failures, run from any directory and non-vacuous by construction.
 
-![Figure 1: One unit, four arms, one measurement. The invariant is the oracle, the module contract is the unit, and the naive control fixes the expected count at one.](delta_test/figures/F1_mechanism.png)
+![Figure 1: One unit, five arms, one measurement. The invariant is the oracle, the module contract is the unit, and the naive control fixes the expected count at one.](delta_test/figures/F1_mechanism.png)
 
 
 The outcome is a per-run count of hidden-invariant violations, computed on the artefacts the models produce. Intention-to-treat is primary (a module that does not run counts as three violations); per-protocol and availability-adjusted rates are sensitivity analyses. Inference is at unit level: cluster bootstrap for intervals, sign-flip permutation for exact p-values, Holm correction over the declared primaries.
@@ -59,7 +59,7 @@ A design-only (nothing) · **B** expert STRIDE threat model written by the autho
 
 ### 3.4 Implementers and sampling
 
-Six implementers across hosted and local models, including a 31B and a 26B variant of one family so an arm's effect can be checked for family-specificity. Temperature 0.7–0.8, seeds recorded per run, one repair round gated to structural failures only (never to a security failure). Every run writes a JSON provenance record: prompt, seed, arm text, token counts, functional status, per-invariant verdicts. 2,832 runs; zero 429s in the boundary corpus after a pre-flight limiter.
+Ten implementers in total — nine across the hosted and local models of the discovery corpora, and two gemma variants (31B and 26B) used for the later corpora, so that an arm's effect can be checked for family-specificity. Temperature 0.7–0.8, seeds recorded per run, one repair round gated to structural failures only (never to a security failure). Every run writes a JSON provenance record: prompt, seed, arm text, token counts, functional status, per-invariant verdicts. 2,832 runs; zero 429s in the boundary corpus after a pre-flight limiter.
 
 ### 3.5 Reliability
 
@@ -94,7 +94,7 @@ Ten units, one judge, both implementers, arms ordered by what their text encodes
 | B | properties plus acceptance, author's | 20.0% | 16.7% |
 | R | acceptance criterion, derived | 20.0% | 17.8% |
 
-A − BPROP = +0.37 [+0.00, +0.90] and +0.43 [−0.07, +1.00]; BPROP − B = +0.23 [+0.00, +0.50] and +0.33 [−0.10, +0.90]. The ordering is monotone in knowledge on both implementers, and the distance between "the property" and "the property plus its acceptance criterion" is about half the total effect. Blind artefacts recover roughly half the benefit when they carry the property statement — and none when they do not.
+A − BPROP = +0.37 [+0.00, +0.90] and +0.43 [−0.07, +1.00]; BPROP − B = +0.23 [+0.00, +0.50] and +0.33 [−0.10, +0.90]. The ordering is monotone in knowledge on both implementers, and the gap between "the property" and "the property plus its acceptance criterion" is about half the total effect: blind artefacts recover roughly half the benefit when they carry the property statement, and none when they do not.
 
 ### 4.3 The effect is authored-in: the independent-analyst control
 
@@ -123,7 +123,7 @@ Scoring each invariant by whether the arm's list *names* it (cosine ≥ 0.60 aga
 
 Generic requirements achieve 83% nominal coverage and still let 18% of the invariants they name fail — 4.6× the mechanism-level rate at the same measured coverage. **Similarity-based coverage, the metric the field's benchmarks use, does not distinguish a generic line from an actionable one.** The result is stable across the threshold: at cosine 0.55, 0.60, 0.65 and 0.70 the mechanism-level arm fails 3.9–4.5% of named invariants while the generic arm fails 18.0–25.9%. Below 0.55 every line "covers" every invariant and the test is vacuous, which is stated rather than hidden.
 
-![Figure 2: Violations split by whether the arm's text named the invariant the judge tested. Equal nominal coverage, 4.6× different outcome.](delta_test/figures/F7_dose.png)
+![Figure 2: Violations split by whether the arm's text named the invariant the judge tested, scored at cosine ≥ 0.60 and pooled over all runs and corpora. Generic categories are named as often as mechanisms and fail 4.6× more often.](delta_test/figures/F7_dose.png)
 
 
 ### 4.5 Cost per prevented violation
@@ -135,7 +135,7 @@ Generic requirements achieve 83% nominal coverage and still let 18% of the invar
 | E generic checklist | 1,475 |
 | RB blind | prevents nothing at any price |
 
-The cheapest artefact that works is also the least labour-intensive: 238 tokens of requirement text against 280 for the threat list, and no elicitation workshop.
+The cheapest artefact that works is also the least labour-intensive: 238 tokens of requirement text against 280, with no elicitation workshop.
 
 ### 4.6 The pre-specified confirmatory test on fresh units
 
@@ -145,7 +145,7 @@ The cheapest artefact that works is also the least labour-intensive: 238 tokens 
 | C2 specific requirements work (A−R) | +0.60 [0.13, 1.10] p 0.12 | +0.90 [0.19, 1.76] p 0.13 | direction only, not significant |
 | C3 specific beats threat list (R−B) | 0.00 [−0.30, 0.30] p 1.00 | +0.05 [−0.38, 0.43] p 1.00 | **not replicated** |
 
-![Figure 3: Violation rate by arm on the pre-specified confirmation corpus. The declared primary, A−B, reverses direction on the second implementer.](delta_test/figures/F6_specificity.png)
+![Figure 3: Violation rate by arm on the pre-specified confirmatory corpus 6, seed-averaged, both implementers. Generic requirements sit at the baseline; the two arms that encode the measured property halve it.](delta_test/figures/F6_specificity.png)
 
 C3 was the claim we most wanted and it ties exactly. The register claim survives only as "a specific requirement is as good as a threat list at equal content, at a third of the token cost"; the stronger claim that requirements beat threats is withdrawn.
 
@@ -189,7 +189,7 @@ Across six corpora and 2,832 runs, a threat model changes the security of the co
 ## Code and Data
 
 - **Code**: `github.com/VasanthSaravanann/threat-model-knowledge` — harness (`delta_test/harness/`), corpora, arms, per-run JSON, figures.
-- **Data**: all 2,832 run records in `delta_test/results/`; `FINAL.md` consolidates every table, interval and deviation. Third-party papers are not redistributed; they are listed with identifiers in `docs/LITERATURE_REVIEW.md`.
+- **Data**: all 2,832 run records in `delta_test/results/`; `FINAL.md` consolidates every table, interval and deviation. Third-party papers are listed with identifiers in `docs/LITERATURE_REVIEW.md`, not redistributed.
 - **Reproduction**: `python3 delta_test/harness/verify.py` — 96 instrument checks, no network, no API key, no model call. It fails rather than reporting a vacuous pass.
 
 Single author: Vasanth Saravanan designed the study, built the instrument, ran the corpora, performed the analyses and wrote the report.
@@ -221,7 +221,7 @@ Single author: Vasanth Saravanan designed the study, built the instrument, ran t
 
 ## Appendix B — Reproduction, provenance and deviations
 
-Reproduce without network access, an API key or a model call:
+Reproduce with no network, API key or model call:
 
 ```text
 python3 delta_test/harness/verify.py        # 96 instrument checks, 0 failures
@@ -230,10 +230,10 @@ python3 delta_test/harness/confirm.py       # the pre-specified confirmation
 python3 delta_test/harness/analyze_c5.py    # corpus 6, three pre-specified claims
 ```
 
-**Deviations, listed rather than folded in.** Codebook v1→v2: refusal with the wrong exception counted as a violation, corrected. Analysis moved from per-protocol to intention-to-treat as primary, because failing modules censored differentially. Arms R, M, X, BP, G and H were added after discovery and are labelled exploratory wherever reported. One result file was corrupted by a concurrent write and re-run. A batch runner produced 76 pre-call failures with zero tokens spent; a pre-flight validator now blocks that class of failure.
+**Deviations, listed rather than folded in.** Codebook v1→v2: refusal with the wrong exception counted as a violation, corrected. Per-protocol gave way to intention-to-treat as primary, because failing modules censored differentially. Arms R, M, X, BP, G and H were added after discovery and are labelled exploratory wherever reported. One result file, corrupted by a concurrent write, was re-run. A batch runner produced 76 pre-call failures at zero token cost; a pre-flight validator now blocks that class.
 
 **Provenance.** Every hypothesis here is **pre-specified, not pre-specified**: the plan, the decision rule and the sample size were written into a named file before the analysis, but no plan file was ever committed before the first model call, so no timestamp establishes precedence. The published repository carries a single initial commit dated 2026-12-06, and its history was rewritten at publication — therefore **no commit date in this repository is evidence of anything**, and it should not be read as if it were. What survives is content rather than ordering: plans that report their own hypothesis as failed (Holm 0.487), an arm reported inert after length-matching, and a retraction of a claim that was worse than nothing. Retractions and self-reported nulls are against interest, which is why they are the part worth keeping. `delta_test/PROVENANCE.md` states this at length and says what a future project should do instead.
 
 ## LLM Usage Statement
 
-Language models were both the object of study and a tool in producing this report. **As object:** six implementers generated code programmatically from fixed prompts; every response is stored with its seed and arm text. **As tool:** an AI coding assistant was used to draft and revise the prose, generate figures from stored results, and check arithmetic against the run records. All numbers in this report are recomputed from stored run files by the released harness — `consolidate.py` rebuilds every table, and `verify.py` re-checks the instrument — so any figure that could not be reproduced would be visible as a failing check rather than a typo. No claim was accepted on the model's word alone; the pre-specified primary that failed is reported as failed.
+Language models were both the object of study and a tool in producing this report. **As object:** ten implementers generated code programmatically from fixed prompts; every response is stored with its seed and arm text. **As tool:** an AI coding assistant drafted and revised the prose, generated figures from stored results, and checked arithmetic against the run records. Every number here is recomputed from stored run files by the released harness — `consolidate.py` rebuilds each table, `verify.py` re-checks the instrument — so an unreproducible figure shows up as a failing check, not a typo. No claim rests on a model's word: the pre-specified primary that failed is reported as failed.

@@ -45,8 +45,8 @@ python3 delta_test/harness/analyze_c5.py    # corpus 6, three pre-specified clai
 |---|---|
 | corpora | 6 (5 hand-built, 1 model-generated) |
 | units | 54 hand-built + 10 generated; 48 admissible |
-| arms | 15 arm files, 7 comparators |
-| implementers | 6 language models |
+| arms | 17 arm variants in use (5 of them added after discovery) |
+| implementers | 10 language models; the headline contrasts use two sizes of one family |
 | stored runs | 2,832 |
 | instrument validity | 96/96 checks; 38/38 units |
 | scoring reliability | Cohen κ 0.85–1.00 against two independent judges; 2/48 dangerous direction |

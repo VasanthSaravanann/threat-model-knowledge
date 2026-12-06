@@ -34,6 +34,10 @@ TABLE_FONT_PT = 8.0
 CAPTION_PT = 8.0
 BODY_PT = 10.0
 
+# figure widths in cm: narrow diagrams need more room for their type
+FIG_WIDTH_CM = {"F1_mechanism": 11.0}
+DEFAULT_FIG_WIDTH_CM = 9.6
+
 # ---------------------------------------------------------------- markdown parse
 
 
@@ -246,7 +250,7 @@ def add_table(doc, rows):
     repeat_header(table.rows[0])
     _cannot_split(table)
     # keep short tables on one page: every row but the last holds with the next
-    if len(rows) <= 9:
+    if len(rows) <= 6:
         for row in table.rows[:-1]:
             for cell in row.cells:
                 for para in cell.paragraphs:
@@ -287,7 +291,8 @@ def add_figure(doc, caption, rel_path):
     img_p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     img_p.paragraph_format.space_before = Pt(6)
     img_p.paragraph_format.space_after = Pt(2)
-    img_p.add_run().add_picture(str(path), width=Cm(9.6))
+    width = FIG_WIDTH_CM.get(path.stem, DEFAULT_FIG_WIDTH_CM)
+    img_p.add_run().add_picture(str(path), width=Cm(width))
     cap = cell.add_paragraph()
     cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
     cap.paragraph_format.space_after = Pt(6)
@@ -302,6 +307,7 @@ def body_paragraph(doc, text, *, size=BODY_PT, space_after=4, first_line=False):
     p = doc.add_paragraph()
     p.paragraph_format.space_after = Pt(space_after)
     p.paragraph_format.space_before = Pt(0)
+    p.paragraph_format.line_spacing = 1.06  # template default is 1.15; the cap is 8 pages
     if first_line:
         p.paragraph_format.first_line_indent = Cm(0.5)
     fill_runs(p, text, size=size)
@@ -316,6 +322,7 @@ def list_paragraph(doc, text, marker, *, size=BODY_PT):
     pf.left_indent = Cm(0.75)
     pf.first_line_indent = Cm(-0.55)
     pf.space_after = Pt(3)
+    pf.line_spacing = 1.06
     fill_runs(p, f"{marker}\t{text}", size=size)
     for r in p.runs:
         r.font.size = Pt(size)

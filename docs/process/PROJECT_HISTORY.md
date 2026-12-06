@@ -11,6 +11,14 @@ superseded; they are kept because a plan that was abandoned is evidence about
 how the design was reached, and because the failure register in `SKILL.md` §28.2
 refers back to them.
 
+**One systematic correction, stated once rather than edited into every page.**
+These plans say *pre-registered*. No plan in this project was committed before the
+data it governs, and the publication history was later reset, so the word is not
+supported: read **pre-specified** everywhere it appears, as `delta_test/PROVENANCE.md`
+explains. Figures quoted inside these documents are the ones available at the time
+they were written, not the study's final numbers — `delta_test/results/FINAL.md` is
+authoritative for those.
+
 ---
 
 

@@ -3,15 +3,17 @@
 | corpus | units | accepted | runs | role |
 |---|---|---|---|---|
 | 1 discovery | 12 | 12/12 | 1,199 | exploratory |
-| 2 confirmation | 12 | 12/12 | 504 | pre-registered (H1 failed) |
+| 2 confirmation | 12 | 12/12 | 504 | pre-specified (H1 failed) |
 | 3 Adaption-authored | 12 | 6/12 | 120 | yield + spec leakage |
 | 4 boundary | 8 | 8/8 | 160 | conditional (tie) |
 | 5 blind requirements | 24 | — | 281 | specificity |
-| 6 confirmatory | 10 | 10/10 | 240 | **pre-registered, 3 claims** |
-| 6b blind-specificity | 10 | — | 58 | pre-registered (H1 failed) |
+| 6 confirmatory | 10 | 10/10 | 240 | **pre-specified, 3 claims** |
+| 6b blind-specificity | 10 | — | 58 | pre-specified (H1 failed) |
 | 6c independent analyst | 10 | — | 117 | authorship + length control |
 | 6d property knowledge | 10 | — | 60 | **knowledge gradient** |
 | **total** | **54** | **48/54** | **2,832** | |
+
+Counted from the run records rather than from the plan: **17 arm identifiers** appear across 2,832 runs (15 arm-text files in `../arms/`; some arms are rendered inline), and **10 implementer identifiers** were used (nine across the discovery corpora, two gemma variants — 31B and 26B — for the later corpora). The headline contrasts below all hold one implementer fixed, and are checked on both gemma sizes.
 
 ## The claim
 
@@ -54,7 +56,7 @@ At equal measured coverage, generic lines fail **4.6×** more often than mechani
 
 | finding | outcome |
 |---|---|
-| threat-model effect (pre-registered, corpus 2) | failed, Holm 0.487 |
+| threat-model effect (pre-specified, corpus 2) | failed, Holm 0.487 |
 | C3: specific beats threat list (corpus 6) | **not replicated**, exact tie |
 | C2: specific requirements significant | direction on both (p 0.12 / 0.062), **not significant after Holm** |
 | RB_spec: mechanism-level blind requirements | **failed** — 38.9%/44.0% vs 40.0%/42.2% baseline |

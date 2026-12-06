@@ -1,13 +1,13 @@
 cff-version: 1.2.0
 message: "If you use this work, cite it as below."
-title: "Whose Knowledge Is the Threat Model? A six-corpus, pre-registered test of what a threat model must know before it changes the code"
+title: "Whose Knowledge Is the Threat Model? A six-corpus, pre-specified test of what a threat model must know before it changes the code"
 abstract: >-
   Threat models are conventionally evaluated by resemblance to an expert-written
   list; whether they change the security of the code built from them is not
   measured causally. Using a differential accept test as the instrument (a unit
   is admissible only if its reference passes all three hidden invariants and its
   naive control violates exactly one), we run the comparison across six corpora,
-  seven comparators and six language models in 2,832 runs. The effect is a
+  17 arm variants and ten language models in 2,832 runs. The effect is a
   dose-response in knowledge: only artefacts that name the property the judge
   tests reduce violations, and a precise but blind artefact is inert.
   Similarity-based coverage does not distinguish a generic requirement from an

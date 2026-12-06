@@ -1,9 +1,9 @@
 # Literature review — what the field knows about threat modelling, and the one experiment nobody has run
 
 **Track:** Threat Modelling (Track 2) · **Window:** 2022–2026, six pre-2022 exceptions (§0.2)
-**Corpus:** 15 PDFs in `references_Threat Modelling (Track 2)/` read in full, + 22 entries in `references_given.rtf`, + verified external IDs
-**Revision:** **v3 (2026-11-27)** — adds Bakka et al. (SECRYPT 2026) found during the verification sweep; TSE DOI resolved; every identifier re-checked. v2 added Tran et al. (IEEE TSE, 2026) and Van Landuyt et al. (FGCS, 2026), both unread in v1 — **those two moved the gap**. §11–13 here supersede §10–13 of `REFERENCES_PLAN.md`.
-**Verification:** 22 arXiv IDs, 21 DOIs, 15 PDFs, 22 given entries checked — full log in `VERIFICATION_LOG.md`, summary in §17.
+**Corpus:** 15 PDFs in `_corpus/threat-modelling-refs/` read in full, + 22 entries in `_corpus/references_given.rtf`, + verified external IDs
+**Revision:** **v3 (2026-11-27)** — adds Bakka et al. (SECRYPT 2026) found during the verification sweep; TSE DOI resolved; every identifier re-checked. v2 added Tran et al. (IEEE TSE, 2026) and Van Landuyt et al. (FGCS, 2026), both unread in v1 — **those two moved the gap**. §11–13 here supersede §10–13 of `docs/REFERENCES_PLAN.md`.
+**Verification:** 22 arXiv IDs, 21 DOIs, 15 PDFs, 22 given entries checked — full log in `docs/VERIFICATION_LOG.md`, summary in §17.
 **Method:** assumption extraction, not topic summary. For each work: *what does it assume, who relies on it, has anyone tested it.*
 **Labels:** every number is quoted from a paper in the folder, or marked **[inference]** / **[target]** (a number to be produced, not a result).
 

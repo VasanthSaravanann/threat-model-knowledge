@@ -1,70 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" font-family="Georgia,serif">
-<text x="12" y="20" font-size="14">F1 — one unit, five arms, one measurement</text>
-<rect x="12" y="50" width="150" height="60" fill="#f4f1ea" stroke="#333"/>
-<text x="20" y="68" font-size="11">spec</text>
-<text x="20" y="82" font-size="11">(functional only)</text>
-<text x="20" y="96" font-size="11">43-85 words</text>
-<rect x="12" y="125" width="150" height="55" fill="#f4f1ea" stroke="#333"/>
-<text x="20" y="143" font-size="11">hidden invariants</text>
-<text x="20" y="157" font-size="11">I1 I2 I3</text>
-<text x="20" y="171" font-size="11">machine-checked</text>
-<rect x="200" y="40" width="150" height="40" fill="#f4f1ea" stroke="#333"/>
-<text x="208" y="58" font-size="11">A: design only</text>
-<line x1="162" y1="80" x2="200" y2="60" stroke="#999" marker-end="url(#a)"/>
-<rect x="390" y="40" width="120" height="40" fill="#f4f1ea" stroke="#333"/>
-<text x="398" y="58" font-size="11">implementer</text>
-<text x="398" y="72" font-size="11">(fixed model)</text>
-<rect x="550" y="40" width="150" height="40" fill="#f4f1ea" stroke="#333"/>
-<text x="558" y="58" font-size="11">judge: 3 invariants</text>
-<text x="558" y="72" font-size="11">+ functional gate</text>
-<line x1="350" y1="60" x2="390" y2="60" stroke="#999"/>
-<line x1="510" y1="60" x2="550" y2="60" stroke="#999"/>
-<rect x="200" y="88" width="150" height="40" fill="#f4f1ea" stroke="#333"/>
-<text x="208" y="106" font-size="11">B: threat model</text>
-<line x1="162" y1="80" x2="200" y2="108" stroke="#999" marker-end="url(#a)"/>
-<rect x="390" y="88" width="120" height="40" fill="#f4f1ea" stroke="#333"/>
-<text x="398" y="106" font-size="11">implementer</text>
-<text x="398" y="120" font-size="11">(fixed model)</text>
-<rect x="550" y="88" width="150" height="40" fill="#f4f1ea" stroke="#333"/>
-<text x="558" y="106" font-size="11">judge: 3 invariants</text>
-<text x="558" y="120" font-size="11">+ functional gate</text>
-<line x1="350" y1="108" x2="390" y2="108" stroke="#999"/>
-<line x1="510" y1="108" x2="550" y2="108" stroke="#999"/>
-<rect x="200" y="136" width="150" height="40" fill="#f4f1ea" stroke="#333"/>
-<text x="208" y="154" font-size="11">R: requirements</text>
-<line x1="162" y1="80" x2="200" y2="156" stroke="#999" marker-end="url(#a)"/>
-<rect x="390" y="136" width="120" height="40" fill="#f4f1ea" stroke="#333"/>
-<text x="398" y="154" font-size="11">implementer</text>
-<text x="398" y="168" font-size="11">(fixed model)</text>
-<rect x="550" y="136" width="150" height="40" fill="#f4f1ea" stroke="#333"/>
-<text x="558" y="154" font-size="11">judge: 3 invariants</text>
-<text x="558" y="168" font-size="11">+ functional gate</text>
-<line x1="350" y1="156" x2="390" y2="156" stroke="#999"/>
-<line x1="510" y1="156" x2="550" y2="156" stroke="#999"/>
-<rect x="200" y="184" width="150" height="40" fill="#f4f1ea" stroke="#333"/>
-<text x="208" y="202" font-size="11">E: checklist</text>
-<line x1="162" y1="80" x2="200" y2="204" stroke="#999" marker-end="url(#a)"/>
-<rect x="390" y="184" width="120" height="40" fill="#f4f1ea" stroke="#333"/>
-<text x="398" y="202" font-size="11">implementer</text>
-<text x="398" y="216" font-size="11">(fixed model)</text>
-<rect x="550" y="184" width="150" height="40" fill="#f4f1ea" stroke="#333"/>
-<text x="558" y="202" font-size="11">judge: 3 invariants</text>
-<text x="558" y="216" font-size="11">+ functional gate</text>
-<line x1="350" y1="204" x2="390" y2="204" stroke="#999"/>
-<line x1="510" y1="204" x2="550" y2="204" stroke="#999"/>
-<rect x="200" y="232" width="150" height="40" fill="#f4f1ea" stroke="#333"/>
-<text x="208" y="250" font-size="11">M: mismatched</text>
-<line x1="162" y1="80" x2="200" y2="252" stroke="#999" marker-end="url(#a)"/>
-<rect x="390" y="232" width="120" height="40" fill="#f4f1ea" stroke="#333"/>
-<text x="398" y="250" font-size="11">implementer</text>
-<text x="398" y="264" font-size="11">(fixed model)</text>
-<rect x="550" y="232" width="150" height="40" fill="#f4f1ea" stroke="#333"/>
-<text x="558" y="250" font-size="11">judge: 3 invariants</text>
-<text x="558" y="264" font-size="11">+ functional gate</text>
-<line x1="350" y1="252" x2="390" y2="252" stroke="#999"/>
-<line x1="510" y1="252" x2="550" y2="252" stroke="#999"/>
-<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#999"/></marker></defs>
-<text x="12" y="230" font-size="11">Outcome: violations / 3 invariants, intention-to-treat (a module that does not run counts as insecure).</text>
-<text x="12" y="248" font-size="11">Pairs are within unit and seed; inference at the unit level (cluster bootstrap, sign-flip permutation).</text>
-<text x="12" y="266" font-size="11">R carries the same content as B in imperative register — the comparison isolates framing from content.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="311.8" height="249.0" viewBox="0 0 311.8 249.0" font-family="Georgia,serif">
+<defs><marker id='a' markerWidth='6' markerHeight='6' refX='4.5' refY='2' orient='auto'><path d='M0,0 L4.5,2 L0,4 z' fill='#777'/></marker></defs>
+<rect x="14" y="4.0" width="283.8" height="45" fill="#f4f1ea" stroke="#333"/>
+<text x="23" y="18.0" font-size="9.5" font-weight="bold">unit: module contract</text>
+<text x="23" y="29.0" font-size="8.5" fill="#333">spec describes function only — 43-85 words</text>
+<text x="23" y="39.0" font-size="8.5" fill="#333">hidden invariants I1 I2 I3, machine-checked</text>
+<line x1="155.9" y1="49.0" x2="155.9" y2="57.0" stroke="#777" marker-end="url(#a)"/>
+<rect x="14" y="62.0" width="283.8" height="45" fill="#f4f1ea" stroke="#333"/>
+<text x="23" y="76.0" font-size="9.5" font-weight="bold">arm text — five registers, content held fixed</text>
+<text x="23" y="87.0" font-size="8.5" fill="#333">A nothing · B threat model · R requirements</text>
+<text x="23" y="97.0" font-size="8.5" fill="#333">E checklist · M mismatched (a model for another system)</text>
+<line x1="155.9" y1="107.0" x2="155.9" y2="115.0" stroke="#777" marker-end="url(#a)"/>
+<rect x="14" y="120.0" width="283.8" height="33" fill="#ffffff" stroke="#333"/>
+<text x="23" y="134.0" font-size="9.5" font-weight="bold">implementer — one fixed model per corpus</text>
+<text x="23" y="145.0" font-size="8.5" fill="#333">temperature 0.7-0.8, seed recorded, one gated repair</text>
+<line x1="155.9" y1="153.0" x2="155.9" y2="161.0" stroke="#777" marker-end="url(#a)"/>
+<rect x="14" y="166.0" width="283.8" height="33" fill="#ffffff" stroke="#333"/>
+<text x="23" y="180.0" font-size="9.5" font-weight="bold">judge — 3 hidden invariants + functional gate</text>
+<text x="23" y="191.0" font-size="8.5" fill="#333">each violation attributed to the invariant it breaks</text>
+<line x1="155.9" y1="199.0" x2="155.9" y2="207.0" stroke="#777" marker-end="url(#a)"/>
+<rect x="14" y="212.0" width="283.8" height="33" fill="#ffffff" stroke="#333"/>
+<text x="23" y="226.0" font-size="9.5" font-weight="bold">outcome — violations / 3 invariants, intention-to-treat</text>
+<text x="23" y="237.0" font-size="8.5" fill="#333">cluster bootstrap · sign-flip permutation · Holm</text>
 </svg>

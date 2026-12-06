@@ -16,9 +16,10 @@ changes were made.
 
 - **Code** (`delta_test/harness/`, `_measure/`, `delta_test/mk_*.py`) is under the
   MIT licence in `LICENSE`.
-- **Third-party papers** are not redistributed. `prior winners/` and
-  `references_Threat Modelling (Track 2)/` are gitignored; the works are listed
-  with identifiers in `LITERATURE_REVIEW.md`. Each remains under its own
+- **Third-party papers** are not redistributed. Everything under `_corpus/`
+  (`prior-winners/`, `threat-modelling-refs/`, the supplied `references_given.rtf`)
+  is gitignored; the works are listed with identifiers in
+  `docs/LITERATURE_REVIEW.md`. Each remains under its own
   publisher's terms.
 - **`SKILL.md`** is a separate deliverable and is released under CC-BY-4.0 as
   documentation. It quotes from the 13 analysed papers for criticism and review.

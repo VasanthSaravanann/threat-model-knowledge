@@ -1,5 +1,7 @@
 # Delta Test — consolidated results (v3)
 
+> **Superseded.** Consolidated view as of 1,212 runs, before corpora 5 and 6. Two claims made here did not survive: the requirement advantage over the threat list is an exact tie on fresh units, and the independent-analyst "worse than nothing" result was a prompt-length artefact. Current consolidated statement: [`FINAL.md`](FINAL.md).
+
 Runs: **1212** · units 12 × 3 invariants · arms 12 · implementers 6
 Primary outcome: intention-to-treat (a module that does not run counts as insecure). Inference is at the **unit** level (cluster bootstrap, sign-flip permutation).
 

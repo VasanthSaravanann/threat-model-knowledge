@@ -1,5 +1,7 @@
 # Delta Test — run 2 (hosted models, codebook v2, ITT primary)
 
+> **Superseded.** Stage 2 report (367 runs, hosted models, codebook v2). Later corpora added the register controls and the pre-specified replications. Current consolidated statement: [`FINAL.md`](FINAL.md).
+
 Runs: **367**. Outcome: violations per implementation, intention-to-treat (broken = all 3 violated), per-protocol as secondary.
 
 ## Primary — violation rate by arm

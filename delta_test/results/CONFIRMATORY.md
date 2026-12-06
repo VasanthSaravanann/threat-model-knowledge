@@ -1,4 +1,4 @@
-# Confirmatory results — held-out corpus (pre-registered)
+# Confirmatory results — held-out corpus (pre-specified)
 
 Runs scored: **504** · units 12 · arms 7 · implementers 2 · seeds 3
 

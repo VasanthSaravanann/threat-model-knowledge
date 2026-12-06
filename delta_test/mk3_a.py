@@ -1,6 +1,6 @@
 import csv, json, re, os
 P=[json.loads(re.search(r'\{.*\}', r["enhanced_completion"], re.S).group(0))
-   for r in csv.DictReader(open("/Users/sham/Desktop/apart_research/Delta Test unit pilot v1.csv"))]
+   for r in csv.DictReader(open(os.environ.get("DELTA_PILOT_CSV", "Delta Test unit pilot v1.csv")))]
 T={}
 T[0]=dict(id="rbac_manager", arch="C1_hierarchical_authz",
  functional='''m.register_role("admin"); m.register_role("user")

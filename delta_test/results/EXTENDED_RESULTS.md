@@ -1,5 +1,7 @@
 # Delta Test — extended results (mismatch control + capability gradient)
 
+> **Superseded.** Extended stage report (836 runs; mismatch control and capability gradient). Current consolidated statement: [`FINAL.md`](FINAL.md).
+
 Runs: **836**.
 
 ## Rate matrix (ITT %, 95% CI in footnote)

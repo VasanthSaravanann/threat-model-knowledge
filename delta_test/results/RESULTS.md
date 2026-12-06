@@ -1,5 +1,7 @@
 # Delta Test — execution results
 
+> **Superseded.** Stage 1 report (68 runs, 3B local model, 12 units). Later corpora replaced every rate here. Current consolidated statement: [`FINAL.md`](FINAL.md).
+
 Runs completed: **68** (64 in the final task set, plus 4 from the earlier 12-unit superset). Model: `llama3.2:latest` (single family — see limitations).
 
 ## Violation rates by arm
