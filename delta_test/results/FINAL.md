@@ -49,6 +49,8 @@ Within-run mechanism test (all runs, all corpora, each invariant scored as named
 
 At equal measured coverage, generic lines fail **4.6×** more often than mechanism-level ones.
 
+The nominal-coverage figure, derived from the counts in that table: the `RB` list names **150 of the 180** invariant outcomes it faces (**83.3%**), and 27 of those 150 still fail (**18.0%**). `grep -n "150/180" delta_test/results/FINAL.md` is the check.
+
 ## Cost per prevented violation (31B)
 
 | arm | tokens |

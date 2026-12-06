@@ -1,78 +1,159 @@
 # Whose Knowledge Is the Threat Model?
 
-**Does a threat model change the security of the code built from it? A six-corpus, pre-specified study with a differential accept test as the measuring instrument.**
+**Does a threat model change the security of the code built from it? This repository measures it.**
 
-Threat models are conventionally evaluated by how much they *resemble* an expert-written list. Whether they change the security of the code written from them has not been measured causally — a 2026 review of 109 sources states that no study makes the comparison. This repository makes it.
+Threat models are normally judged by how much they *resemble* an expert-written list. Whether they change
+what actually gets built has not been measured causally — a 2026 review of 109 sources reports no direct,
+causal evidence that the practice improves the security of a software application. This repository runs that
+comparison across six corpora, with a test harness that makes "the code is more secure" countable.
 
-The short answer: **the effect is carried by knowledge of the property being tested.** Only artefacts that already name the property the judge tests reduce violations. A blind threat model — even a precise one, even an independently authored one — is inert; at unmatched prompt length it looked worse than nothing, and that was a length artefact, since retracted.
+**Vasanth Saravanan** · Independent Researcher, Melbourne, Australia
+Report: [`PAPER.pdf`](PAPER.pdf) (8-page body) · [`PAPER.docx`](PAPER.docx) (official template) · source [`PAPER.md`](PAPER.md)
 
-| arm | what its text encodes | violations (31B / 26B) |
+---
+
+## The answer, in sixty seconds
+
+**An assurance artefact is worth the share of the property the judge tests that it carries.** Nothing else —
+not length, not precision, not who wrote it — moves the code.
+
+| arm | what its text encodes | violations, 31B / 26B |
 |---|---|---|
-| A design only | nothing | 40.0% / 42.2% |
-| RB generic requirements, blind | categories | 43.3% / 43.3% |
-| RBS precise mechanisms, blind | mechanisms, unknown target | 38.9% / 44.0% |
-| BI_M independent STRIDE model, length-matched | mechanisms, unknown target | 34.4% / 40.0% |
-| **BPROP** the properties, no acceptance criteria | the measured property, partly | **27.8% / 27.8%** |
-| **B** threat model by the invariants' author | the measured property | **20.0% / 16.7%** |
-| **R** requirement derived from the hidden invariant | the measured property | **20.0% / 17.8%** |
+| A — design only | nothing | 40.0% / 42.2% |
+| RB — generic requirements, blind | categories ("validate input") | 43.3% / 43.3% |
+| RBS — precise mechanisms, blind | mechanisms, target unknown | 38.9% / 44.0% |
+| BI_M — independent STRIDE model, length-matched | mechanisms, target unknown | 34.4% / 40.0% |
+| **BPROP** — the properties without acceptance criteria | the measured property, partly | **27.8% / 27.8%** |
+| **B** — threat model by the invariants' author | the measured property | **20.0% / 16.7%** |
+| **R** — requirements derived from the hidden invariant | the measured property | **20.0% / 17.8%** |
 
-Three results a reviewer can check fastest:
+Reading it plainly: a blind artefact recovers about **half** the benefit if it states the property, and **none**
+if it does not. Telling a model to "validate input" is worth nothing; naming the check is worth ~0.7 violations
+per run.
 
-- **The pre-specified primary failed.** A − B on the confirmation corpus reversed direction on the second implementer (Holm 0.487). It is reported as failed, not re-scoped.
-- **Similarity-based coverage does not distinguish a generic line from an actionable one.** Generic requirements achieve 83% *nominal* coverage and still let 18.0% of the invariants they name fail — 4.6× the mechanism-level arm at the same measured coverage.
-- **Cost per prevented violation:** 326 output tokens (specific requirement) vs 832 (threat list) vs 1,475 (generic checklist). The blind arm prevents nothing at any price.
+Three things a reviewer can verify fastest:
 
-## Reproduce
+- **The field's metric cannot see this.** A generic requirement achieves **83%** nominal coverage of the
+  invariants and still lets **18.0%** of the ones it "covers" fail — **4.6×** the mechanism-level arm at equal
+  coverage. Similarity is not protection.
+- **It is cheap.** Tokens per prevented violation: **326** (specific requirement) vs **832** (threat list) vs
+  **1,475** (generic checklist). The blind arm prevents nothing at any price.
+- **"You told the model the test" does not explain it.** No arm quotes the judge (**0.0%** of arm lines);
+  judge-literal coverage (1.4–9.8%) is anti-predictive; what tracks the outcome is overlap with the property
+  *statement* (ρ = **−0.89**). See `delta_test/results/LEAKAGE.md`.
 
-No network, no API key, no model call. Every reported number is recomputed from stored run files.
+## Check it yourself — 5 seconds, no install, no API key
 
 ```bash
-python3 delta_test/harness/verify.py        # instrument check: 96 tests, 0 failures
-python3 delta_test/harness/consolidate.py   # rebuilds results/FINAL.md from results/runs*/*.json
-python3 delta_test/harness/confirm.py       # the pre-specified confirmation
-python3 delta_test/harness/analyze_c5.py    # corpus 6, three pre-specified claims
+git clone https://github.com/VasanthSaravanann/threat-model-knowledge.git
+cd threat-model-knowledge
+python3 delta_test/harness/verify.py
 ```
 
-`verify.py` is the instrument's own test: a unit is admissible only if its reference implementation passes all three hidden invariants and its naive control passes the happy path while violating exactly one. It runs from any directory and exits non-zero rather than reporting a vacuous pass.
+```
+DeltaTest: 96 instrument checks, 0 failures (corpora: corpus, corpus2, corpus3, corpus4, corpus5)
+```
+
+That is the instrument checking itself: every unit on disk must have a reference implementation that passes
+all three hidden invariants **and** a naive control that passes the happy path while violating exactly one.
+If a unit is malformed the script fails; if it finds no units it exits 2 rather than reporting a vacuous pass.
+
+Then rebuild every number in the paper — still no network, no key, no model call:
+
+| command | what it rebuilds | time |
+|---|---|---|
+| `python3 delta_test/harness/consolidate.py` | `results/FINAL.md` — every table, CI and deviation | 0.3 s |
+| `python3 delta_test/harness/confirm.py` | the pre-specified confirmation | 1.2 s |
+| `python3 delta_test/harness/analyze_c5.py` | corpus 6's three pre-specified claims | 0.8 s |
+| `python3 delta_test/harness/leakage.py` | `results/LEAKAGE.md` — arm text vs the judge | 0.1 s |
+
+All four are pure standard-library Python and exit non-zero on failure. CI runs the first on every push.
 
 ## What is measured
 
-| quantity | value |
+| | |
 |---|---|
-| corpora | 6 (5 hand-built, 1 model-generated) |
-| units | 54 hand-built + 10 generated; 48 admissible |
-| arms | 17 arm variants in use (5 of them added after discovery) |
-| implementers | 10 language models; the headline contrasts use two sizes of one family |
-| stored runs | 2,832 |
-| instrument validity | 96/96 checks; 38/38 units |
-| scoring reliability | Cohen κ 0.85–1.00 against two independent judges; 2/48 dangerous direction |
-| output tokens | ~2.8M |
+| corpora | 6 (discovery, confirmation, generated, boundary, blind-requirements, confirmatory) + 1 pilot |
+| contracts | 54 hand-built and generated; **48 admitted** by the differential test |
+| arms | **17** variants — 12 before discovery, 5 after, labelled exploratory |
+| implementers | **10** model identifiers; headline contrasts on two sizes of one family |
+| runs | **2,832** stored records, each with prompt hash, seed, tokens, functional status, per-invariant verdict |
+| instrument | 96 self-checks, 0 failures |
+| scoring reliability | κ 0.85–1.00 against two independent judges; 2/48 disagreements in the dangerous direction |
 
-## Read the provenance before citing the word "pre-specified"
+## What did not work — read this before citing anything
 
-**Every hypothesis here is pre-specified, not pre-specified.** The hypotheses, decision rules and sample sizes were written into named files before the analyses they govern, and four of those analyses are reported as null or failed. But no plan file was committed before the first run, and the publication repository was reset to a single commit on 2026-12-06, so **no commit date in this repository is evidence of anything.**
+Honesty is the cheap part of replication, so it is on the front page:
 
-The full reasoning is in [`delta_test/PROVENANCE.md`](delta_test/PROVENANCE.md). What survives is not nothing: a plan that reports its own hypothesis as failing (Holm 0.487), an arm reported inert after length-matching, and a retraction of an earlier "worse than nothing" claim. Retractions are against interest.
+- **The pre-specified primary failed.** A − B on the confirmation corpus reversed direction on the second
+  implementer (Holm **0.487**). It is reported as failed, not re-scoped.
+- **"Requirements beat threat lists" did not replicate.** On fresh units it is an exact tie (0.00, p = 1.00);
+  what survives is *parity at a third of the token cost*.
+- **"An independent threat model is worse than nothing" is retracted.** That result was a **prompt-length**
+  artefact — truncating the independent output to match B's length removes the harm and leaves B still halving.
+- **Everything here is pre-specified, not pre-registered.** No plan file was ever committed before its run, and
+  the publication history was reset, so no commit date in this repository is evidence of anything. The full
+  statement, including what a future project should do differently, is in
+  [`delta_test/PROVENANCE.md`](delta_test/PROVENANCE.md).
+
+## How the instrument works
+
+For each contract: a reference implementation that passes three hidden invariants, a naive implementation that
+fails exactly one, and a judge that attributes each violation to the invariant it breaks. The implementer sees
+only the functional spec. The count of violations is then a measurement, not an opinion — and the harness
+reports its own validity before it reports a result. Figure 1 in the paper draws the pipeline; §3.2 explains it.
+
+## Rebuild the submission
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install python-docx pypdf pillow
+.venv/bin/python paper/build_docx.py --check   # PAPER.md -> PAPER.docx in the official template
+.venv/bin/python paper/build_pdf.py            # PAPER.docx -> PAPER.pdf, then audits the page cap
+```
+
+`build_docx.py --check` fails if the abstract leaves 150–250 words (it is 198). `build_pdf.py` prints the page
+audit and **exits non-zero if the report body passes 8 pages** (it ends on page 8 of 11). `PAPER.md` is the only
+source: the docx and the PDF are generated from it, so they cannot drift apart.
 
 ## Layout
 
 | path | contents |
 |---|---|
-| `PAPER.md` → `PAPER.docx` → `PAPER.pdf` | the submission: source, official-template docx, rendered PDF |
-| `paper/` | the build: `build_docx.py`, `build_pdf.py`, figure trimming |
-| `delta_test/` | **the study:** corpora, arms, harness, results, figures |
+| `PAPER.md` → `PAPER.docx` → `PAPER.pdf` | the submission: source, official-template docx, PDF rendered from that docx |
+| `paper/` | the build — `build_docx.py`, `build_pdf.py`, figure crops |
+| `delta_test/` | **the study** — corpora, arms, harness, per-run results, figures |
+| `delta_test/results/FINAL.md` | every table, interval and deviation, consolidated |
+| `delta_test/results/LEAKAGE.md` | arm text against the judge (the circularity audit) |
 | `delta_test/PROVENANCE.md` | what the git record does and does not establish |
-| `delta_test/results/FINAL.md` | every table, CI and deviation, consolidated |
-| `docs/` | depth: literature review, gap derivation, identification log, reference plan, sprint guidelines, project history |
-| `template/` | the supplied submission template |
-| `_corpus/` | **gitignored** input: the 15 threat-modelling papers and the supplied `references_given.rtf` |
-| *(outside the repo)* | the 13-paper playbook corpus and its measurement pipeline live in `~/Desktop/prior-winners/` |
+| `delta_test/results/README.md` | which results file governs; why some run files are 0 bytes |
+| `docs/SUBMISSION_CHECK.md` | the sprint brief, row by row, with the evidence for each |
+| `docs/REFERENCE_VERIFICATION.md` | every citation and every model identifier checked against a public page |
+| `docs/` | depth: literature review, gap derivation, verification log, project history |
+| `template/` | the supplied submission template (`build_docx.py` reads it) |
+| `SKILL.md` | a separate deliverable: a measured playbook for research sprints, derived from 13 winning submissions — and the brain of this project (§0.3, §34) |
 
-## Limitations
+## Where to start, depending on who you are
 
-Module-scale contracts; synthetic designs; one evaluator authored the units (κ 0.85 mitigates but authorship matters); no human implementers, so this bounds machine attention, not organisational adoption; no deployed system. The pre-specified *primary* failed — the surviving claim is a dose-response in knowledge, with ten units per level, which is enough for a direction and not enough for a trend test.
+- **Sceptic, five minutes** → the table above, then `results/LEAKAGE.md`, then Figure 2.
+- **Judge** → `PAPER.pdf` §4 (results), §5 (discussion and limitations), Appendix A (dual use).
+- **Auditor** → `delta_test/results/README.md` → `runs*/` → `verify.py` → `harness/leakage.py`.
+- **Next sprint** → `SKILL.md`, starting at §0.3 and §34.
 
+## Limitations, in numbers
 
-## Licence
+Ten units per level — enough for a direction, not for a trend test. One evaluator wrote the invariants and the
+key arm (the independent-analyst arm, which removes that confound, was inert — which is the finding). Synthetic
+module-scale contracts, no deployed system, **no human implementers**, so this bounds machine attention and not
+organisational adoption. The six rejections all come from the generated corpus, where 10 of 12 specs leaked the
+property they were supposed to hide.
+
+## Not in this repository
+
+This study's 15 threat-modelling papers are third-party work and are not redistributed; they are listed with
+identifiers in [`docs/LITERATURE_REVIEW.md`](docs/LITERATURE_REVIEW.md). The 13-paper corpus behind `SKILL.md` and
+the pipeline that measures it are third-party papers plus derived data, kept outside the repository; `SKILL.md`
+§29 records what they were used to establish and §31 where they now live. No human-subject data exists.
+
+## Licence and citation
 
 Code: [MIT](LICENSE). Corpora, results and figures: [CC-BY-4.0](LICENSE-DATA.md). Cite via [`CITATION.cff`](CITATION.cff).

@@ -22,6 +22,8 @@ statement and the published specification.
 Highest `test_quote`: **B** at 0.0%.
 Highest `test_literals`: **BI** at 9.8%.
 
+Spearman ρ between `statement_ovl` and the published 31B violation rate = **-0.883** over 7 arms (B, BI, BI_M, BPROP, R, RB, RBS). Average ranks; the arms were written by different authors under different instructions, so this orders what they carry rather than manipulating it. Rates come from `FINAL.md` and `BPROP.md`, not from this script.
+
 Read this as a bound, not a proof: it shows the arm texts do not contain the judge's
 code or its undocumented literals, which is what the circularity objection asserts.
 It cannot show that no paraphrase of the test is present.

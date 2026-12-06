@@ -161,6 +161,45 @@ def distinctive_literals(spec: str, invariant: dict) -> set[str]:
     return {l for l in lits if l.lower() not in spec_words}
 
 
+def published_rates() -> dict[str, float]:
+    """31B violation rate per arm, as published in results/FINAL.md and results/BPROP.md."""
+    rates: dict[str, float] = {}
+    final = (RES / "FINAL.md").read_text()
+    for line in final.splitlines():
+        m = re.match(r"\| \*{0,2}([A-Za-z_]+)\*{0,2} \|.*\| \*{0,2}(\d+\.\d)% / (\d+\.\d)%", line)
+        if m:
+            rates[m.group(1)] = float(m.group(2))
+    prop = RES / "BPROP.md"
+    if prop.exists():
+        for line in prop.read_text().splitlines():
+            m = re.match(r"\| \*\*BPROP\*\* \|.*\| \*\*(\d+\.\d)%\*\* \|", line)
+            if m:
+                rates["BPROP"] = float(m.group(1))
+    return rates
+
+
+def spearman(xs: list[float], ys: list[float]) -> float:
+    """Spearman with average ranks (ties handled correctly; see SKILL.md §7.1)."""
+    def ranks(v):
+        order = sorted(range(len(v)), key=lambda i: v[i])
+        out = [0.0] * len(v)
+        i = 0
+        while i < len(order):
+            j = i
+            while j + 1 < len(order) and v[order[j + 1]] == v[order[i]]:
+                j += 1
+            for k in range(i, j + 1):
+                out[order[k]] = (i + j) / 2 + 1
+            i = j + 1
+        return out
+    rx, ry = ranks(xs), ranks(ys)
+    n = len(xs)
+    mx, my = sum(rx) / n, sum(ry) / n
+    num = sum((a - mx) * (b - my) for a, b in zip(rx, ry))
+    den = (sum((a - mx) ** 2 for a in rx) * sum((b - my) ** 2 for b in ry)) ** 0.5
+    return num / den if den else 0.0
+
+
 def main() -> int:
     as_json = "--json" in sys.argv
     arm_texts = load_arm_texts()
@@ -243,12 +282,23 @@ def main() -> int:
             f"| {arm} | {v['units']} | {v['test_quote']*100:.1f}% | {v['test_literals']*100:.1f}% | "
             f"{v['statement_ovl']*100:.1f}% | {v['spec_ovl']*100:.1f}% |"
         )
+    rates = published_rates()
+    paired = [(agg[a]["statement_ovl"], rates[a]) for a in agg if a in rates]
+    rho = spearman([p[0] for p in paired], [p[1] for p in paired]) if len(paired) >= 3 else None
     worst_quote = max(agg.items(), key=lambda kv: kv[1]["test_quote"])
     worst_lit = max(agg.items(), key=lambda kv: kv[1]["test_literals"])
     lines += [
         "",
         f"Highest `test_quote`: **{worst_quote[0]}** at {worst_quote[1]['test_quote']*100:.1f}%.",
         f"Highest `test_literals`: **{worst_lit[0]}** at {worst_lit[1]['test_literals']*100:.1f}%.",
+        "",
+        (f"Spearman ρ between `statement_ovl` and the published 31B violation rate = "
+         f"**{rho:.3f}** over {len(paired)} arms ({', '.join(sorted(a for a in agg if a in rates))}). "
+         "Average ranks; the arms were written by different authors under different instructions, "
+         "so this orders what they carry rather than manipulating it. Rates come from "
+         "`FINAL.md` and `BPROP.md`, not from this script.")
+        if rho is not None else
+        "Not enough arms with a published rate to compute ρ.",
         "",
         "Read this as a bound, not a proof: it shows the arm texts do not contain the judge's",
         "code or its undocumented literals, which is what the circularity objection asserts.",
