@@ -130,7 +130,7 @@ source: the docx and the PDF are generated from it, so they cannot drift apart.
 | `docs/REFERENCE_VERIFICATION.md` | every citation and every model identifier checked against a public page |
 | `docs/` | depth: literature review, gap derivation, verification log, project history |
 | `template/` | the supplied submission template (`build_docx.py` reads it) |
-| `SKILL.md` | a separate deliverable: a measured playbook for research sprints, derived from 13 winning submissions — and the brain of this project (§0.3, §34) |
+
 
 ## Where to start, depending on who you are
 
