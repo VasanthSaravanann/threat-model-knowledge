@@ -54,7 +54,7 @@ def holm(ps):
 
 L=["# Statistics — three estimands, cluster bootstrap, multiplicity",""]
 PRIMARY=["gemma-4-31b-it","claude-haiku-5-5"]
-CONTRASTS=[("A","B"),("A","E"),("B","F")]   # pre-registered
+CONTRASTS=[("A","B"),("A","E"),("B","F")]   # pre-specified
 EXTRA=[("A","R"),("A","BP"),("B","R"),("A","M"),("B","M"),("A","X"),("B","X"),("A","C"),("A","D"),("A","G"),("A","H")]
 by=collections.defaultdict(list)
 for r in rows: by[norm(r)].append(r)

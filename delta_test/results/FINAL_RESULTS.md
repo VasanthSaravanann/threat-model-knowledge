@@ -18,7 +18,7 @@ Primary outcome: intention-to-treat (a module that does not run counts as insecu
 
 ## 2. What survives correction
 
-Three contrasts were pre-registered (A−B, A−E, B−F). Holm-adjusted over six tests (two implementers):
+Three contrasts were pre-specified (A−B, A−E, B−F). Holm-adjusted over six tests (two implementers):
 
 | implementer | contrast | mean Δ (viol/run) | 95% CI | raw p | Holm p |
 |---|---|---|---|---|---|
@@ -29,7 +29,7 @@ Three contrasts were pre-registered (A−B, A−E, B−F). Holm-adjusted over si
 | haiku | A−E | +0.39 | [−0.08, +0.92] | 0.242 | 0.564 |
 | haiku | B−F | −0.28 | [−0.58, +0.00] | 0.188 | 0.564 |
 
-**No pre-registered contrast survives Holm correction at 12 units.** The point estimates are consistent in direction across two independent families; the intervals include zero after correction. That is the headline, and it is reported as such.
+**No pre-specified contrast survives Holm correction at 12 units.** The point estimates are consistent in direction across two independent families; the intervals include zero after correction. That is the headline, and it is reported as such.
 
 ## 3. What does survive — exploratory, unadjusted
 

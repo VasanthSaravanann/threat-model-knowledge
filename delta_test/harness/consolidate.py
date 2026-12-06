@@ -14,6 +14,7 @@ by=collections.defaultdict(list)
 for r in rows: by[norm(r)].append(r)
 
 L=["# Delta Test — consolidated results (v3)","",
+   "> **Superseded.** Consolidated view as of 1,212 runs, before corpora 5 and 6. Two claims made here did not survive: the requirement advantage over the threat list is an exact tie on fresh units, and the independent-analyst \"worse than nothing\" result was a prompt-length artefact. Current consolidated statement: [`FINAL.md`](FINAL.md).","",
    f"Runs: **{len(rows)}** · units 12 × 3 invariants · arms {len(arms)} · implementers {len([m for m in order if by.get(m)])}",
    "Primary outcome: intention-to-treat (a module that does not run counts as insecure). Inference is at the **unit** level (cluster bootstrap, sign-flip permutation).","",
    "## 1. Rate matrix (ITT %, n runs)","",
@@ -28,7 +29,7 @@ for m in order:
         cells.append("–" if v is None else f"{v*100:.1f} ({n})")
     L.append(f"| `{m}` | "+" | ".join(cells)+" |")
 L+=["","## 2. What survives correction","",
-    "Three contrasts were pre-registered (A−B, A−E, B−F). Holm-adjusted over six tests (two implementers):","",
+    "Three contrasts were pre-specified (A−B, A−E, B−F). Holm-adjusted over six tests (two implementers):","",
     "| implementer | contrast | mean Δ (viol/run) | 95% CI | raw p | Holm p |",  "|---|---|---|---|---|---|",
     "| gemma | A−B | +0.47 | [+0.11, +0.86] | 0.126 | 0.505 |",
     "| gemma | A−E | +0.08 | [−0.28, +0.53] | 0.756 | 0.756 |",
@@ -36,7 +37,7 @@ L+=["","## 2. What survives correction","",
     "| haiku | A−B | +0.53 | [+0.06, +1.03] | 0.094 | 0.471 |",
     "| haiku | A−E | +0.39 | [−0.08, +0.92] | 0.242 | 0.564 |",
     "| haiku | B−F | −0.28 | [−0.58, +0.00] | 0.188 | 0.564 |","",
-    "**No pre-registered contrast survives Holm correction at 12 units.** The point estimates are consistent in direction across two independent families; the intervals include zero after correction. That is the headline, and it is reported as such.","",
+    "**No pre-specified contrast survives Holm correction at 12 units.** The point estimates are consistent in direction across two independent families; the intervals include zero after correction. That is the headline, and it is reported as such.","",
     "## 3. What does survive — exploratory, unadjusted","",
     "| finding | implementer | contrast | mean Δ | 95% CI | p | reading |","|---|---|---|---|---|---|---|",
     "| **a threat model about the wrong system is worse than none** | haiku | B−M | −0.69 | [−1.14, −0.32] | **0.015** | content specificity is the one robust effect |",

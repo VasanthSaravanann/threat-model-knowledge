@@ -39,7 +39,7 @@ def holm(ps):
         v=min(1,(m-k)*ps[i]); v=max(v,prev); out[i]=v; prev=v
     return out
 
-L=["# Confirmatory results — held-out corpus (pre-registered)","",
+L=["# Confirmatory results — held-out corpus (pre-specified)","",
    f"Runs scored: **{len(rows)}** · units 12 · arms 7 · implementers 2 · seeds 3","",
    "Pre-registration: `PRE_REGISTRATION.md` (H1 primary = A−B, Holm over two implementers).","",
    "## Coverage",""]

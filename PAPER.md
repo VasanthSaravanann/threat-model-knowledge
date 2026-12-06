@@ -42,7 +42,7 @@ We run that comparison and add the control the design needs: the same security c
 
 ### 3.1 Corpora
 
-Six corpora, 54 module contracts in total, 48 accepted. Discovery and confirmation: 12 contracts each — functional-only specifications of 43–85 words, with the three security properties hidden from every implementer. Boundary: 8 contracts whose hazard is reachable only by abusing a legitimate feature, built to give anticipation its best chance. Generated: 12 Adaption-authored contracts. Confirmatory: 10 fresh units, pre-specified with three declared claims. No specification names its own invariants; leakage is measured (§4.7).
+Six corpora, 54 module contracts in total, 48 accepted. Discovery and confirmation: 12 contracts each — functional-only specifications of 43–85 words, with the three security properties hidden from every implementer. Boundary: 8 contracts whose hazard is reachable only by abusing a legitimate feature, built to give anticipation its best chance. Generated: 12 Adaption-authored contracts. Confirmatory: 10 fresh units with three declared claims. Blind requirements: no new contracts — the 24 units of corpora 1–2 re-read with artefacts written blind, which is how information is separated from framing. No specification names its own invariants; leakage is measured (§4.7).
 
 ### 3.2 The instrument
 
@@ -55,7 +55,7 @@ The outcome is a per-run count of hidden-invariant violations, computed on the a
 
 ### 3.3 Arms
 
-A design-only (nothing) · **B** expert STRIDE threat model written by the author who defined the invariants · **R** the same security content rewritten as requirement lines · **E** length-matched generic checklist · **F** ablated model · **M** matched-shape model for another system · **X** B plus six false threats · **C**, **D** LLM-generated models · **BP** independently authored · **G** agentic taxonomy · **H** B plus a test warning. Added after discovery and labelled exploratory: **RB** generic requirements written blind · **RBS** mechanism-level requirements written blind · **BI** an independent STRIDE model that never saw the invariants · **BI_M** the same output length-matched to B · **BPROP** the three properties without their acceptance criteria. Seventeen arm variants in total; the exact texts are in `delta_test/arms/`, and Appendix B characterises them.
+A design-only (nothing) · **B** expert STRIDE threat model written by the author who defined the invariants · **R** the same security content rewritten as requirement lines · **E** length-matched generic checklist · **F** ablated model · **M** matched-shape model for another system · **X** B plus six false threats · **C**, **D** LLM-generated models · **BP** independently authored · **G** agentic taxonomy · **H** B plus a test warning. Added after discovery and labelled exploratory: **RB** generic requirements written blind · **RBS** mechanism-level requirements written blind · **BI** an independent STRIDE model that never saw the invariants · **BI_M** the same output length-matched to B · **BPROP** the three properties without their acceptance criteria. Seventeen arm variants in total; texts in `delta_test/arms/`, characterised in Appendix B.
 
 ### 3.4 Implementers and sampling
 
@@ -176,7 +176,7 @@ The security benefit is paid for in functional reliability (Table 7):
 | gpt-5.6-luna | 26.7% → 5.6% | 91% → **60%** |
 | 26B, boundary corpus | 24.2% → 83.3% | 82% → **20%** |
 
-An artefact that names mechanisms makes models write code that fails to run — a real adoption cost, reported here rather than in a footnote.
+An artefact that names mechanisms makes models write code that fails to run — an adoption cost reported here, not in a footnote.
 
 Generated corpora are half-usable: yield 6/12, two references wrong about their own invariant, and **10/12 generated specifications state the security property in prose**, dropping the baseline to 11–17% and leaving no headroom. A generation prompt must forbid security content in the specification.
 

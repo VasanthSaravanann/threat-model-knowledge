@@ -60,6 +60,6 @@ L.append(f"| A − R | {fmt(('gemma-4-31b-it','A','R'))} | {fmt(('gemma-4-26b-a4
 L+=["","## Verdict",
     "**Generic requirements written from the spec alone do nothing** (A−R_blind ≈ 0 on both implementers, and worse than the threat model on the 31B model). **The active ingredient is specificity to the mechanism**, not register and not the act of threat modelling: a generic line ('the module shall validate all inputs') is inert, while a line naming the exact check is worth 0.7–0.8 violations per run.",
     "",
-    "The pre-registered H1 asked whether threat modelling carries information requirement-writing does not. The answer, measured: it carries *specificity*, and blind requirement-writing does not produce it. When that specificity is present, the imperative form is the better container (R beats B by 0.31, p 0.015)."]
+    "The pre-specified H1 asked whether threat modelling carries information requirement-writing does not. The answer, measured: it carries *specificity*, and blind requirement-writing does not produce it. When that specificity is present, the imperative form is the better container (R beats B by 0.31, p 0.015)."]
 open("results/RBLIND.md","w").write("\n".join(L)+"\n")
 print("\n".join(L))

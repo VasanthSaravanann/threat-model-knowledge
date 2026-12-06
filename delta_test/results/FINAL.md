@@ -1,17 +1,23 @@
 # Consolidated results — six corpora, one surviving claim
 
-| corpus | units | accepted | runs | role |
-|---|---|---|---|---|
-| 1 discovery | 12 | 12/12 | 1,199 | exploratory |
-| 2 confirmation | 12 | 12/12 | 504 | pre-specified (H1 failed) |
-| 3 Adaption-authored | 12 | 6/12 | 120 | yield + spec leakage |
-| 4 boundary | 8 | 8/8 | 160 | conditional (tie) |
-| 5 blind requirements | 24 | — | 281 | specificity |
-| 6 confirmatory | 10 | 10/10 | 240 | **pre-specified, 3 claims** |
-| 6b blind-specificity | 10 | — | 58 | pre-specified (H1 failed) |
-| 6c independent analyst | 10 | — | 117 | authorship + length control |
-| 6d property knowledge | 10 | — | 60 | **knowledge gradient** |
-| **total** | **54** | **48/54** | **2,832** | |
+| corpus | directory | new units | accepted | runs | role |
+|---|---|---|---|---|---|
+| 0 pilot | `runs/` | — (re-reads 8 of corpus 1) | — | 68 | superseded by corpus 1; one model, 3B local |
+| 1 discovery | `runs2/` | 12 | 12/12 | 1,212 | exploratory |
+| 2 confirmation | `runs3/` | 12 | 12/12 | 504 | pre-specified (H1 failed) |
+| 3 Adaption-authored | `runs4/` | 12 | 6/12 | 120 | yield + spec leakage |
+| 4 boundary | `runs5/` | 8 | 8/8 | 160 | conditional (tie) |
+| 5 blind requirements | `runs6/` | — (re-reads 24 from corpora 1–2) | — | 288 | specificity, information test |
+| 6 confirmatory + 6b/6c/6d | `runs7/` | 10 | 10/10 | 480 | **pre-specified, 3 claims**; blind-specificity 6b, independent analyst 6c, knowledge gradient 6d |
+| **total** | | **54** | **48/54** | **2,832** | |
+
+**How to check this table.** Every row's run count is the number of `.json` records in that
+directory (`ls delta_test/results/runs*/*.json | wc -l`), and the column sums to the total:
+68 + 1,212 + 504 + 120 + 160 + 288 + 480 = 2,832. The `new units` column counts contracts,
+not runs, so the reused-unit corpora (0, 5) contribute zero and the column sums to 54, of
+which 48 were admitted. An earlier version of this table split corpus 6 into four rows
+(6/6b/6c/6d) with analysis subsets — 1,199, 281, 475 — that did not sum to its own total;
+those subsets came from per-stage reports, and the counts here are the ones that reconcile.
 
 Counted from the run records rather than from the plan: **17 arm identifiers** appear across 2,832 runs (15 arm-text files in `../arms/`; some arms are rendered inline), and **10 implementer identifiers** were used (nine across the discovery corpora, two gemma variants — 31B and 26B — for the later corpora). The headline contrasts below all hold one implementer fixed, and are checked on both gemma sizes.
 
