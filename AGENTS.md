@@ -11,7 +11,11 @@ python3 -m venv /tmp/docxenv && /tmp/docxenv/bin/pip install python-docx pypdf p
 ```
 
 `PAPER.md` is the single source. The docx carries the official Apart Research template;
-the PDF is rendered from the same parsed blocks so the two cannot drift.
+the PDF is converted from that docx, so the two cannot drift.
+
+Two build artefacts are not byte-stable and do not need to be: `PAPER.docx` embeds a
+document timestamp (a rebuild changes one byte), and `PAPER.pdf` embeds a `/CreationDate`.
+The PDF's *text* is identical across rebuilds — compare `pymupdf` text extraction, not md5.
 
 ## Check the study
 
