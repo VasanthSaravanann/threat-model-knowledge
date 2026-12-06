@@ -11,8 +11,14 @@ description: >-
   self-scoring before submission. Triggers on "Apart Research",
   "hackathon paper", "sprint submission", "research gap", "novelty", "how to write the
   paper", "judging rubric", "winner", "pick a project", "asset audit", "why did this win",
-  and on any request to review or strengthen a research write-up for a competition.
+  and on any request to review or strengthen a research write-up for a competition. This file is
+  also the brain of the executed project in this repository (a six-corpus study of threat-model
+  effectiveness): start at §0.3, and §34 for which rules the project tested and how they fared.
 metadata:
+  project: >-
+    Whose Knowledge Is the Threat Model? — the executed six-corpus study in this
+    repository (2,832 runs, 17 arms, 10 models). Read §0.3 first, then §34 for the
+    crosswalk between this playbook and what the project actually measured.
   corpus: 13 Apart Research winning submissions (130 pages, 40,406 words)
   measured: sentence length, numeral density, section budgets, figure/table counts,
     raster-vs-vector figures, abstract sentence coding, experimental design matrix,
@@ -20,7 +26,7 @@ metadata:
     reconstructed table payload, exact permutation tests of tier separation,
     the 100-point gate applied to its own corpus
   companion: DOSSIER_TEMPLATE.md (fill-in project dossier)
-  version: "4.0.0"
+  version: "4.2.0"
 ---
 
 # How to Win an Apart Research Sprint
@@ -32,11 +38,13 @@ metadata:
 
 ### Project state
 
-Last updated: 2026-12-06 · Phase: **published** · Version 4.1.0
+Last updated: 2026-12-06 · Phase: **published** · Version 4.2.0
 
 **Repository:** <https://github.com/VasanthSaravanann/threat-model-knowledge> — public, `main`, one initial commit dated 2026-12-06 (S-022). The earlier remote `apart_research` was deleted and its 24-commit history replaced at the owner's instruction; S-016 and S-017 are **superseded** and kept for the record.
 
 This file is both the skill and the project's only brain. **Current state:** the playbook is complete through five passes. Passes 1–4 derived rules from the corpus; pass 5 (§29) audited the rules against the corpus and deleted one that failed. What works: every quantitative claim in §1–§28 has been re-measured or is flagged as inference, and the two scripts in `_measure/` rebuild §29's numbers offline. What does not: there is **no losing set**, so no property in this file is known to be necessary rather than merely common; the tier labels used to validate the scoring gate are my own judgement; and the corpus selection rule was never recorded. Confidence: high on the descriptive measurements, moderate on the prescriptions, low on anything causal.
+
+**Read in this order:** §0.3 (what this project is), §34 (which of these rules it actually tested), then the section the task needs.
 
 **Next actions and blockers:** §29.5, §30.6, and §33. The three that need something external — a losing set, event placements, a second coder — are listed in §33 and cannot be closed by analysis. Publication is no longer a blocker. Two new blockers are created by the reset in S-022: the pre-registered wording has to stay out of every document (S-021), and the PDF must be re-checked after any edit to `PAPER.md` because the 8-page cap is now a live constraint on a document that is rebuilt, not hand-edited.
 
@@ -67,7 +75,24 @@ If you only have ten minutes before starting, do these seven things in order:
 6. Decide the **artifact**: repo, demo, dataset, dashboard, memo. 9 of 13 winners linked one of their own (§1.3).
 7. Budget words now: **body 40%, apparatus 60%**. → §2.2
 
-### 0.3 Hard rules (violating any of these loses more points than any polish gains)
+### 0.3 This project, in one place (read this before the playbook)
+
+The playbook below was written from 13 winning submissions. This repository then **executed it**, and that execution is the project: *Whose Knowledge Is the Threat Model?* — a six-corpus study of what a threat-assurance artefact must know before it changes the code built from it.
+
+| | |
+|---|---|
+| **Claim** | The measured value of an assurance artefact is the share of the property the judge tests that the artefact carries. Generic categories carry none; precise mechanisms written blind carry none; the property without its acceptance criterion carries about half. |
+| **The six numbers** | nothing 40.0% · generic requirements 43.3% · precise mechanisms, blind 38.9% · independent model, length-matched 34.4% · property without acceptance 27.8% · property with acceptance 20.0% (violation rates, 31B implementer) |
+| **Scale** | 6 corpora + 1 pilot · 54 contracts, 48 admitted · 17 arm variants · 10 implementers · 2,832 runs · 96 instrument checks · κ 0.85–1.00 |
+| **The field's metric fails** | 83% nominal coverage for a generic requirement, which still lets 18.0% of the invariants it names fail — 4.6× the mechanism-level arm at equal coverage |
+| **What failed** | the pre-specified primary (A−B, Holm 0.487); the requirement-beats-threat-list claim (exact tie on fresh units); an earlier "independent model is worse than nothing" claim, retracted as a prompt-length artefact |
+| **The objection, answered** | "you told the model the test" — no arm quotes the judge (0.0% of arm lines), judge-literal coverage 1.4–9.8% is anti-predictive, property-statement overlap orders the arms at ρ = −0.89. `delta_test/harness/leakage.py`, Table 8 |
+| **Where the evidence is** | `delta_test/results/FINAL.md` (consolidation) · `results/runs*/` (2,832 records) · `results/LEAKAGE.md` · `PAPER.pdf` (8-page body) · `docs/REFERENCE_VERIFICATION.md` (every citation and model checked against a public page) |
+| **What to open first** | `python3 delta_test/harness/verify.py` → 96 checks, 0 failures. Then `PAPER.pdf` §4. |
+
+**Load map — do not read all 3,000 lines.** Task "write or judge a sprint submission" → §1–§2, §7, §30.1. Task "find a gap" → §3–§4, §15. Task "design an experiment that will survive review" → §16, §28.2, §34. Task "understand this project" → §0.3, §28, §29, §33, §34. Task "check a number" → §0.3's table, then the file it names.
+
+### 0.4 Hard rules (violating any of these loses more points than any polish gains)
 
 | # | Rule | Why (from corpus) |
 |---|---|---|
@@ -79,7 +104,7 @@ If you only have ten minutes before starting, do these seven things in order:
 | R6 | **State the blind spot yourself.** A limitations subsection that maps where the method *cannot* work reads as mastery, not weakness. | §5.4 of the exemplar is titled "What the test cannot see" and is a contribution, not a confession. |
 | R7 | **Never apologize in the artifact.** No "made in a hurry", no "unfortunately", no "modest". | One winner writes "(The diagrams were made in a hurry. Kindly excuse their simplicity.)" — it survived on the idea, but it cost credibility it did not need to spend. |
 
-### 0.4 What this skill is not
+### 0.5 What this skill is not
 
 - It is not a template to fill in mechanically. Genre fidelity beats formatting.
 - It is not advice for a NeurIPS submission. Sprint papers are judged in minutes by people who may read only the abstract, one figure, and your demo.
@@ -2642,6 +2667,13 @@ Three claims in the file were corrected by this table: §12.3 item 7 (sentence l
 - Effect: Closes the four brief failures recorded in S-019. The paper is now generated from one source (`PAPER.md`), so the docx and the PDF cannot drift, and the 8-page cap is measurable after every edit rather than estimated.
 - Next: verify the docx itself paginates ≤ 8 body pages in a real word processor, not only in the HTML render; the HTML is a faithful proxy, not the artifact.
 
+### S-031 · 2026-12-06 · SKILL.md re-framed around this project, with nothing removed — [STEP]
+- Did: Added §0.3 (the project in one place: claim, the six rates, scale, what failed, the objection answered, where the evidence is, and a load map so a future session need not read 3,000 lines) and §34 (crosswalk of fourteen playbook rules against what the project measured: six held, three the project violated, three failed or needed fixing, two reversed a claim). Renumbered the two sections that followed, updated frontmatter, changelog, state pointer and the one-page card.
+- Result: 3,023 → 3,086 lines; 49 lines added, 4 changed (two version strings, two heading numbers). Paragraph-set diff against the pre-edit file shows **no other line removed**.
+- Evidence: `python3` set-diff of `/tmp/SKILL.before.md` vs `SKILL.md` → `removed lines: 4, added lines: 49`, and all four removals are the intended edits.
+- Effect: The file now answers "what did this project do, and which of its own rules did it follow?" in one page, while every pass log (§12, §20, §26–§29), every failure entry (S-001–S-030) and every measured table are untouched. Three evidence citations in §34 were corrected before commit (units-vs-runs pointed at S-024 instead of §5.1/§16.3; the retraction pointed at S-021 instead of §4.3).
+- Next: none.
+
 ### S-030 · 2026-12-06 · The evidence file did not add up, and two generators undid a correction — [FIX]
 - Did: Re-ran everything from a clean state and compared each artefact against the others: the PDF against `PAPER.md`, `FINAL.md` against the run directories, and the generators against the files they write.
 - Result: Three defects. (i) **`FINAL.md`'s per-corpus run counts summed to 2,739 while its own total row said 2,832** — a 93-run gap made of the 68-run pilot (unlisted), plus 13/7/5 records in `runs2`/`runs6`/`runs7` that the analysis subsets had excluded without saying so. The table is now counted from the directories (68 + 1,212 + 504 + 120 + 160 + 288 + 480 = 2,832), carries a `directory` column, and its `units` column no longer double-counts the two corpora that re-read existing units (it summed to 78 against a stated 54). (ii) **`confirm.py` rewrote `CONFIRMATORY.md` with "pre-registered"**, undoing S-023 every time it ran, and **`consolidate.py` rewrote `FINAL_RESULTS.md` without the superseded banner** added in S-027. (iii) The paper's §3.1 said "six corpora" and then enumerated five — the blind-requirements corpus was missing from the list.
@@ -2903,6 +2935,8 @@ All four run offline and rebuild every number in §29, §30.1 and §7.2. **They 
 | 3.0.0 | — | Sections 0–26: corpus teardown, five genres, novelty algebra, gap engine, 48-hour build order, win tracks, exhibit device, effort signalling |
 | 3.1.0 | — | §27: out-of-sample test on a threat-modelling corpus; adds G6 (published absence), survey attribution, closest-rival sweep; reconciles the official 3×5 rubric |
 | 3.2.0 | — | §28: development log from an executed project; 13 failures with root cause, cost and rule |
+| **4.2.0** | **2026-12-06** | **Project-first edition.** Adds §0.3 (this project in one place, with a load map so the file need not be read whole) and §34 (crosswalk: fourteen rules against what the project measured — six held, three the project itself violated, three failed or needed fixing, two reversed a claim). No rule deleted, no log entry rewritten. |
+| **4.1.0** | **2026-12-06** | Publication reset: `_corpus/` for gitignored input, `docs/` for depth, `paper/` for the build; the submission is generated from `PAPER.md` into the official template. No rule changed. |
 | **4.0.0** | **2026-12-01** | **§29–§32. Validated the skill against its own corpus.** Deleted the 70-point threshold (§7.1, falsified: 1/13 clear it). Demoted the 100-point score to a checklist (ρ=0.53, 8 tier inversions). Corrected the sentence-length claim (§12.3 item 7, p=0.232) and the exemplar's table count (10 → 21). Re-budgeted the body for the real 8-page cap and the mandatory theory-of-change paragraph (§2.2). Migrated the survey-attribution rule into §2.16 and units-vs-runs into §16.3, where they had never landed. Assigned paper 6 a tier. Added §30: artifact rubric, cost model, statistics minimum, team split, no-artifact fallback, sampling frame. Added §31 file map and §32 changelog. **Corrected the artifact count 11 → 9** (§1.3 footnote 3) after finding it repeated unverified in six places. **Demoted §7.2's hard fails to a reading checklist** after testing them as detectors: only the apology grep is string-exact. Added §33: open questions, next actions, kill criteria, risks. **Marked §19.1's score-per-hour table as unmeasured** after failing to reconcile it with the executed project's log. |
 
 **Amendments are recorded at the point of the rule**, not only here: a reader who lands on §7.1 or §12.3 sees the correction inline.
@@ -2961,7 +2995,48 @@ This project stops, or gets rewritten, if any of the following happens:
 
 ---
 
+## 34. Crosswalk — this playbook against this project
+
+Every rule below was written from the corpus, then used, and the outcome is measured. This
+is the section that makes the rest of the file checkable: a rule with a "held" row has been
+tested by an executed project; a rule with a "failed" row has been tested and did not
+transfer; a rule with a "violated" row was tested and the project broke it, which is the
+most useful row of all.
+
+| # | Rule (where it lives) | What this project did | Outcome | Evidence |
+|---|---|---|---|---|
+| 1 | Reproduce from a clean clone with one command (§7.2 fail 8) | `python3 delta_test/harness/verify.py` — no network, no key, no model call; fails rather than reporting a vacuous pass (a cwd bug once made it print "0 checks, 0 failures") | **held**, after a failure | 96 checks, 0 failures, root and `delta_test/` |
+| 2 | The claim must be statable in 60 seconds (§30.1 check 1) | One sentence in the abstract, one table (§4.2) that contains the whole result | **held** | `PAPER.pdf` p1, Table 2 |
+| 3 | Show the failure, not the success screen (§30.1 check 3) | The headline is a failed primary (Holm 0.487), two retractions and five arms reported inert | **held** | §4.1, §4.3, `FINAL.md` "Reported as failed" |
+| 4 | Name the stack so it can be rebuilt (§30.1 check 4) | Ten model identifiers, temperatures, seeds, one gated repair, per-run JSON | **held** | `PAPER.pdf` §3.4; `docs/REFERENCE_VERIFICATION.md` |
+| 5 | The limitation must be numeric (§30.1 check 5) | Ten units per level; 48 of 54 admitted; κ 0.85–1.00; 2/48 dangerous direction | **held** | §5.1, Appendix A |
+| 6 | Include a control run (§30.1 check 6) | A design-only arm in every corpus, plus length-matched and matched-shape controls | **held** | Table 2, Table 3 |
+| 7 | **Power lives in units, not runs** (§16.3, §28.2 rule 4) | 2,832 runs over 54 units. The runs bought precision on a *paired* contrast and cannot buy a trend test | **violated, knowingly** — and reported as a limit rather than hidden | `PAPER.pdf` §5.1; §16.3 |
+| 8 | Numerals and exhibit density are what judges count (§13, §24) | 7 numbered tables in the body (8 with the appendix audit) and 3 figures, every one numbered and cited — **after** an audit found none were numbered and none cited | **violated, then fixed** | S-028; `PAPER.pdf` §4 |
+| 9 | The 70-point threshold in §7.1 ranks submissions | Falsified by §29 and deleted; the project used the checklist instead, and stated its own score nowhere | **failed** (the rule, not the project) | §7.1, §29.2 |
+| 10 | Sentence length separates tiers (§12.3 item 7) | Corrected at p=0.232; the project did not use it | **failed** | §12.3 |
+| 11 | Budget the body for the real 8-page cap and put theory of change first (§2.2) | Body ends on page 8 of 11; theory-of-change paragraph sits immediately after the abstract | **held**, enforced by a build gate | `paper/build_pdf.py` audit |
+| 12 | Coverage of the field's metric is the proxy (§1.3) | Tested directly: 83% nominal coverage coexists with an 18.0% failure rate on the invariants "covered" | **held, and sharpened** — coverage is not protection | Table 4, Figure 2 |
+| 13 | A length-matched control is what distinguishes knowledge from verbosity (§27) | The independent-analyst arm's apparent harm vanished when its output was truncated to B's length | **held, and it reversed a claim** | `PAPER.pdf` Table 3, §4.3; `FINAL.md` |
+| 14 | Write the pre-registration before the data or say you did not (§28.2) | No plan file was ever committed before its run, and the publication history was later reset. The paper says **pre-specified**, never pre-registered | **violated, and stated** | Appendix B, `delta_test/PROVENANCE.md`, S-021/S-023 |
+
+### 34.1 Four rules this project added to the playbook
+
+1. **An audit is not an audit until the brief is re-read against the artefact.** Seven tables were unnumbered, ten exhibits were uncited, and a numeric contradiction sat between the abstract and its own appendix — all while a checklist in the repository said the rows were met (S-028).
+2. **A correction to a generated file must be made in the generator.** Two scripts reintroduced the word "pre-registered" and stripped a superseded banner on every run, silently undoing fixes made in their output (S-030).
+3. **Render the page before calling a figure fine.** Figure 1 had three note lines running through its fifth row, and its type rendered at 4 pt; both were invisible in the source, in the word count and in the figure's own file (S-026).
+4. **A citation is a claim.** Nine references and ten model identifiers were checked against publisher pages and model cards; one first author was wrong, one statistic could not be located and was removed (S-029, `docs/REFERENCE_VERIFICATION.md`).
+
+### 34.2 What the crosswalk cannot tell you
+
+Whether these rules make a *judge* score higher. Rows 1–6 and 11–13 describe form that a reviewer can check; rows 7–10 and 14 are the places where this project either broke a rule or found one false. The remaining risk is the one no edit removes: the prose was drafted with machine assistance, which the LLM statement discloses, and the pre-specified primary failed, which the paper reports as failed.
+
+---
+
 ## Appendix: one-page card
+
+> This card is the playbook's pre-flight list. Which of these boxes the executed project actually
+> ticked — and where it broke one — is §34.
 
 ```
 BEFORE YOU WRITE
