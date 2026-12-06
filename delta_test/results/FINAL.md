@@ -80,7 +80,7 @@ The nominal-coverage figure, derived from the counts in that table: the `RB` lis
 4. **Similarity-coverage is not protection** (3.9% vs 18.0% at equal nominal coverage).
 5. **Reliability trade**: functional pass falls 100→92→60→20 across models while security per working module rises.
 6. **Estimand sensitivity**: ITT vs per-protocol inverts the ranking of two LLM threat models.
-7. **Scoring reliability** κ 0.85–1.00 against two independent judges.
+7. **Scoring reliability** κ 0.85–1.00 against two independent judges, 2/48 disagreements in the dangerous direction; the per-arm table is `IRR.md`, and the judge itself is re-checked by `../harness/verify.py`.
 
 ## Cost
 
