@@ -35,8 +35,8 @@ CAPTION_PT = 8.0
 BODY_PT = 10.0
 
 # figure widths in cm: narrow diagrams need more room for their type
-FIG_WIDTH_CM = {"F1_mechanism": 11.0}
-DEFAULT_FIG_WIDTH_CM = 9.6
+FIG_WIDTH_CM = {"F1_mechanism": 10.2}
+DEFAULT_FIG_WIDTH_CM = 8.8
 
 # ---------------------------------------------------------------- markdown parse
 
@@ -290,7 +290,7 @@ def add_table(doc, rows, caption=None):
                 shade(cell)
     repeat_header(table.rows[offset])
     _cannot_split(table)
-    if len(rows) <= 6:
+    if len(rows) <= 8:
         for row in table.rows[offset:-1]:
             for cell in row.cells:
                 for para in cell.paragraphs:
@@ -343,7 +343,7 @@ def add_figure(doc, caption, rel_path):
     return table
 
 
-def body_paragraph(doc, text, *, size=BODY_PT, space_after=3, first_line=False):
+def body_paragraph(doc, text, *, size=BODY_PT, space_after=2.5, first_line=False):
     p = doc.add_paragraph()
     p.paragraph_format.space_after = Pt(space_after)
     p.paragraph_format.space_before = Pt(0)

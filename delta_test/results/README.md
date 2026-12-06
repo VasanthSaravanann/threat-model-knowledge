@@ -17,6 +17,7 @@ is a stage report kept for the record.
 | `CORPUS3.md`, `BOUNDARY.md`, `CONFIRMATORY.md`, `CONFIRM5.md` | Per-corpus reports. |
 | `BIM.md`, `INDEP.md`, `BPROP.md`, `RBLIND.md`, `RBSPEC.md` | One report per late arm (length-matched independent analyst, patched property knowledge, blind requirements, blind specificity). |
 | `HUMAN_ANALYST_PROTOCOL.md`, `human_analyst_sheet.md` | The unrun protocol for a human analyst, and its blank sheet. |
+| `LEAKAGE.md` | Arm text against the judge: share of arm lines quoting it, judge literals covered, overlap with the property statement. Rebuild with `../harness/leakage.py`. |
 | `PROMPT_LEDGER.csv` | Per-run prompt size and hash, so the manipulation can be checked for drift. |
 | `RESULTS.md`, `RESULTS2.md`, `FINAL_RESULTS.md`, `EXTENDED_RESULTS.md` | **Superseded stage reports**, each bannered with what replaced it and which of its claims did not survive. Kept because a record with its retractions removed is worth less than one with them. |
 
@@ -37,4 +38,5 @@ python3 ../harness/verify.py        # 96 instrument checks, 0 failures
 python3 ../harness/consolidate.py   # rebuilds FINAL.md from runs*/*.json
 python3 ../harness/confirm.py       # the pre-specified confirmation
 python3 ../harness/analyze_c5.py    # corpus 6, three pre-specified claims
+python3 ../harness/leakage.py       # the leakage audit behind Appendix B, Table 8
 ```

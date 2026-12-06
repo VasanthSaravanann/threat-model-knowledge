@@ -29,8 +29,8 @@ ROOT = HERE.parent.parent
 FINAL = ROOT / "delta_test" / "results" / "FINAL.md"
 
 CM = 1 / 2.54
-F1_W_CM = 11.0        # placed at 11 cm in PAPER.docx (see paper/build_docx.py)
-BAR_W_CM = 9.6        # placed at 9.6 cm
+F1_W_CM = 10.2        # placed at 10.2 cm in PAPER.docx (see paper/build_docx.py)
+BAR_W_CM = 8.8        # placed at 8.8 cm
 SANS = "DejaVu Sans"
 
 
@@ -135,13 +135,13 @@ def build_f1_svg() -> str:
         fill = "#f4f1ea" if tinted else "#ffffff"
         out.append(f'<rect x="{pad}" y="{y0:.1f}" width="{box_w:.1f}" height="{h}" '
                    f'fill="{fill}" stroke="#333"/>')
-        out.append(f'<text x="{pad + 9}" y="{y0 + 14:.1f}" font-size="9.5" '
+        out.append(f'<text x="{pad + 9}" y="{y0 + 14:.1f}" font-size="10.2" '
                    f'font-weight="bold">{title}</text>')
         if l2:
-            out.append(f'<text x="{pad + 9}" y="{y0 + 25:.1f}" font-size="8.5" '
+            out.append(f'<text x="{pad + 9}" y="{y0 + 25:.1f}" font-size="9" '
                        f'fill="#333">{l2}</text>')
         if l3:
-            out.append(f'<text x="{pad + 9}" y="{y0 + 35:.1f}" font-size="8.5" '
+            out.append(f'<text x="{pad + 9}" y="{y0 + 35:.1f}" font-size="9" '
                        f'fill="#333">{l3}</text>')
         if i + 1 < len(F1_BLOCKS):
             mid = width / 2
@@ -165,10 +165,10 @@ def draw_bars(path: Path, labels: list[str], series: list[tuple[str, list[float]
     plt.rcParams.update({
         "font.family": "sans-serif",
         "font.sans-serif": ["DejaVu Sans"],
-        "font.size": 8,
-        "axes.labelsize": 8,
-        "xtick.labelsize": 7.5,
-        "ytick.labelsize": 7.5,
+        "font.size": 8.8,
+        "axes.labelsize": 8.8,
+        "xtick.labelsize": 8.2,
+        "ytick.labelsize": 8.2,
         "axes.spines.top": False,
         "axes.spines.right": False,
         "figure.dpi": 300,
@@ -189,13 +189,13 @@ def draw_bars(path: Path, labels: list[str], series: list[tuple[str, list[float]
                     continue
                 ax.annotate(f"{v:.1f}", (bar.get_x() + bar.get_width() / 2, v),
                             textcoords="offset points", xytext=(0, 1.5),
-                            ha="center", fontsize=6.5)
+                            ha="center", fontsize=7.2)
     ax.set_xticks(x)
     ax.set_xticklabels(labels)
     ax.set_ylabel(ylabel)
     ax.set_ylim(0, max(max(v for _, s in series for v in s if v is not None) * 1.18, 1))
     if n > 1:
-        ax.legend(frameon=False, fontsize=7, ncol=n, loc="upper center",
+        ax.legend(frameon=False, fontsize=7.8, ncol=n, loc="upper center",
                   bbox_to_anchor=(0.5, 1.16), handlelength=1.0, columnspacing=1.2)
     ax.grid(axis="y", color="#e5e5e5", linewidth=0.5)
     ax.set_axisbelow(True)

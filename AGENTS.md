@@ -18,6 +18,8 @@ the PDF is rendered from the same parsed blocks so the two cannot drift.
 ```bash
 python3 delta_test/harness/verify.py       # 96 instrument checks, must print 0 failures
 python3 delta_test/harness/consolidate.py  # rebuilds delta_test/results/FINAL.md
+python3 delta_test/harness/leakage.py      # rebuilds results/LEAKAGE.md (arm text vs the judge)
+python3 delta_test/figures/make_figures.py # regenerates Figures 1-3 from FINAL.md
 ```
 
 ## Check the playbook's own numbers

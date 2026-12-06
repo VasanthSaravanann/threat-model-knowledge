@@ -2642,6 +2642,14 @@ Three claims in the file were corrected by this table: §12.3 item 7 (sentence l
 - Effect: Closes the four brief failures recorded in S-019. The paper is now generated from one source (`PAPER.md`), so the docx and the PDF cannot drift, and the 8-page cap is measurable after every edit rather than estimated.
 - Next: verify the docx itself paginates ≤ 8 body pages in a real word processor, not only in the HTML render; the HTML is a faithful proxy, not the artifact.
 
+### S-029 · 2026-12-06 · The circularity objection answered with a measurement, and every reference certified — [VICTORY]
+- Did: Two things the previous verdict said could not be done. (i) Checked all 9 references and all 10 model identifiers against public sources with web search and page fetches. (ii) Answered "you told the model the test" by measuring it: `delta_test/harness/leakage.py` compares each text arm in `arms/` against the judge's own acceptance/test text for the ten corpus-5 units.
+- Result: **Two reference defects and one over-claim.** arXiv:2312.12575 is by **Ullah**, Han, Pujar, Pearce, Coskun and Stringhini, not "Bostanci" — corrected. Kleinberg & Raghavan's article number (e2018340118) added. The "16% of 29 empirical studies" claim could not be located in the SoK's public record and was removed; §1 now quotes the TSE review verbatim ("did not encounter any direct, causal evidence …"), including its caveat that absence of evidence is not evidence of ineffectiveness. PrimeVul's 68.3 → 3.1 is real but is a *transfer* measurement, and §2 now says so. All ten model identifiers resolve: gemma-4-31b-it and gemma-4-26b-a4b-it on Hugging Face, claude-haiku-5-5, gpt-5.6-luna, gemini-4-argon, grok-4.7, qwen3.8-27b, glm-5.3-flash, deepseek-v4.1-flash, llama3.2. On the objection: **0.0% of arm lines appear verbatim in the judge** at all seven text arms; judge-literal coverage is 1.4–9.8% and the highest-coverage arm (`BI`, 9.8%) is the worst performer (51.1%); overlap with the property *statement* orders the arms at Spearman ρ = **−0.89** (n = 7).
+- Evidence: `docs/REFERENCE_VERIFICATION.md` (one row per reference and model, with the page that confirms it); `delta_test/results/LEAKAGE.md`; `python3 delta_test/harness/leakage.py`.
+- Effect: The body now answers the objection in one paragraph with three numbers rather than an argument, Table 8 carries the audit in Appendix B, and §4.3 points at it. This is the difference between a claim a reviewer must accept and a claim they can check. Body still ends on page 8; total 11 pages; abstract 198 words.
+- Prevention: the audit that produced the previous failure (S-028) did not read the citations. A citation is a claim like any other: it needs a source, and the source needs a page.
+- Next: nothing to close on this axis; the remaining risks are the ones no edit removes (prose drafted with machine assistance, the pre-specified primary failing).
+
 ### S-028 · 2026-12-06 · The paper failed the brief on four points it claimed to pass — [FAILURE]
 - Did: Re-read `docs/Guidelines.md` against the PDF instead of against my own checklist, applying the brief's literal wording.
 - Result: Four failures the earlier audit missed. (i) **No table was numbered**: the brief says "Number all figures … and tables (Table 1, Table 2…)" and all seven tables were anonymous. (ii) **No exhibit was referenced in the text**: the brief says place them "near where they're first referenced", and nothing referenced any figure or table. (iii) **The instrument-validity number was stale**: Appendix A said "38/38" while the abstract said "48 accepted" — 38 counts only the four hand-built corpora, and the admission list also ran 8/8 before 6/12, against §3.1's own corpus order. (iv) **Four references were uncited**, including one (`Geifman & El-Yaniv`) with no role in the method at all.
@@ -2852,12 +2860,13 @@ Sprint papers are judged by researchers who will check one thing: whether the nu
 | `_corpus/prior-winners/*.pdf` | The corpus, 13 files (gitignored for licensing) |
 | `DOSSIER_TEMPLATE.md` | Fill-in pre-registration for the next project |
 | `_corpus/` | **gitignored input, not part of the repo.** `prior-winners/` (13 PDFs), `threat-modelling-refs/` (15 PDFs), `references_given.rtf`, and the regenerable `text/` and `img/` caches |
-| `docs/` | Depth and the audit trail: `SUBMISSION_CHECK.md` (the brief, row by row), `LITERATURE_REVIEW.md`, `RESEARCH_GAP.md`, `VERIFICATION_LOG.md`, `REFERENCES_PLAN.md`, `Guidelines.md`, `process/PROJECT_HISTORY.md` |
+| `docs/` | Depth and the audit trail: `SUBMISSION_CHECK.md` (the brief, row by row), `REFERENCE_VERIFICATION.md` (every citation and model checked against a public page), `LITERATURE_REVIEW.md`, `RESEARCH_GAP.md`, `VERIFICATION_LOG.md`, `REFERENCES_PLAN.md`, `Guidelines.md`, `process/PROJECT_HISTORY.md` |
 | `docs/Guidelines.md` | The supplied sprint guidelines and official 3×5 rubric |
 | `PAPER.md`, `PAPER.docx`, `PAPER.pdf` | The executed project of §28 (not part of the skill). `PAPER.docx` is the submission in the official template; `PAPER.pdf` is rendered from the same source |
 | `paper/build_docx.py`, `paper/build_pdf.py`, `paper/figures.py` | The build: `PAPER.md` → template docx → PDF; figure crops for page budget |
 | `delta_test/figures/make_figures.py` | Regenerates Figures 1–3; parses its numbers from `results/FINAL.md` |
 | `delta_test/results/README.md` | Which results file governs, what is evidence, and why 0-byte run files exist |
+| `delta_test/harness/leakage.py` | Arm text against the judge; Table 8 and the §5 answer to the circularity objection |
 | `AGENTS.md` | Repo mechanics only: build and check commands. No history |
 | `delta_test/` | That project's harness, corpora and results — the `DeltaTest` instrument |
 | `delta_test/PROVENANCE.md` | What the git record does and does not establish about pre-registration |

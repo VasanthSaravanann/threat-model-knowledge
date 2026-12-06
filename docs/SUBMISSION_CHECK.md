@@ -46,3 +46,14 @@ That the reviewers will score it well. The rubric rows above show the *form* is
 satisfied; the strength of the finding is a different question, argued in §4 and
 bounded in §5.1, and the honest summary is that the pre-specified primary failed
 and the surviving claim is a dose-response measured on ten units per level.
+
+## Certified against public sources (added 2026-12-06)
+
+| claim | how it was checked | result |
+|---|---|---|
+| All 9 references exist as cited | web search + publisher page or DOI resolution per reference | 8 exact; 1 author corrected (Ullah, not Bostanci); 1 issue date noted (vol 172 is dated 2027); 1 number removed that could not be located (the "16% of 29 studies" claim) |
+| All 10 model identifiers are public | model card or provider docs per identifier | 10/10 resolve |
+| The review's key sentence | quoted from the IEEE Xplore abstract of doc 11392719 | verbatim, with the authors' own caveat that absence of evidence is not evidence of ineffectiveness |
+| The circularity objection | `delta_test/harness/leakage.py` over the arm texts | 0.0% of arm lines quote the judge; statement overlap ρ = −0.89 against violation rate |
+
+Full record: [`REFERENCE_VERIFICATION.md`](REFERENCE_VERIFICATION.md).

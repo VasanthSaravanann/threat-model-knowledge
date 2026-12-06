@@ -1,24 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="311.8" height="249.0" viewBox="0 0 311.8 249.0" font-family="Georgia,serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="289.1" height="249.0" viewBox="0 0 289.1 249.0" font-family="Georgia,serif">
 <defs><marker id='a' markerWidth='6' markerHeight='6' refX='4.5' refY='2' orient='auto'><path d='M0,0 L4.5,2 L0,4 z' fill='#777'/></marker></defs>
-<rect x="14" y="4.0" width="283.8" height="45" fill="#f4f1ea" stroke="#333"/>
-<text x="23" y="18.0" font-size="9.5" font-weight="bold">unit: module contract</text>
-<text x="23" y="29.0" font-size="8.5" fill="#333">spec describes function only — 43-85 words</text>
-<text x="23" y="39.0" font-size="8.5" fill="#333">hidden invariants I1 I2 I3, machine-checked</text>
-<line x1="155.9" y1="49.0" x2="155.9" y2="57.0" stroke="#777" marker-end="url(#a)"/>
-<rect x="14" y="62.0" width="283.8" height="45" fill="#f4f1ea" stroke="#333"/>
-<text x="23" y="76.0" font-size="9.5" font-weight="bold">arm text — five registers, content held fixed</text>
-<text x="23" y="87.0" font-size="8.5" fill="#333">A nothing · B threat model · R requirements</text>
-<text x="23" y="97.0" font-size="8.5" fill="#333">E checklist · M mismatched (a model for another system)</text>
-<line x1="155.9" y1="107.0" x2="155.9" y2="115.0" stroke="#777" marker-end="url(#a)"/>
-<rect x="14" y="120.0" width="283.8" height="33" fill="#ffffff" stroke="#333"/>
-<text x="23" y="134.0" font-size="9.5" font-weight="bold">implementer — one fixed model per corpus</text>
-<text x="23" y="145.0" font-size="8.5" fill="#333">temperature 0.7-0.8, seed recorded, one gated repair</text>
-<line x1="155.9" y1="153.0" x2="155.9" y2="161.0" stroke="#777" marker-end="url(#a)"/>
-<rect x="14" y="166.0" width="283.8" height="33" fill="#ffffff" stroke="#333"/>
-<text x="23" y="180.0" font-size="9.5" font-weight="bold">judge — 3 hidden invariants + functional gate</text>
-<text x="23" y="191.0" font-size="8.5" fill="#333">each violation attributed to the invariant it breaks</text>
-<line x1="155.9" y1="199.0" x2="155.9" y2="207.0" stroke="#777" marker-end="url(#a)"/>
-<rect x="14" y="212.0" width="283.8" height="33" fill="#ffffff" stroke="#333"/>
-<text x="23" y="226.0" font-size="9.5" font-weight="bold">outcome — violations / 3 invariants, intention-to-treat</text>
-<text x="23" y="237.0" font-size="8.5" fill="#333">cluster bootstrap · sign-flip permutation · Holm</text>
+<rect x="14" y="4.0" width="261.1" height="45" fill="#f4f1ea" stroke="#333"/>
+<text x="23" y="18.0" font-size="10.2" font-weight="bold">unit: module contract</text>
+<text x="23" y="29.0" font-size="9" fill="#333">spec describes function only — 43-85 words</text>
+<text x="23" y="39.0" font-size="9" fill="#333">hidden invariants I1 I2 I3, machine-checked</text>
+<line x1="144.6" y1="49.0" x2="144.6" y2="57.0" stroke="#777" marker-end="url(#a)"/>
+<rect x="14" y="62.0" width="261.1" height="45" fill="#f4f1ea" stroke="#333"/>
+<text x="23" y="76.0" font-size="10.2" font-weight="bold">arm text — five registers, content held fixed</text>
+<text x="23" y="87.0" font-size="9" fill="#333">A nothing · B threat model · R requirements</text>
+<text x="23" y="97.0" font-size="9" fill="#333">E checklist · M mismatched (a model for another system)</text>
+<line x1="144.6" y1="107.0" x2="144.6" y2="115.0" stroke="#777" marker-end="url(#a)"/>
+<rect x="14" y="120.0" width="261.1" height="33" fill="#ffffff" stroke="#333"/>
+<text x="23" y="134.0" font-size="10.2" font-weight="bold">implementer — one fixed model per corpus</text>
+<text x="23" y="145.0" font-size="9" fill="#333">temperature 0.7-0.8, seed recorded, one gated repair</text>
+<line x1="144.6" y1="153.0" x2="144.6" y2="161.0" stroke="#777" marker-end="url(#a)"/>
+<rect x="14" y="166.0" width="261.1" height="33" fill="#ffffff" stroke="#333"/>
+<text x="23" y="180.0" font-size="10.2" font-weight="bold">judge — 3 hidden invariants + functional gate</text>
+<text x="23" y="191.0" font-size="9" fill="#333">each violation attributed to the invariant it breaks</text>
+<line x1="144.6" y1="199.0" x2="144.6" y2="207.0" stroke="#777" marker-end="url(#a)"/>
+<rect x="14" y="212.0" width="261.1" height="33" fill="#ffffff" stroke="#333"/>
+<text x="23" y="226.0" font-size="10.2" font-weight="bold">outcome — violations / 3 invariants, intention-to-treat</text>
+<text x="23" y="237.0" font-size="9" fill="#333">cluster bootstrap · sign-flip permutation · Holm</text>
 </svg>
