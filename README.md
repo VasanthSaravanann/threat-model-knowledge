@@ -63,7 +63,6 @@ The full reasoning is in [`delta_test/PROVENANCE.md`](delta_test/PROVENANCE.md).
 | `delta_test/` | **the study:** corpora, arms, harness, results, figures |
 | `delta_test/PROVENANCE.md` | what the git record does and does not establish |
 | `delta_test/results/FINAL.md` | every table, CI and deviation, consolidated |
-| `SKILL.md` | a separate deliverable: a measured playbook for research sprints, derived from 13 winning submissions and audited against them |
 | `_measure/` | the scripts that audit that playbook against its own corpus |
 | `docs/` | depth: literature review, gap derivation, identification log, reference plan, sprint guidelines, project history |
 | `template/` | the supplied submission template |
