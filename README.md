@@ -119,7 +119,6 @@ source: the docx and the PDF are generated from it, so they cannot drift apart.
 
 | path | contents |
 |---|---|
-| `PAPER.md` → `PAPER.docx` → `PAPER.pdf` | the submission: source, official-template docx, PDF rendered from that docx |
 | `paper/` | the build — `build_docx.py`, `build_pdf.py`, figure crops |
 | `delta_test/` | **the study** — corpora, arms, harness, per-run results, figures |
 | `delta_test/results/FINAL.md` | every table, interval and deviation, consolidated |
@@ -127,17 +126,8 @@ source: the docx and the PDF are generated from it, so they cannot drift apart.
 | `delta_test/PROVENANCE.md` | what the git record does and does not establish |
 | `delta_test/results/README.md` | which results file governs; why some run files are 0 bytes |
 | `docs/SUBMISSION_CHECK.md` | the sprint brief, row by row, with the evidence for each |
-| `docs/REFERENCE_VERIFICATION.md` | every citation and every model identifier checked against a public page |
 | `docs/` | depth: literature review, gap derivation, verification log, project history |
-| `template/` | the supplied submission template (`build_docx.py` reads it) |
 
-
-## Where to start, depending on who you are
-
-- **Sceptic, five minutes** → the table above, then `results/LEAKAGE.md`, then Figure 2.
-- **Judge** → `PAPER.pdf` §4 (results), §5 (discussion and limitations), Appendix A (dual use).
-- **Auditor** → `delta_test/results/README.md` → `runs*/` → `verify.py` → `harness/leakage.py`.
-- **Next sprint** → `SKILL.md`, starting at §0.3 and §34.
 
 ## Limitations, in numbers
 
